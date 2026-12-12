@@ -45,7 +45,7 @@
 1. **Vor 11:30 Uhr (Anmeldung über click+tt):**  
    - Morgens vor Turnierstart: click+tt-Meldungen in MKTT importieren, Spielerliste Jugend 19 drucken und zur Anmeldung bringen.  
    - An der Anmeldung (Laptop, nur click+tt): Vorangemeldete bei Erscheinen und Bezahlung (5 € Startgeld, inkl. Doppel) auf der Spielerliste **abhaken**.  
-   - Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
+   - Doppel an der Doppel-Schlange in click+tt anlegen ([Anleitung](clicktt_doppel_anleitung.md)). Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
    - Details: Siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md).  
 2. **11:30 bis 11:45 Uhr (Meldeschluss & Auslosungsvorbereitung):**  
    - Meldeschluss um 11:30 Uhr durchsetzen (nach 11:30 Uhr keine Meldungen mehr für Jugend 19 annehmen). Zettel geht an die Turnierleitung.  

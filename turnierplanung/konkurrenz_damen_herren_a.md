@@ -44,7 +44,7 @@
 1. **Bis 14:30 Uhr (Anmeldung über click+tt & Mehrfachstart-Check):**  
    - Spielerliste Klasse A liegt an der Anmeldung. Angemeldete und bezahlte Spieler (10 € inkl. Doppel) werden **abgehakt**.  
    - **Prüfung bei Mehrfachstarts:** Spieler aus Klasse D dürfen in Klasse A nur dann starten, wenn ihr Turnier in Klasse D bereits **vollständig beendet** ist (keine offenen Einzel- oder Doppelspiele)! Der Spieler muss sich nach Turnierende erneut zur Anmeldung begeben und das Startgeld für Klasse A entrichten.  
-   - Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
+   - Doppel an der Doppel-Schlange in click+tt anlegen ([Anleitung](clicktt_doppel_anleitung.md)). Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
    - Details: Siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md).  
 2. **14:30 bis 14:45 Uhr (Meldeschluss & Auslosungsvorbereitung):**  
    - Um 14:30 Uhr finaler Meldeschluss (keine weiteren Vor-Ort-Meldungen für das gesamte Turnier); Zettel zur Turnierleitung.  

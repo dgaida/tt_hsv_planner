@@ -44,7 +44,7 @@
 1. **Bis 16:00 Uhr (Anmeldung über click+tt & Mehrfachstart-Prüfung):**  
    - Spielerliste Klasse B liegt an der Anmeldung. Angemeldete und bezahlte Spieler (10 € inkl. Doppel) werden **abgehakt**.  
    - **Wichtige Mehrfachstart-Prüfung:** Falls Spieler aus der Jugend 19 oder Klasse F mitspielen möchten: Ein Start ist **nur dann zulässig**, wenn das vorherige Turnier für diesen Spieler bereits **vollständig beendet** ist (keine offenen Einzel- oder Doppelspiele)! Der Spieler muss sich nach Turnierende erneut an der Anmeldung anmelden und das Startgeld für Klasse B entrichten.  
-   - Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
+   - Doppel an der Doppel-Schlange in click+tt anlegen ([Anleitung](clicktt_doppel_anleitung.md)). Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
    - Details: Siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md).  
 2. **16:00 bis 16:15 Uhr (Meldeschluss & Auslosungsvorbereitung):**  
    - Nach 16:00 Uhr keine Meldungen mehr für Montag annehmen; Zettel zur Turnierleitung.  

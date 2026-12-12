@@ -44,7 +44,7 @@
 1. **Bis 14:30 Uhr (Anmeldung über click+tt & Mehrfachstart-Prüfung):**  
    - Spielerliste Klasse E liegt an der Anmeldung. Angemeldete und bezahlte Spieler (10 € inkl. Doppel) werden **abgehakt**.  
    - **Prüfung bei Mehrfachstarts:** Spieler aus Klasse C dürfen in Klasse E nur dann starten, wenn ihr Turnier in Klasse C bereits **vollständig beendet** ist (keine offenen Einzel- oder Doppelspiele)! Der Spieler muss sich nach Turnierende erneut zur Anmeldung begeben und das Startgeld für Klasse E entrichten.  
-   - Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
+   - Doppel an der Doppel-Schlange in click+tt anlegen ([Anleitung](clicktt_doppel_anleitung.md)). Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
    - Details: Siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md).  
 2. **14:30 bis 14:45 Uhr (Vorbereitung & Kontrolle):**  
    - Meldeschluss um 14:30 Uhr durchsetzen (keine weiteren Vor-Ort-Meldungen für Dienstag); Zettel zur Turnierleitung.  

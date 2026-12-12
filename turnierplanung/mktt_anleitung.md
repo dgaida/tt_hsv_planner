@@ -48,7 +48,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 ## 3. Anmeldung am Turniertag
 
 8. **Anmeldung (click+tt) und Turnierleitung (MKTT) getrennt:**  
-   - Die Anmeldung läuft an **einem Laptop nur über click+tt** (Internet über das iPad der Anmeldung). Dort gibt es **kein MKTT**. Der Zettel mit der Spielerliste liegt aus; Angemeldete, die bezahlt haben, werden **angehakt**. Nachmeldungen werden in click+tt erfasst und **per Hand** auf dem Nachmelde-Zettel notiert (Name, Vorname, Verein).  
+   - Die Anmeldung läuft an **zwei Laptops nur über click+tt** (Schlange 1 Einzel, Schlange 2 Doppel; Doppelpaare werden dort in click+tt angelegt, siehe [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)) (Internet über das iPad der Anmeldung). Dort gibt es **kein MKTT**. Der Zettel mit der Spielerliste liegt aus; Angemeldete, die bezahlt haben, werden **angehakt**. Nachmeldungen werden in click+tt erfasst und **per Hand** auf dem Nachmelde-Zettel notiert (Name, Vorname, Verein).  
    - Bei Meldeschluss geht der Zettel an die Turnierleitung. Die Turnierleitung (2 Laptops mit MKTT) hakt alle anwesenden Spieler der Konkurrenz in MKTT ab.  
 9. **Konkurrenz auswählen & Anwesenheit erfassen:**  
    - Im Register `Spieler` die Konkurrenz auswählen und die auf dem Zettel angehakten Spieler als anwesend markieren.  
@@ -89,7 +89,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 ## 6. KO-Endrunde, Platzierungen und Siegerehrung
 
 26. **Qualifikanten kontrollieren:** Bei der Gruppenphase die jeweils Erst- und Zweitplatzierten anhand der Ausschreibung und MKTT-Auswertung prüfen.  
-27. **Doppel starten:** Die Doppelkonkurrenz startet, **sobald die Gruppenphase im Einzel durch ist**. Doppelpaare manuell anlegen (MKTT kann dies nicht automatisch; siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
+27. **Doppel starten:** Die Doppelkonkurrenz startet, **sobald die Gruppenphase im Einzel durch ist**. Doppelpaare sind bereits an der Anmeldung in click+tt angelegt und kommen per Spielerabgleich nach MKTT; Paare im Menü Spieler / Paare kontrollieren, übrige Spieler ohne Partner manuell zuordnen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
 28. **Endrunde erzeugen:** Endrunden-/KO-Funktion nutzen; Paarungen, Setzungen und Freilose kontrollieren.  
     *(Aufpassen: Im Einzel wird das Spiel um Platz 3 ausgetragen; im Doppel nicht).*  
 29. **Endrundenspiele durchführen:** Spiele freigeben, Tische zuweisen, Spieler aufrufen und Ergebnisse erfassen.  

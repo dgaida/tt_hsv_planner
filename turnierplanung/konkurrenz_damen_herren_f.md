@@ -43,7 +43,7 @@
 
 1. **Bis 13:30 Uhr (Anmeldung über click+tt):**  
    - Spielerliste Klasse F (aus MKTT gedruckt) liegt an der Anmeldung. Angemeldete und bezahlte Spieler (10 € inkl. Doppel) werden **abgehakt**.  
-   - Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
+   - Doppel an der Doppel-Schlange in click+tt anlegen ([Anleitung](clicktt_doppel_anleitung.md)). Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
    - Details: Siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md).  
 2. **13:30 bis 13:45 Uhr (Vorbereitung & Kontrolle):**  
    - Um 13:30 Uhr Meldeschluss durchsetzen; Zettel zur Turnierleitung.  

@@ -7,12 +7,12 @@
 
 ## 💡 Grundprinzip: Anmeldung (click+tt) und Turnierleitung (MKTT) sind getrennt
 
-Anmeldung und Turnierleitung befinden sich **nicht am selben Ort**. Die Rechner beider Orte lassen sich über den Hotspot nicht stabil miteinander verbinden. Deshalb gilt:
+Anmeldung und Turnierleitung befinden sich **nicht am selben Ort**. Die Rechner beider Orte lassen sich über den Hotspot (alle Verbindungen laufen per WLAN) nicht stabil miteinander verbinden. Deshalb gilt:
 
 | Ort | Rechner | Software | Aufgabe |
 | :--- | :--- | :--- | :--- |
-| **Anmeldung** | 1 Laptop (+ iPad-Hotspot) | **nur click+tt** (Browser) | Nachmeldungen erfassen; abends Abrechnung |
-| **Turnierleitung** | 2 Laptops (+ iPad-Hotspot, Drucker) | **nur MKTT** | Spielerabgleich, Anwesenheit, Auslosung, Spielbetrieb |
+| **Anmeldung** | 2 Laptops (+ iPad-Hotspot); alternativ 1 Laptop + iPad als zweiter Arbeitsplatz | **nur click+tt** (Browser) | **Schlange 1 Einzel:** Anmeldung, Nachmeldung, Kasse; **Schlange 2 Doppel:** Doppel in click+tt anlegen; abends Abrechnung |
+| **Turnierleitung** | 2 Laptops (+ iPad-Hotspot, Drucker, alles WLAN) | **nur MKTT** | Spielerabgleich, Anwesenheit, Auslosung, Spielbetrieb |
 
 Es gibt **keine Rechnerverbindung** zwischen Anmeldung und Turnierleitung. Die Übergabe erfolgt ausschließlich über **Papier (Zettel)**.
 
@@ -54,11 +54,12 @@ TURNIERLEITUNG
 
 ---
 
-## 🖥️ Anmeldung (1 Laptop, nur click+tt)
+## 🖥️ Anmeldung (2 Schlangen: Einzel und Doppel, nur click+tt)
 
-- Der Laptop an der Anmeldung nutzt das Internet über den **iPad-Hotspot der Anmeldung**.
+- Die Rechner an der Anmeldung nutzen das Internet per WLAN über den **iPad-Hotspot der Anmeldung**.
+- **Zwei Schlangen:** **Schlange 1 (Einzel)** an Laptop 1 mit Kasse; **Schlange 2 (Doppel)** an Laptop 2. Doppel in click+tt anzulegen ist zeitaufwändig und läuft deshalb parallel an einem eigenen Rechner. Statt Laptop 2 kann ein **iPad-Browser** genutzt werden (dann 3 Laptops insgesamt); empfohlen sind **4 Laptops** (siehe [Hardwareaufbau](hardware_aufbau.md)).
 - Es läuft **nur click+tt** (Vereinszugang, Turnier geöffnet). **MKTT wird an der Anmeldung nicht genutzt.**
-- Papier an der Anmeldung: **Spielerliste je Konkurrenz** (aus MKTT gedruckt) und **Nachmelde-Zettel je Konkurrenz** ([Vorlage](nachmeldeliste_vorlage.md)), Stifte, Kasse/Wechselgeld.
+- Papier an der Anmeldung: **Doppel-Zettel** (Vorlage in der [Doppel-Anleitung](clicktt_doppel_anleitung.md)), **Spielerliste je Konkurrenz** (aus MKTT gedruckt) und **Nachmelde-Zettel je Konkurrenz** ([Vorlage](nachmeldeliste_vorlage.md)), Stifte, Kasse/Wechselgeld.
 
 ### Ablauf an der Anmeldung
 
@@ -68,12 +69,13 @@ TURNIERLEITUNG
    1. Spieler in **click+tt** in der gewünschten Konkurrenz erfassen (Q-TTR-Grenze und Altersstichtag prüfen).  
    2. Spieler **per Hand** auf dem Nachmelde-Zettel der Konkurrenz eintragen: **Name, Vorname, Verein**.  
    3. Startgeld kassieren → in der Spalte *Bezahlt* abhaken.  
-4. **Mehrfachstart:** Ein Spieler meldet sich immer nur für **eine** Klasse an. Er darf in einer weiteren Klasse erst starten, wenn seine vorherige Klasse vollständig beendet ist (keine offenen Einzel-/Doppelspiele); dann erneut anmelden und bezahlen (Meldeschluss der zweiten Klasse beachten).  
-5. **Bei Meldeschluss** (30 Minuten vor Start): Spielerliste und Nachmelde-Zettel der Konkurrenz einsammeln und **zur Turnierleitung bringen**. Danach keine Anmeldungen mehr annehmen.  
+4. **Doppel (Schlange 2):** Nach der Einzel-Anmeldung geht der Spieler mit seinem Partner zur **Doppel-Schlange**. Dort wird das **Doppelpaar in click+tt angelegt** – nur so ist in MKTT später sichtbar, wer ein Paar bildet bzw. noch keinen Partner hat. Ablauf: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md). Spieler ohne Partner stehen auf dem Doppel-Zettel unter "sucht Partner".  
+5. **Mehrfachstart:** Ein Spieler meldet sich immer nur für **eine** Klasse an. Er darf in einer weiteren Klasse erst starten, wenn seine vorherige Klasse vollständig beendet ist (keine offenen Einzel-/Doppelspiele); dann erneut anmelden und bezahlen (Meldeschluss der zweiten Klasse beachten).  
+6. **Bei Meldeschluss** (30 Minuten vor Start): Spielerliste, Nachmelde-Zettel und Doppel-Zettel der Konkurrenz einsammeln und **zur Turnierleitung bringen**. Danach keine Anmeldungen mehr annehmen.  
 
 ### Abends: Abrechnung
 
-Der Anmelde-Laptop wird **abends für die Abrechnung** genutzt (Startgelder je Konkurrenz mit den abgehakten Zetteln abgleichen, Kassensturz, Nachmeldungen prüfen). Finanzdaten gehören nicht in MKTT.
+Der Laptop der Einzel-Anmeldung (Kasse) wird **abends für die Abrechnung** genutzt (Startgelder je Konkurrenz mit den abgehakten Zetteln abgleichen, Kassensturz, Nachmeldungen prüfen). Finanzdaten gehören nicht in MKTT.
 
 ---
 
@@ -88,7 +90,7 @@ Der Anmelde-Laptop wird **abends für die Abrechnung** genutzt (Startgelder je K
 ### Bei Meldeschluss der Konkurrenz
 
 1. Zettel von der Anmeldung entgegennehmen.  
-2. Falls Nachmeldungen auf dem Zettel stehen: erneut `Spielerabgleich` → `click-TT Teilnehmerliste erneut importieren (direkt online)` (Internet über den iPad-Hotspot der Turnierleitung). Die Nachmelder erscheinen dann in MKTT.  
+2. Falls Nachmeldungen oder neue Doppel auf den Zetteln stehen: erneut `Spielerabgleich` → `click-TT Teilnehmerliste erneut importieren (direkt online)` (Internet über den iPad-Hotspot der Turnierleitung). Nachmelder und Doppelpaare erscheinen dann in MKTT (Paare im Menü Spieler / Paare kontrollieren).  
 3. **Alle auf dem Zettel abgehakten (anwesenden und bezahlten) Spieler** der Konkurrenz in MKTT im Menü `Spieler` auf **Anwesend** setzen.  
 4. Nicht erschienene Spieler **nicht** abhaken.  
 5. Teilnehmerzahl mit dem Zettel vergleichen (Anzahl ✔ = Anzahl *Anwesend*). Erst dann **15 Minuten vor Start** auslosen.  
@@ -111,7 +113,8 @@ Der Anmelde-Laptop wird **abends für die Abrechnung** genutzt (Startgelder je K
 
 ## 🔗 Verwandte Dokumente  
 - [Hauptübersicht & Zeitplan (README.md)](README.md)  
-- [Nachmelde-Zettel (Druckvorlage je Konkurrenz)](nachmeldeliste_vorlage.md)  
+- [Nachmelde-Zettel (Druckvorlage je Konkurrenz)](nachmeldeliste_vorlage.md)
+- [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)  
 - [Hardwareaufbau & Stückliste](hardware_aufbau.md)  
 - [MKTT-Schritt-für-Schritt-Leitfaden](mktt_anleitung.md)  
 - [Spielsysteme & Doppelkonkurrenzen](spielsysteme_doppel.md)  

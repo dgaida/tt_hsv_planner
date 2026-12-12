@@ -17,8 +17,10 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
   - [ ] Doppel: Haken bei **„3. Platz ausspielen“ NICHT gesetzt**!  
 - [ ] **4. Anwesenheit & Nachmeldungen:**  
   - [ ] Morgens click+tt in MKTT importiert, Spielerliste und Nachmelde-Zettel gedruckt und zur Anmeldung gebracht.  
-  - [ ] Anmeldung (Laptop nur click+tt): Spieler auf Spielerliste abgehakt (bezahlt); Nachmeldungen in click+tt erfasst **und** per Hand notiert (Name, Vorname, Verein).  
-  - [ ] Bei Meldeschluss Zettel an Turnierleitung übergeben.  
+  - [ ] Anmeldung (2 Laptops nur click+tt: Einzel- und Doppel-Schlange): Spieler auf Spielerliste abgehakt (bezahlt); Nachmeldungen in click+tt erfasst **und** per Hand notiert (Name, Vorname, Verein).  
+  - [ ] Doppel an der Doppel-Schlange in click+tt angelegt (siehe [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)); Doppel-Zettel geführt, Spieler ohne Partner notiert.  
+  - [ ] Bei Meldeschluss alle Zettel (Spielerliste, Nachmeldungen, Doppel) an Turnierleitung übergeben.  
+  - [ ] Nach Spielerabgleich Doppelpaare in MKTT (Spieler / Paare) kontrolliert.  
   - [ ] Online-Spielerabgleich in MKTT; alle anwesenden Spieler laut Zettel auf **Anwesend** gesetzt (*Bezahlt* = *Anwesend*).  
   - [ ] Startgeld kassiert (für jede Konkurrenz separat; Doppel inklusive).  
   - [ ] Mehrfachstarter kontrolliert: Vorherige Konkurrenz muss vollständig abgeschlossen sein (keine offenen Einzel/Doppel); Neuanmeldung erst danach!  
@@ -35,7 +37,7 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
   - [ ] Satzergebnisse exakt vom Spielzettel übernommen und kontrolliert.  
 - [ ] **8. Start Doppelkonkurrenz:**  
   - [ ] Start erst **nach Abschluss der Einzel-Gruppenphase**.  
-  - [ ] Doppelpaare **manuell** zusammengefügt (keine automatische Vergabe!).  
+  - [ ] Doppelpaare aus click+tt kontrolliert; Spieler ohne Partner **manuell** zugeordnet (keine automatische Vergabe!).  
   - [ ] K.-o.-Feld ausgelost und gestartet.  
 - [ ] **9. Endrunde Einzel:**  
   - [ ] Endrunde für Gruppen-1. und 2. erzeugt.  

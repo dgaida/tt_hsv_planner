@@ -44,7 +44,7 @@
 1. **Vor 11:30 Uhr (Tagesstart & Anmeldung über click+tt):**  
    - Vortagesdatenbank sichern. Click+tt-Meldungen in MKTT importieren, Spielerlisten (D und A) drucken und zur Anmeldung bringen.  
    - An der Anmeldung (Laptop, nur click+tt): Angemeldete und bezahlte Spieler (10 € inkl. Doppel) auf der Spielerliste **abhaken**.  
-   - Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
+   - Doppel an der Doppel-Schlange in click+tt anlegen ([Anleitung](clicktt_doppel_anleitung.md)). Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
    - Details: Siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md).  
 2. **11:30 bis 11:45 Uhr (Vorbereitung & Kontrolle):**  
    - Meldeschluss um 11:30 Uhr strikt einhalten; Zettel zur Turnierleitung.  

@@ -15,10 +15,13 @@ flowchart LR
     subgraph ANM["ANMELDUNG"]
         direction TB
         IPAD1["iPad 1<br/>eSIM + Hotspot"]
-        LAP1["Laptop Anmeldung<br/>click+tt (Browser)<br/>abends: Abrechnung"]
-        PAP1["Spielerlisten +<br/>Nachmelde-Zettel<br/>Kasse"]
+        LAP1["Laptop 1 Einzel-Schlange<br/>click+tt, Kasse<br/>abends: Abrechnung"]
+        LAP2["Laptop 2 Doppel-Schlange<br/>click+tt: Doppel anlegen<br/>(alternativ iPad-Browser)"]
+        PAP1["Spielerlisten +<br/>Nachmelde-/Doppel-Zettel<br/>Kasse"]
         IPAD1 -- "WLAN (Hotspot)" --> LAP1
+        IPAD1 -- "WLAN (Hotspot)" --> LAP2
         LAP1 -. "Papier" .- PAP1
+        LAP2 -. "Papier" .- PAP1
     end
 
     subgraph TL["TURNIERLEITUNG"]
@@ -31,7 +34,7 @@ flowchart LR
         IPAD2 -- "WLAN (Hotspot)" --> LAPA
         IPAD2 -- "WLAN (Hotspot)" --> LAPB
         IPAD2 -- "WLAN (Hotspot)" --> DRU
-        LAPB -- "Datenbankverbindung (LAN/WLAN)" --> LAPA
+        LAPB -- "Datenbankverbindung (WLAN)" --> LAPA
         LAPA -- "Druck" --> DRU
         DRU -. "Spielzettel" .-> BECH
     end
@@ -46,13 +49,15 @@ flowchart LR
 
 | Ort | Geräte | Verbindung |
 | :--- | :--- | :--- |
-| **Anmeldung** | iPad 1, 1 Laptop | Laptop über **Hotspot von iPad 1** im Internet → click+tt |
+| **Anmeldung** | iPad 1, 2 Laptops (Einzel- und Doppel-Schlange) | Beide Laptops per WLAN über **Hotspot von iPad 1** im Internet → click+tt |
 | **Turnierleitung** | iPad 2, 2 Laptops, 1 Drucker | Laptop A, Laptop B und Drucker im **Hotspot von iPad 2**; Laptop B greift auf die MKTT-Datenbank von Laptop A zu |
 
-- **Anmelde-Laptop:** nur click+tt, **kein MKTT**. Wird **abends für die Abrechnung** genutzt.  
+- **Laptop 1 (Anmeldung, Einzel-Schlange):** nur click+tt, **kein MKTT**; Anmeldung, Nachmeldung, Kasse. Wird **abends für die Abrechnung** genutzt.  
+- **Laptop 2 (Anmeldung, Doppel-Schlange):** nur click+tt; legt die **Doppel** an (zeitaufwändig, daher eigener Rechner und eigene Schlange; Anleitung: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)). Alternativ den **iPad-Browser** nutzen – dann 3 Laptops insgesamt.  
 - **Laptop A (Turnierleitung):** MKTT **mit der Datenbank**. Muss während des Turniers durchgehend laufen (Netzteil, kein Ruhezustand).  
 - **Laptop B (Turnierleitung):** MKTT, **verbunden mit der Datenbank von Laptop A**.  
-- **Drucker:** steht an der Turnierleitung und ist mit dem **Hotspot von iPad 2** verbunden.  
+- **Drucker:** steht an der Turnierleitung und ist per WLAN mit dem **Hotspot von iPad 2** verbunden.  
+- **Alle Verbindungen sind WLAN** (Hotspots, Drucker, Datenbankzugriff von Laptop B); es gibt keine Kabelverbindungen.  
 - Die Anmeldung und die Turnierleitung tauschen Daten **nur über Papier** aus (siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md)).
 
 ---
@@ -63,14 +68,13 @@ flowchart LR
 
 | Anzahl | Artikel | Verwendung |
 | :---: | :--- | :--- |
-| 3 | Laptops (inkl. Netzteil) | 1× Anmeldung, 2× Turnierleitung |
+| 4 | Laptops (inkl. Netzteil) | 2× Anmeldung (Einzel-/Doppel-Schlange), 2× Turnierleitung. Alternativ 3 Laptops + iPad-Browser für Doppel |
 | 2 | iPads mit eSIM (Hotspot) inkl. Ladekabel | 1× Anmeldung, 1× Turnierleitung |
 | 1 | Drucker (Laser empfohlen, WLAN-fähig) | Turnierleitung |
 | 1 | Ersatz-Tonersatz | Reserve |
 | 1 | USB-Kabel für Drucker | Notfallanschluss, falls WLAN ausfällt |
-| 3 | Mehrfachsteckdosen (Verlängerung) | Strom Anmeldung/Turnierleitung |
+| 4 | Mehrfachsteckdosen (Verlängerung) | Strom Anmeldung/Turnierleitung |
 | 2 | USB-Sticks | Datenbanksicherung |
-| 1 | LAN-Kabel / kleiner Switch (optional) | stabile Verbindung Laptop B ↔ Laptop A |
 | 2 | Powerbanks (optional) | Hotspot-iPads bei Stromausfall |
 
 ### Spielbetrieb (18 Tische)
@@ -92,6 +96,7 @@ flowchart LR
 | ca. 60 Blatt | Urkundenpapier (A4, dicker) | Urkunden |
 | 1 | Geldkassette + Wechselgeld | Startgeld (Anmeldung) |
 | 10 | Kugelschreiber (Anmeldung/Turnierleitung) | Zettel abhaken |
+| 7 | Doppel-Zettel (Vorlage in der Doppel-Anleitung) | je Konkurrenz ausdrucken (+7 Reserve) |
 | 3 | Marker / Textmarker | Listen abhaken |
 | 2 | Tacker + Büroklammern + Ordner | Zettel nach Tisch/Runde ablegen |
 | 1 | Klebeband / Schere | Aushänge |
@@ -136,6 +141,7 @@ Mit 15 % Reserve (Fehldrucke, Nachdrucke, Neuaufrufe):
 | :--- | :--- | :---: |
 | Spielerlisten (morgens + aktualisiert bei Meldeschluss) | 7 Konkurrenzen × 2 Seiten × 2 | 28 |
 | Nachmelde-Zettel | 7 + 7 Reserve | 14 |
+| Doppel-Zettel | 7 + 7 Reserve | 14 |
 | Gruppeneinteilung / Tabellen | 7 × 3 | 21 |
 | K.-o.-Plan Einzel | 7 × 2 | 14 |
 | K.-o.-Plan Doppel | 7 × 2 | 14 |
@@ -143,16 +149,16 @@ Mit 15 % Reserve (Fehldrucke, Nachdrucke, Neuaufrufe):
 | Checklisten Turnierleitung | 7 × 2 | 14 |
 | Aushänge (Zeitplan, Hallenplan, Hinweise) | pauschal | 10 |
 | Abrechnung / Kassenlisten (3 Tage) | pauschal | 15 |
-| **Summe sonstige Ausdrucke** |  | **144** |
+| **Summe sonstige Ausdrucke** |  | **158** |
 
 ### Gesamtbedarf
 
 | Position | Realistisch | Maximal |
 | :--- | :---: | :---: |
 | Spielzettel (A4-Seiten) | 94 | 160 |
-| Sonstige Ausdrucke | 144 | 144 |
-| **Summe** | **238** | **304** |
-| + Reserve 30 % (Papierstau, Testdrucke, Fehler) | **ca. 310** | **ca. 395** |
+| Sonstige Ausdrucke | 158 | 158 |
+| **Summe** | **252** | **318** |
+| + Reserve 30 % (Papierstau, Testdrucke, Fehler) | **ca. 330** | **ca. 415** |
 
 **Empfehlung:** **1 Paket (500 Blatt)** reicht rechnerisch; zur Sicherheit **2 Pakete (1.000 Blatt)** mitnehmen. Zusätzlich **ca. 60 Blatt Urkundenpapier** (7 Konkurrenzen × (3 Einzel + 4 Doppel-Spieler) = 49 Urkunden + Reserve).
 
@@ -161,6 +167,7 @@ Mit 15 % Reserve (Fehldrucke, Nachdrucke, Neuaufrufe):
 ## 🔗 Verwandte Dokumente  
 - [Hauptübersicht & Zeitplan (README.md)](README.md)  
 - [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md)  
-- [Nachmelde-Zettel (Druckvorlage)](nachmeldeliste_vorlage.md)  
+- [Nachmelde-Zettel (Druckvorlage)](nachmeldeliste_vorlage.md)
+- [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)  
 - [MKTT-Schritt-für-Schritt-Leitfaden](mktt_anleitung.md)  
 - [Checkliste & Notfallkontakte](checkliste.md)  
