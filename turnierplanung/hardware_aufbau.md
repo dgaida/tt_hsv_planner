@@ -96,7 +96,7 @@ flowchart LR
 
 | Anzahl | Artikel | Verwendung |
 | :---: | :--- | :--- |
-| 2 Pakete (à 500 Blatt) | Druckerpapier A4 80 g | siehe Papierberechnung |
+| 3 Pakete (à 500 Blatt) | Druckerpapier A4 80 g | siehe Papierberechnung (2 Pakete Plan, 1 Reserve) |
 | ca. 60 Blatt | Urkundenpapier (A4, dicker) | Urkunden |
 | 1 | Geldkassette + Wechselgeld | Startgeld (Anmeldung) |
 | 10 | Kugelschreiber (Anmeldung/Turnierleitung) | Zettel abhaken |
@@ -116,7 +116,7 @@ flowchart LR
 - **Realistisch:** Meldestand **+ 10 % Nachmeldungen** = ca. 331 Einzel; Doppel mit Reserve **8 Paare je Konkurrenz**.  
 - **Maximal:** Meldestand **+ 25 % Nachmeldungen** = ca. 376 Einzel; Doppel mit Reserve **14 Paare je Konkurrenz**.  
 - System: 4er-Gruppen, je Gruppe 6 Spiele; Erst- und Zweitplatzierte in die K.-o.-Runde; im Einzel Spiel um Platz 3; im Doppel KO ohne Spiel um Platz 3, Doppelpaare = n/2.  
-- Spielzettel: **8 Zettel pro A4-Seite** (Druckereinstellung „8x A4 hoch“).
+- Spielzettel: Druckereinstellung „8x A4 hoch“ = max. 8 Zettel pro A4-Seite. **Da Tische sofort belegt werden müssen, wird bei Aufruf gedruckt und die Seiten sind oft nur mit 2–3 Paarungen gefüllt.** Gerechnet wird deshalb mit **durchschnittlich 3 Spielen pro Seite (realistisch)** bzw. **2 Spielen pro Seite (ungünstig/maximal)**, nicht mit 8.
 
 ### Spielzettel
 
@@ -135,8 +135,9 @@ Spiele je Konkurrenz mit n Teilnehmern:
 
 Mit 15 % Reserve (Fehldrucke, Nachdrucke, Neuaufrufe):
 
-- **Realistisch:** 711 · 1,15 ≈ 818 Zettel ÷ 8 = **ca. 103 Seiten**  
-- **Maximal:** 843 · 1,15 ≈ 970 Zettel ÷ 8 = **ca. 122 Seiten**
+- **Realistisch:** 711 · 1,15 ≈ 818 Zettel ÷ 3 = **ca. 273 Seiten**  
+- **Maximal:** 843 · 1,15 ≈ 970 Zettel ÷ 2 = **ca. 485 Seiten**  
+- Zum Vergleich: Bei voller Belegung (8 pro Seite) wären es nur 103 bzw. 122 Seiten – das ist unrealistisch.
 
 ### Sonstige Ausdrucke
 
@@ -158,12 +159,12 @@ Mit 15 % Reserve (Fehldrucke, Nachdrucke, Neuaufrufe):
 
 | Position | Realistisch | Maximal |
 | :--- | :---: | :---: |
-| Spielzettel (A4-Seiten) | 103 | 122 |
+| Spielzettel (A4-Seiten) | 273 | 485 |
 | Sonstige Ausdrucke | 158 | 158 |
-| **Summe** | **261** | **280** |
-| + Reserve 30 % (Papierstau, Testdrucke, Fehler) | **ca. 340** | **ca. 365** |
+| **Summe** | **431** | **643** |
+| + Reserve 30 % (Papierstau, Testdrucke, Fehler) | **ca. 560** | **ca. 835** |
 
-**Empfehlung:** **1 Paket (500 Blatt)** reicht rechnerisch; zur Sicherheit **2 Pakete (1.000 Blatt)** mitnehmen. Zusätzlich **ca. 60 Blatt Urkundenpapier** (7 Konkurrenzen × (3 Einzel + 4 Doppel-Spieler) = 49 Urkunden + Reserve).
+**Empfehlung:** **2 Pakete (1.000 Blatt)** mitnehmen; im ungünstigen Fall (nur 2 Paarungen je Seite) wird das knapp, daher **ein drittes Paket (1.500 Blatt)** als Reserve bereithalten. Papier sparen: möglichst erst bei 3–4 freien Tischen aufrufen (siehe Zettelsystem), dann sind die Seiten besser gefüllt. Zusätzlich **ca. 60 Blatt Urkundenpapier** (7 Konkurrenzen × (3 Einzel + 4 Doppel-Spieler) = 49 Urkunden + Reserve).
 
 > Bei 301 Einzelmeldungen ergibt sich erwartetes Startgeld von ca. **2.900 €** (22 Jugend × 5 € + 279 Erwachsene × 10 €) – Wechselgeld und Kassenführung entsprechend einplanen.
 
