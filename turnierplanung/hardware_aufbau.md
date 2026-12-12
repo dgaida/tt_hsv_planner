@@ -29,6 +29,7 @@ flowchart LR
         IPAD2["iPad 2<br/>eSIM + Hotspot"]
         LAPA["Laptop A<br/>MKTT + Turnierdatenbank"]
         LAPB["Laptop B<br/>MKTT (verbunden mit<br/>Datenbank auf Laptop A)"]
+        MON["Großer Monitor<br/>Spielleitung (Spielplan/Tische)"]
         DRU["Drucker<br/>8x A4 hoch"]
         BECH["Becher je Tisch<br/>Spielzettel + Stift + Ball"]
         IPAD2 -- "WLAN (Hotspot)" --> LAPA
@@ -36,6 +37,7 @@ flowchart LR
         IPAD2 -- "WLAN (Hotspot)" --> DRU
         LAPB -- "Datenbankverbindung (WLAN)" --> LAPA
         LAPA -- "Druck" --> DRU
+        LAPA -- "HDMI/Kabel" --> MON
         DRU -. "Spielzettel" .-> BECH
     end
 
@@ -50,14 +52,15 @@ flowchart LR
 | Ort | Geräte | Verbindung |
 | :--- | :--- | :--- |
 | **Anmeldung** | iPad 1, 2 Laptops (Einzel- und Doppel-Schlange) | Beide Laptops per WLAN über **Hotspot von iPad 1** im Internet → click+tt |
-| **Turnierleitung** | iPad 2, 2 Laptops, 1 Drucker | Laptop A, Laptop B und Drucker im **Hotspot von iPad 2**; Laptop B greift auf die MKTT-Datenbank von Laptop A zu |
+| **Turnierleitung** | iPad 2, 2 Laptops, 1 Drucker, 1 großer Monitor | Laptop A, Laptop B und Drucker im **Hotspot von iPad 2**; Laptop B greift auf die MKTT-Datenbank von Laptop A zu |
 
 - **Laptop 1 (Anmeldung, Einzel-Schlange):** nur click+tt, **kein MKTT**; Anmeldung, Nachmeldung, Kasse. Wird **abends für die Abrechnung** genutzt.  
 - **Laptop 2 (Anmeldung, Doppel-Schlange):** nur click+tt; legt die **Doppel** an (zeitaufwändig, daher eigener Rechner und eigene Schlange; Anleitung: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)). Alternativ den **iPad-Browser** nutzen – dann 3 Laptops insgesamt.  
 - **Laptop A (Turnierleitung):** MKTT **mit der Datenbank**. Muss während des Turniers durchgehend laufen (Netzteil, kein Ruhezustand).  
 - **Laptop B (Turnierleitung):** MKTT, **verbunden mit der Datenbank von Laptop A**.  
+- **Großer Monitor (Spielleitung):** hängt per HDMI/DisplayPort an Laptop A (oder B) und zeigt als zweiter Bildschirm Tischbelegung/Spielplan, damit man freie Tische und offene Spiele auf einen Blick sieht (Aufruf bei 3–4 freien Tischen).  
 - **Drucker:** steht an der Turnierleitung und ist per WLAN mit dem **Hotspot von iPad 2** verbunden.  
-- **Alle Verbindungen sind WLAN** (Hotspots, Drucker, Datenbankzugriff von Laptop B); es gibt keine Kabelverbindungen.  
+- **Alle Funkverbindungen sind WLAN** (Hotspots, Drucker, Datenbankzugriff von Laptop B); nur der Monitor hängt per Kabel am Laptop.  
 - Die Anmeldung und die Turnierleitung tauschen Daten **nur über Papier** aus (siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md)).
 
 ---
@@ -70,6 +73,7 @@ flowchart LR
 | :---: | :--- | :--- |
 | 4 | Laptops (inkl. Netzteil) | 2× Anmeldung (Einzel-/Doppel-Schlange), 2× Turnierleitung. Alternativ 3 Laptops + iPad-Browser für Doppel |
 | 2 | iPads mit eSIM (Hotspot) inkl. Ladekabel | 1× Anmeldung, 1× Turnierleitung |
+| 1 | Großer Monitor (z. B. 27 Zoll) + HDMI-Kabel (ggf. Adapter) + Netzkabel | Spielleitung (Turnierleitung) |
 | 1 | Drucker (Laser empfohlen, WLAN-fähig) | Turnierleitung |
 | 1 | Ersatz-Tonersatz | Reserve |
 | 1 | USB-Kabel für Drucker | Notfallanschluss, falls WLAN ausfällt |
@@ -155,12 +159,14 @@ Mit 15 % Reserve (Fehldrucke, Nachdrucke, Neuaufrufe):
 
 | Position | Realistisch | Maximal |
 | :--- | :---: | :---: |
-| Spielzettel (A4-Seiten) | 94 | 160 |
+| Spielzettel (A4-Seiten) | 103 | 122 |
 | Sonstige Ausdrucke | 158 | 158 |
-| **Summe** | **252** | **318** |
-| + Reserve 30 % (Papierstau, Testdrucke, Fehler) | **ca. 330** | **ca. 415** |
+| **Summe** | **261** | **280** |
+| + Reserve 30 % (Papierstau, Testdrucke, Fehler) | **ca. 340** | **ca. 365** |
 
 **Empfehlung:** **1 Paket (500 Blatt)** reicht rechnerisch; zur Sicherheit **2 Pakete (1.000 Blatt)** mitnehmen. Zusätzlich **ca. 60 Blatt Urkundenpapier** (7 Konkurrenzen × (3 Einzel + 4 Doppel-Spieler) = 49 Urkunden + Reserve).
+
+> Bei 301 Einzelmeldungen ergibt sich erwartetes Startgeld von ca. **2.900 €** (22 Jugend × 5 € + 279 Erwachsene × 10 €) – Wechselgeld und Kassenführung entsprechend einplanen.
 
 ---
 

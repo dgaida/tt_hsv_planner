@@ -68,7 +68,8 @@ Anmeldung und Turnierleitung sind räumlich getrennt. Die Rechner beider Orte la
 - **Anmeldung (2 Laptops, nur click+tt; zwei Schlangen):**  
   - **Schlange 1 (Einzel, Laptop 1):** Anmeldung, Nachmeldung, Kasse.  
   - **Schlange 2 (Doppel, Laptop 2):** Doppel werden **bei der Anmeldung in click+tt angelegt**, weil man in MKTT nicht sehen kann, wer noch keinen Doppelpartner hat. Das ist zeitaufwändig, daher eigener Rechner. Anleitung: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md). Alternativ statt Laptop 2 den iPad-Browser nutzen (3 Laptops).  
-  - Alle Verbindungen laufen per **WLAN**.  
+  - Alle Funkverbindungen laufen per **WLAN**.  
+  - **Turnierleitung:** 2 Laptops (MKTT) plus ein **großer Monitor** für die Spielleitung (Tischbelegung/Spielplan), angeschlossen an einen Laptop.  
   - Anmeldung und Nachmeldung erfolgen **ausschließlich in click+tt**. Dort läuft **kein MKTT**.  
   - Es liegt ein **iPad (eSIM, Hotspot)** bei der Anmeldung, über das der Laptop Internet hat.  
   - An der Anmeldung liegen **Zettel mit der Spielerliste je Konkurrenz**. Angemeldete und bezahlte Spieler werden **angehakt**. **Nachmeldungen** werden in click+tt erfasst und **per Hand** auf dem Nachmelde-Zettel notiert (Name, Vorname, Verein – [Druckvorlage je Konkurrenz](nachmeldeliste_vorlage.md)).  
