@@ -41,19 +41,19 @@
 
 ## 📋 Ablaufschritte für die Turnierleitung vor Ort
 
-1. **Bis 16:00 Uhr (Anmeldung & Mehrfachstart-Prüfung):**  
-   - Auf Laptop 2 Anwesenheit erfassen (*Bezahlt* = *Anwesend*). Startgeld: 10 € (inkl. Doppel).  
-   - **Wichtige Mehrfachstart-Prüfung:** Falls Spieler aus der Jugend 19 oder Klasse F mitspielen möchten: Ein Start ist **nur dann zulässig**, wenn das vorherige Turnier für diesen Spieler bereits **vollständig beendet** ist (keine offenen Einzel- oder Doppelspiele)! Der Spieler muss sich nach Turnierende erneut an Laptop 2 anmelden und das Startgeld für Klasse B entrichten.  
-   - Nachmeldungen über Laptop 3 in click-TT erfassen, an Laptop 2 bezahlen lassen, Online-Spielerabgleich ausführen.  
+1. **Bis 16:00 Uhr (Anmeldung über click+tt & Mehrfachstart-Prüfung):**  
+   - Spielerliste Klasse B liegt an der Anmeldung. Angemeldete und bezahlte Spieler (10 € inkl. Doppel) werden **abgehakt**.  
+   - **Wichtige Mehrfachstart-Prüfung:** Falls Spieler aus der Jugend 19 oder Klasse F mitspielen möchten: Ein Start ist **nur dann zulässig**, wenn das vorherige Turnier für diesen Spieler bereits **vollständig beendet** ist (keine offenen Einzel- oder Doppelspiele)! Der Spieler muss sich nach Turnierende erneut an der Anmeldung anmelden und das Startgeld für Klasse B entrichten.  
+   - Doppel an der Doppel-Schlange in click+tt anlegen ([Anleitung](clicktt_doppel_anleitung.md)). Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
    - Details: Siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md).  
 2. **16:00 bis 16:15 Uhr (Meldeschluss & Auslosungsvorbereitung):**  
-   - Nach 16:00 Uhr keine Meldungen mehr für Montag annehmen.  
-   - Q-TTR-Bereich kontrollieren: 1400 bis 1800 Punkte.  
-   - Nicht erschienene Spieler streichen. MKTT-Einstellungen prüfen.  
+   - Nach 16:00 Uhr keine Meldungen mehr für Montag annehmen; Zettel zur Turnierleitung.  
+   - Turnierleitung: ggf. Online-Spielerabgleich, alle Anwesenden laut Zettel in MKTT abhaken (*Bezahlt* = *Anwesend*).  
+   - Q-TTR-Bereich kontrollieren: 1400 bis 1800 Punkte. MKTT-Einstellungen prüfen.  
 3. **16:15 Uhr (Auslosung Einzel):**  
-   - Gruppenauslosung durchführen und plausibilisieren, danach „Spiele erstellen“.  
+   - Gruppenauslosung durchführen und plausibilisieren, danach „Spiele erstellen“ (**nicht** auf *Schirizettel* klicken).  
 4. **16:30 Uhr (Start Einzel-Gruppenphase):**  
-   - Auf Laptop 1 den Spielbetrieb für Klasse B starten.  
+   - Spielbetrieb für Klasse B starten: erst aufrufen, wenn 3–4 Tische frei sind; Spielzettel, Stift und Ball im Becher an der Turnierleitung ausgeben.  
    - Parallel laufen noch Endrunden aus Jugend 19 und/oder F auf freien Tischen.  
 5. **Nach Gruppenphase (Start Doppel):**  
    - Doppelpaarungen manuell zusammenstellen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
@@ -70,7 +70,7 @@
 ## 🔗 Nützliche Links & Vertiefungen  
 - [Hauptübersicht & Zeitplan (README.md)](README.md)  
 - [MKTT-Schritt-für-Schritt-Leitfaden](mktt_anleitung.md)  
-- [Anmeldung, Nachmeldung & 3-Schlangen-System](anmeldung_nachmeldung.md)  
+- [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md)  
 - [Spielsysteme & Doppel-Einstellungen](spielsysteme_doppel.md)  
 - [click-TT Export-Anleitung](clicktt_export.md)  
 - [Checkliste & Notfallkontakte](checkliste.md)  

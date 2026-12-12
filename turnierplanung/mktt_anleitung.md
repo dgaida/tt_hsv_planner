@@ -16,11 +16,17 @@ Vor Auslosung, Start einer neuen Runde und Ergebnisexport immer Konkurrenz, Teil
 ## 1. Vor dem Turnier: Rechner und Daten vorbereiten
 
 1. **Unterlagen bereitlegen:** Genehmigte Ausschreibung, Zeitplan, Liste der sieben Konkurrenzen, Meldeinformationen, Setzungsregeln und Ansprechpartner bereithalten.  
-2. **MKTT testen:** Programmstart, Lizenz, Internetverbindung und Drucker prüfen. Bei mehreren Rechnern Vernetzung und Arbeitsablauf vorab testen.  
+2. **MKTT testen:** Programmstart, Lizenz, Internetverbindung (iPad-Hotspot der Turnierleitung) und Drucker prüfen. Zwei Laptops: MKTT mit Datenbank auf Laptop A, Laptop B verbindet sich mit dieser Datenbank – Verbindung vorab testen. Hardwareaufbau: [Hardwareaufbau & Stückliste](hardware_aufbau.md).  
 3. **Turnierordner anlegen:** Einen eindeutigen Ordner wie `HSV_Turnier_2026` für Importdateien, Exporte und Sicherungen anlegen.  
 4. **Teilnehmerdatei herunterladen:** Im Vereinszugang von click-TT das richtige Turnier öffnen und, sofern angeboten, die Teilnehmerdatei/XML herunterladen. Turniername und Datum prüfen.  
 5. **Turnier importieren:** In MKTT eine Turnierdatenbank anlegen oder öffnen und über `Neues Turnier (Import)` die passende Datei importieren. Danach Turniername, Datum und Konkurrenzen kontrollieren.  
-6. **Tischplan und Ausdrucke:** Im Bereich `Einstellungen` den Tischplan an die Halle anpassen (18 Tische: 16 Andro, 2 Donic). Falls Spielzettel gedruckt werden, Testdruck machen.  
+6. **Tischplan und Standardeinstellungen:** Im Bereich `Einstellungen` den Tischplan an die Halle anpassen (18 Tische: 16 Andro, 2 Donic) und folgende Standardeinstellungen eintragen:  
+   - **Druckereinstellungen:** `8x A4 hoch (Format A4)`  
+   - **„Ausdruck bei Aufruf“** anhaken  
+   - **„MKTTlive Verbindung aktiv“** anhaken  
+   
+   Danach Testdruck machen.  
+6a. **Spielerlisten drucken:** Morgens vor Turnierstart die angemeldeten Konkurrenzen aus click+tt importieren (`Spielerabgleich`) und die **Spielerliste je Konkurrenz** drucken (für die Anmeldung zum Abhaken). Zusätzlich die [Nachmelde-Zettel](nachmeldeliste_vorlage.md) drucken.  
 7. **Sicherung erstellen:** Vor dem ersten Spiel und danach bei Schichtwechseln sowie am Tagesende eine Kopie der Turnierdatenbank erstellen; zusätzlich auf einem zweiten Medium (USB-Stick) sichern.  
 
 ---
@@ -41,17 +47,16 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 
 ## 3. Anmeldung am Turniertag
 
-8. **Schlangen & Laptop-Aufteilung morgens:**  
-   - Morgens gibt es 3 Schlangen: Laptop 1 wickelt die erste Klasse des Tages ab (Mo: Jugend 19; Di: Klasse C; Mi: Klasse D), Laptop 2 die übrigen Klassen des Tages, und Laptop 3 erfasst Nachmeldungen in click-TT.  
-   - Sobald die erste Klasse ausgelost wird (11:45 Uhr), wird Laptop 1 aus der Anmeldung genommen und übernimmt den Spielbetrieb. Laptop 2 übernimmt ab dann alle weiteren regulären Anmeldungen.  
+8. **Anmeldung (click+tt) und Turnierleitung (MKTT) getrennt:**  
+   - Die Anmeldung läuft an **zwei Laptops nur über click+tt** (Schlange 1 Einzel, Schlange 2 Doppel; Doppelpaare werden dort in click+tt angelegt, siehe [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)) (Internet über das iPad der Anmeldung). Dort gibt es **kein MKTT**. Der Zettel mit der Spielerliste liegt aus; Angemeldete, die bezahlt haben, werden **angehakt**. Nachmeldungen werden in click+tt erfasst und **per Hand** auf dem Nachmelde-Zettel notiert (Name, Vorname, Verein).  
+   - Bei Meldeschluss geht der Zettel an die Turnierleitung. Die Turnierleitung (2 Laptops mit MKTT) hakt alle anwesenden Spieler der Konkurrenz in MKTT ab.  
 9. **Konkurrenz auswählen & Anwesenheit erfassen:**  
-   - Im Register `Spieler` die Konkurrenz auswählen und erschienene Spieler als anwesend markieren.  
+   - Im Register `Spieler` die Konkurrenz auswählen und die auf dem Zettel angehakten Spieler als anwesend markieren.  
    - *(Wichtig: Im Menü `Spielerinfo` heißt die Spalte **Bezahlt**, im Menü `Spieler` heißt sie **Anwesend** – beides meint das Gleiche!)*  
-   - Startgeld für jede gestartete Turnierklasse separat kassieren (Jugend 5 €, Erwachsene 10 €; Doppel jeweils inklusive).  
+   - Startgeld wird an der Anmeldung kassiert (Jugend 5 €, Erwachsene 10 €; Doppel inklusive).  
    - **Mehrfachstart:** Spieler melden sich immer nur für eine Klasse an. Erst nach vollständigem Abschluss der vorherigen Klasse (keine offenen Einzel- oder Doppelspiele) muss sich der Spieler erneut für die zweite Klasse anmelden und bezahlen.  
-10. **Nachmeldungen erfassen:** Nachmeldungen nur entsprechend der Ausschreibung zulassen (bis 30 Minuten vor Start).  
-    *(Nachmeldungen werden über den separaten **Laptop 3** direkt in **click-TT** erfasst, nicht lokal frei eingetippt. Siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md)).*  
-11. **click-TT-Abgleich beachten:** Am Anmelde-Laptop im Menü `Spielerabgleich` die Option `click-TT Teilnehmerliste erneut importieren (direkt online)` wählen. Danach den Haken bei *Anwesend* setzen. Namen und Vereinsangaben müssen übereinstimmen.  
+10. **Nachmeldungen:** Nachmeldungen nur entsprechend der Ausschreibung zulassen (bis 30 Minuten vor Start). Sie werden an der Anmeldung in click+tt erfasst, nicht lokal frei in MKTT eingetippt. Siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md).  
+11. **click-TT-Abgleich in MKTT:** Bei Meldeschluss in MKTT im Menü `Spielerabgleich` die Option `click-TT Teilnehmerliste erneut importieren (direkt online)` wählen (Internet über das iPad der Turnierleitung), damit die Nachmelder erscheinen. Danach die Haken bei *Anwesend* anhand des Zettels setzen. Namen und Vereinsangaben müssen übereinstimmen.  
 12. **Startnummern & Setzungen prüfen:**  
     - Es werden **keine Startnummern** vergeben!  
     - Setzungen nach den offiziellen Q-TTR-Werten (vom 11.08.2026) prüfen und `Spieler setzen` verwenden. Vor der Auslosung möglichst nach dem Vier-Augen-Prinzip zweitprüfen lassen.  
@@ -64,9 +69,9 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 14. **Richtige Konkurrenz öffnen:** Im Bereich `Gruppeneinteilung` die Konkurrenz auswählen und den Namen erneut kontrollieren.  
 15. **Gruppen oder KO-Feld bilden:** Das in Ausschreibung und Setzungsregeln vorgesehene System verwenden (4er-Gruppen).  
 16. **Auslosung kontrollieren:** Prüfen, ob alle anwesenden Teilnehmer enthalten sind, niemand doppelt vorkommt und Paarungen/Freilose plausibel sind (Vereinstrennung beachten).  
-17. **Spiele erstellen:** Nach der Kontrolle `Spiele erstellen` wählen und die erzeugten Begegnungen prüfen.  
+17. **Spiele erstellen:** Nach der Kontrolle `Spiele erstellen` wählen und die erzeugten Begegnungen prüfen. **Nicht auf *Schirizettel* klicken** – sonst werden alle Spiele auf einmal gedruckt. Gedruckt wird stattdessen beim Aufruf („Ausdruck bei Aufruf“).  
 18. **Tische zuweisen:** Zum `Spielbetrieb` wechseln und freie Tische verwenden oder Begegnungen manuell zuweisen (18 Tische verfügbar).  
-19. **Spieler aufrufen:** Konkurrenz, Runde, Gegner und Tischnummer klar und deutlich über Mikrofon/Halle aufrufen. Falls vorgesehen Spielzettel ausgeben.  
+19. **Spieler aufrufen:** **Erst neu aufrufen, wenn 3–4 Tische frei sind.** Konkurrenz, Runde, Gegner und Tischnummer klar über Mikrofon/Halle aufrufen. Die aufgerufenen Spieler kommen zur Turnierleitung und holen **Spielzettel, Stift und Ball in einem Becher** ab (ein Becher je Tisch, 18 Becher).  
 
 ---
 
@@ -84,7 +89,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 ## 6. KO-Endrunde, Platzierungen und Siegerehrung
 
 26. **Qualifikanten kontrollieren:** Bei der Gruppenphase die jeweils Erst- und Zweitplatzierten anhand der Ausschreibung und MKTT-Auswertung prüfen.  
-27. **Doppel starten:** Die Doppelkonkurrenz startet, **sobald die Gruppenphase im Einzel durch ist**. Doppelpaare manuell anlegen (MKTT kann dies nicht automatisch; siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
+27. **Doppel starten:** Die Doppelkonkurrenz startet, **sobald die Gruppenphase im Einzel durch ist**. Doppelpaare sind bereits an der Anmeldung in click+tt angelegt und kommen per Spielerabgleich nach MKTT; Paare im Menü Spieler / Paare kontrollieren, übrige Spieler ohne Partner manuell zuordnen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
 28. **Endrunde erzeugen:** Endrunden-/KO-Funktion nutzen; Paarungen, Setzungen und Freilose kontrollieren.  
     *(Aufpassen: Im Einzel wird das Spiel um Platz 3 ausgetragen; im Doppel nicht).*  
 29. **Endrundenspiele durchführen:** Spiele freigeben, Tische zuweisen, Spieler aufrufen und Ergebnisse erfassen.  
@@ -99,7 +104,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 33. **Offene Spiele prüfen:** Kontrollieren, ob alle vorgesehenen Begegnungen einen korrekten Status haben und keine Ergebnisse fehlen.  
 34. **Datenbank sichern:** MKTT-Datenbank und Exportdateien sichern; eine Kopie außerhalb des Turnierrechners auf einem USB-Stick aufbewahren.  
 35. **Übergabe notieren:** Abgeschlossene Konkurrenzen, offene Runden, Nachmeldungen, Sonderfälle, fehlende Ergebnisse und Speicherort der Sicherung im Übergabeprotokoll festhalten.  
-36. **Finanzen getrennt abrechnen:** Kassensturz, Startgelder, Cafeteriaeinnahmen und Ausgaben separat dokumentieren. Finanzdaten gehören **nicht** in MKTT-Ergebnisfelder!  
+36. **Finanzen getrennt abrechnen:** Abends auf dem **Anmelde-Laptop** (click+tt) und mit den abgehakten Zetteln: Kassensturz, Startgelder, Cafeteriaeinnahmen und Ausgaben separat dokumentieren. Finanzdaten gehören **nicht** in MKTT-Ergebnisfelder!  
 
 ---
 
@@ -117,7 +122,8 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 
 ## 🔗 Verwandte Dokumente  
 - [Hauptübersicht & Zeitplan (README.md)](README.md)  
-- [Anmeldung, Nachmeldung & 3-Schlangen-System](anmeldung_nachmeldung.md)  
+- [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md)  
+- [Hardwareaufbau & Stückliste](hardware_aufbau.md)  
 - [Spielsysteme & Doppelkonkurrenzen](spielsysteme_doppel.md)  
 - [click-TT Export-Anleitung](clicktt_export.md)  
 - [Checkliste & Notfallkontakte](checkliste.md)  

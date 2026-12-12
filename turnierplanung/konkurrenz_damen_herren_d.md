@@ -41,21 +41,20 @@
 
 ## 📋 Ablaufschritte für die Turnierleitung vor Ort
 
-1. **Vor 11:30 Uhr (Tagesstart & Anmeldung):**  
-   - Vortagesdatenbank sichern. Laptops vorbereiten.  
-   - Morgens gibt es 3 Schlangen: Laptop 1 (Schlange 1) übernimmt die Anmeldung für Klasse D (Startgeld 10 € inkl. Doppel; *Bezahlt* = *Anwesend*); Laptop 2 (Schlange 2) übernimmt Voranmeldungen für Klasse A; Laptop 3 (Schlange 3) übernimmt click-TT Nachmeldungen.  
-   - Nachmeldungen über Laptop 3 in click-TT anlegen, an Laptop 1 bezahlen lassen und per Spielerabgleich synchronisieren.  
+1. **Vor 11:30 Uhr (Tagesstart & Anmeldung über click+tt):**  
+   - Vortagesdatenbank sichern. Click+tt-Meldungen in MKTT importieren, Spielerlisten (D und A) drucken und zur Anmeldung bringen.  
+   - An der Anmeldung (Laptop, nur click+tt): Angemeldete und bezahlte Spieler (10 € inkl. Doppel) auf der Spielerliste **abhaken**.  
+   - Doppel an der Doppel-Schlange in click+tt anlegen ([Anleitung](clicktt_doppel_anleitung.md)). Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
    - Details: Siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md).  
 2. **11:30 bis 11:45 Uhr (Vorbereitung & Kontrolle):**  
-   - Meldeschluss um 11:30 Uhr strikt einhalten.  
-   - Q-TTR-Bereich kontrollieren: maximal 1450 Punkte.  
-   - Nicht erschienene Spieler austragen. MKTT-Einstellungen prüfen.  
-3. **11:45 Uhr (Auslosung Einzel & Phasenwechsel Laptop 1):**  
-   - **Laptop 1 wird aus der Anmeldung genommen.**  
-   - Gruppen auf Laptop 1 auslosen, Plausibilität und Vereinstrennung prüfen, „Spiele erstellen“.  
+   - Meldeschluss um 11:30 Uhr strikt einhalten; Zettel zur Turnierleitung.  
+   - Turnierleitung: ggf. Online-Spielerabgleich, alle Anwesenden laut Zettel in MKTT abhaken (*Bezahlt* = *Anwesend*).  
+   - Q-TTR-Bereich kontrollieren: maximal 1450 Punkte. MKTT-Einstellungen prüfen.  
+3. **11:45 Uhr (Auslosung Einzel):**  
+   - Gruppen auslosen, Plausibilität und Vereinstrennung prüfen, „Spiele erstellen“ (**nicht** auf *Schirizettel* klicken).  
 4. **12:00 Uhr (Start Einzel-Gruppenphase):**  
-   - Spielbetrieb Klasse D auf Laptop 1 leiten.  
-   - Auf Laptop 2 parallel alle weiteren Voranmeldungen für Klasse A entgegennehmen (Meldeschluss 14:30 Uhr).  
+   - Erst aufrufen, wenn 3–4 Tische frei sind; Spieler holen Spielzettel, Stift und Ball im Becher bei der Turnierleitung ab.  
+   - An der Anmeldung laufen parallel die Anmeldungen für Klasse A (Meldeschluss 14:30 Uhr).  
 5. **Nach Abschluss der Gruppenphase (Start Doppel):**  
    - Doppelpaarungen manuell zusammenstellen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
    - K.-o.-Feld für Doppel erzeugen und starten.  
@@ -70,7 +69,7 @@
 ## 🔗 Nützliche Links & Vertiefungen  
 - [Hauptübersicht & Zeitplan (README.md)](README.md)  
 - [MKTT-Schritt-für-Schritt-Leitfaden](mktt_anleitung.md)  
-- [Anmeldung, Nachmeldung & 3-Schlangen-System](anmeldung_nachmeldung.md)  
+- [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md)  
 - [Spielsysteme & Doppel-Einstellungen](spielsysteme_doppel.md)  
 - [click-TT Export-Anleitung](clicktt_export.md)  
 - [Checkliste & Notfallkontakte](checkliste.md)  

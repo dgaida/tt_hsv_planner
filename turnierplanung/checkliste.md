@@ -12,28 +12,32 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
 - [ ] **1. Datenbank & Vorbereitung:** Richtige Turnierdatenbank geöffnet; Datensicherung auf USB-Stick vorhanden.  
 - [ ] **2. Ausschreibungs-Abgleich:** Konkurrenzname, Q-TTR-Grenzen und Startzeit mit der Ausschreibung abgeglichen.  
 - [ ] **3. Klasseneinstellungen in MKTT:**  
+  - [ ] Standard: Drucker „8x A4 hoch (Format A4)“, „Ausdruck bei Aufruf“ und „MKTTlive Verbindung aktiv“ angehakt.  
   - [ ] Einzel: Haken bei **„3. Platz ausspielen“** gesetzt!  
   - [ ] Doppel: Haken bei **„3. Platz ausspielen“ NICHT gesetzt**!  
 - [ ] **4. Anwesenheit & Nachmeldungen:**  
-  - [ ] Morgens 3 Schlangen aktiv (Laptop 1: erste Klasse des Tages; Laptop 2: spätere Klassen; Laptop 3: click-TT Nachmeldungen).  
-  - [ ] Laptop 1 ab 11:45 Uhr für Auslosung und Spielbetrieb freigegeben (weitere Anmeldungen nur noch an Laptop 2).  
-  - [ ] Alle erschienenen und bezahlten Spieler auf **Anwesend** gesetzt (*Bezahlt* = *Anwesend*).  
+  - [ ] Morgens click+tt in MKTT importiert, Spielerliste und Nachmelde-Zettel gedruckt und zur Anmeldung gebracht.  
+  - [ ] Anmeldung (2 Laptops nur click+tt: Einzel- und Doppel-Schlange): Spieler auf Spielerliste abgehakt (bezahlt); Nachmeldungen in click+tt erfasst **und** per Hand notiert (Name, Vorname, Verein).  
+  - [ ] Doppel an der Doppel-Schlange in click+tt angelegt (siehe [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)); Doppel-Zettel geführt, Spieler ohne Partner notiert.  
+  - [ ] Bei Meldeschluss alle Zettel (Spielerliste, Nachmeldungen, Doppel) an Turnierleitung übergeben.  
+  - [ ] Nach Spielerabgleich Doppelpaare in MKTT (Spieler / Paare) kontrolliert.  
+  - [ ] Online-Spielerabgleich in MKTT; alle anwesenden Spieler laut Zettel auf **Anwesend** gesetzt (*Bezahlt* = *Anwesend*).  
   - [ ] Startgeld kassiert (für jede Konkurrenz separat; Doppel inklusive).  
   - [ ] Mehrfachstarter kontrolliert: Vorherige Konkurrenz muss vollständig abgeschlossen sein (keine offenen Einzel/Doppel); Neuanmeldung erst danach!  
-  - [ ] Nachmeldungen über Laptop 3 in click-TT angelegt, an Anmelde-Laptop bezahlt und per Online-Spielerabgleich nach MKTT geholt.  
   - [ ] Nicht erschienene Spieler vor der Auslosung gestrichen.  
 - [ ] **5. Startnummern & Setzungen:**  
   - [ ] **Keine** Startnummern vergeben.  
   - [ ] Setzungen anhand der Q-TTR-Werte (Stichtag: 11.08.2026) geprüft und durch zweiten Helfer gegengeprüft.  
 - [ ] **6. Auslosung:**  
   - [ ] Gruppeneinteilung kontrolliert (keine doppelten Spieler, Vereinstrennung).  
-  - [ ] Schaltfläche **Spiele erstellen** betätigt.  
+  - [ ] Schaltfläche **Spiele erstellen** betätigt, **nicht** auf *Schirizettel* geklickt.  
 - [ ] **7. Spielbetrieb Einzel:**  
-  - [ ] Tische zugewiesen und Spieler per Mikrofon aufgerufen.  
+  - [ ] Erst aufgerufen, wenn 3–4 Tische frei waren (Ausdruck bei Aufruf).  
+  - [ ] Spielzettel, Stift und Ball im Becher (je Tisch ein Becher) an der Turnierleitung ausgegeben.  
   - [ ] Satzergebnisse exakt vom Spielzettel übernommen und kontrolliert.  
 - [ ] **8. Start Doppelkonkurrenz:**  
   - [ ] Start erst **nach Abschluss der Einzel-Gruppenphase**.  
-  - [ ] Doppelpaare **manuell** zusammengefügt (keine automatische Vergabe!).  
+  - [ ] Doppelpaare aus click+tt kontrolliert; Spieler ohne Partner **manuell** zugeordnet (keine automatische Vergabe!).  
   - [ ] K.-o.-Feld ausgelost und gestartet.  
 - [ ] **9. Endrunde Einzel:**  
   - [ ] Endrunde für Gruppen-1. und 2. erzeugt.  
@@ -45,7 +49,7 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
   - [ ] Vollständige Datenbanksicherung auf externen USB-Stick kopiert.  
   - [ ] Schichtübergabe notiert (offene Runden, Besonderheiten).  
   - [ ] Ergebnis-XML erzeugt und in click-TT importiert (Stichprobe geprüft).  
-  - [ ] Finanzen/Kasse separat abgerechnet (keine Kassenbuchung in MKTT).  
+  - [ ] Finanzen/Kasse abends am Anmelde-Laptop abgerechnet (keine Kassenbuchung in MKTT).  
 
 ---
 
@@ -91,6 +95,8 @@ Die folgenden Verbandsquellen bieten ausführliche Anleitungen und technische Un
 ## 🔗 Verwandte Dokumente  
 - [Hauptübersicht & Zeitplan (README.md)](README.md)  
 - [MKTT-Schritt-für-Schritt-Leitfaden](mktt_anleitung.md)  
-- [Anmeldung, Nachmeldung & 3-Schlangen-System](anmeldung_nachmeldung.md)  
+- [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md)  
+- [Hardwareaufbau & Stückliste](hardware_aufbau.md)  
+- [Nachmelde-Zettel (Druckvorlage)](nachmeldeliste_vorlage.md)  
 - [Spielsysteme & Doppelkonkurrenzen](spielsysteme_doppel.md)  
 - [click-TT Export-Anleitung](clicktt_export.md)  

@@ -54,53 +54,59 @@ Dieses Dokument dient der **Turnierleitung während des Turniers** als Leitfaden
    - Ein Parallelstart in überlappenden Konkurrenzen ist **nicht gestattet**.  
    - Erst wenn das vorherige Turnier für den Spieler **vollständig beendet** ist (keine offenen Einzel- oder Doppelspiele), muss der Spieler **erneut zur Anmeldung kommen** und sich für die nächste Klasse anmelden (vor dem jeweiligen Vor-Ort-Meldeschluss).  
    - Für jede Turnierklasse muss das Startgeld voll bezahlt werden (Doppel ist inklusive).  
-8. **Nachmeldungen – Getrennte Schlangen & Dritter Rechner:**  
-   - Für Nachmeldungen gibt es eine **eigene Schlange** und einen **dritten Laptop**.  
-   - Nachmeldungen werden direkt über **click-TT** erfasst (nicht direkt als lokale Freieingabe in MKTT).  
-   - Bezahlt wird **nicht** am Nachmelde-Laptop, sondern der Nachmelder stellt sich danach in die reguläre Anmeldeschlange.  
-   - Am Turnierrechner wird vor der Auslosung ein **Spielerabgleich mit click-TT** durchgeführt und der Haken bei *Anwesend* gesetzt.  
+8. **Anmeldung nur über click+tt, Turnierleitung nur über MKTT:**  
+   - Anmeldung und Nachmeldung laufen an **zwei Laptops (Einzel- und Doppel-Schlange) ausschließlich über click+tt** (kein MKTT-Rechner an der Anmeldung); Doppel werden dort in click+tt angelegt.  
+   - Übergabe an die Turnierleitung nur über **Zettel** (Spielerliste mit Haken + Nachmelde-Zettel); bei Meldeschluss hakt die Turnierleitung alle Anwesenden in MKTT ab.  
+9. **Spielzettel nur beim Aufruf drucken:** Nicht auf *Schirizettel* klicken; erst aufrufen, wenn 3–4 Tische frei sind. Spielzettel, Stift und Ball werden im **Becher (einer je Tisch)** an der Turnierleitung abgeholt.  
 
 ---
 
-## 💻 Rechnerkonzept & Arbeitsverteilung (3 Laptops & 3 Schlangen morgens)
+## 💻 Rechnerkonzept & Arbeitsverteilung (4 Laptops, 2 iPads, 1 Drucker)
 
-Zur Entzerrung des Turnierbetriebs arbeiten an der Turnierleitung drei Rechner. Morgens gibt es drei Schlangen, um den großen Einlass-Andrang schnell abzuarbeiten:
+Anmeldung und Turnierleitung sind räumlich getrennt. Die Rechner beider Orte lassen sich über den Hotspot nicht stabil verbinden. Deshalb gilt:
 
-- **Laptop 1 (Morgens Anmeldung 1. Klasse -> danach Spielbetrieb & Ergebnisse):**  
-  - **Morgens bis zur Auslosung (ca. 11:45 Uhr):** Laptop 1 wird für die Anmeldung genutzt und übernimmt die **Turnierklasse, die als erstes am Tag startet** (Mo: Jugend 19; Di: Damen/Herren C; Mi: Damen/Herren D).  
-  - **Ab Auslosung (11:45 Uhr):** Sobald die erste Konkurrenz ausgelost wird, wird **Laptop 1 aus der Anmeldung herausgenommen**. Ab dann steuert Laptop 1 exklusiv den laufenden Spielbetrieb, Aufrufe, Tischanweisungen, Ergebniseingabe sowie KO-Runden.  
-- **Laptop 2 (Anmeldung anderer Klassen & Vorbereitung):**  
-  - **Morgens:** Übernimmt die reguläre Anmeldung der anderen Konkurrenzen des Tages (am Mo: Klassen F und B; Di: Klasse E; Mi: Klasse A).  
-  - **Nach 11:45 Uhr:** Übernimmt **alle** weiteren regulären Anmeldungen, Nachmelde-Kassierungen, click-TT-Abgleiche und Vorbereitungen der folgenden Klassen.  
-- **Laptop 3 (Nachmeldungen click-TT):**  
-  - Separater Laptop (dritte Schlange) ausschließlich zur schnellen Datenerfassung von Nachmeldern im click-TT-Vereinsportal (kein Kassieren an Laptop 3).  
+- **Anmeldung (2 Laptops, nur click+tt; zwei Schlangen):**  
+  - **Schlange 1 (Einzel, Laptop 1):** Anmeldung, Nachmeldung, Kasse.  
+  - **Schlange 2 (Doppel, Laptop 2):** Doppel werden **bei der Anmeldung in click+tt angelegt**, weil man in MKTT nicht sehen kann, wer noch keinen Doppelpartner hat. Das ist zeitaufwändig, daher eigener Rechner. Anleitung: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md). Alternativ statt Laptop 2 den iPad-Browser nutzen (3 Laptops).  
+  - Alle Funkverbindungen laufen per **WLAN**.  
+  - **Turnierleitung:** 2 Laptops (MKTT) plus ein **großer Monitor** für die Spielleitung (Tischbelegung/Spielplan), angeschlossen an einen Laptop.  
+  - Anmeldung und Nachmeldung erfolgen **ausschließlich in click+tt**. Dort läuft **kein MKTT**.  
+  - Es liegt ein **iPad (eSIM, Hotspot)** bei der Anmeldung, über das der Laptop Internet hat.  
+  - An der Anmeldung liegen **Zettel mit der Spielerliste je Konkurrenz**. Angemeldete und bezahlte Spieler werden **angehakt**. **Nachmeldungen** werden in click+tt erfasst und **per Hand** auf dem Nachmelde-Zettel notiert (Name, Vorname, Verein – [Druckvorlage je Konkurrenz](nachmeldeliste_vorlage.md)).  
+  - Bei Meldeschluss geht der Zettel an die Turnierleitung.  
+  - **Abends** wird der Anmelde-Laptop für die **Abrechnung** genutzt.  
+- **Turnierleitung (2 Laptops, nur MKTT):**  
+  - Auf **beiden** Laptops läuft MKTT; auf **einem** läuft die **Datenbank**, der **andere** verbindet sich mit dieser Datenbank.  
+  - Das zweite **iPad (eSIM, Hotspot)** liegt bei der Turnierleitung. **Laptops und Drucker** sind mit diesem Hotspot verbunden.  
+  - **Morgens vor Turnierstart** werden die angemeldeten Konkurrenzen aus click+tt in MKTT **importiert (Spielerabgleich)** und die **Spielerliste je Konkurrenz gedruckt**.  
+  - Bei Meldeschluss hakt die Turnierleitung anhand des Zettels **alle anwesenden Spieler der Konkurrenz in MKTT** ab (*Anwesend*).  
 
-### Phasenweiser Ablaufplan an den Turniertagen
+Doppel werden an der Anmeldung in click+tt angelegt (nicht in MKTT). Der Aufbau ist im Diagramm dargestellt: [Hardwareaufbau & Stückliste](hardware_aufbau.md).
 
-#### Montag, 28.12.2026 (Jugend 19, F, B)
-| Zeitraum | Laufender Spielbetrieb | Offene Anmeldungen | Aufgabe Laptop 1 | Aufgabe Laptop 2 | Laptop 3 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **vor 11:45 Uhr** (3 Schlangen) | Noch keine Konkurrenz | Jugend 19 (bis 11:30), F (bis 13:30), B (bis 16:00) | **Schlange 1:** Anmeldung Jugend 19 | **Schlange 2:** Anmeldung Damen/Herren F und B | **Schlange 3:** Nachmeldungen click-TT |
-| **11:45 Uhr** | Auslosung Jugend 19 | F bis 13:30; B bis 16:00 | **Wird aus Anmeldung genommen:** Auslosung Jugend 19 | Anmeldung F & B läuft weiter | Nachmeldungen click-TT |
-| **12:00–13:30 Uhr** | Jugend 19 Spielbetrieb | F bis 13:30; B bis 16:00 | Jugend 19: Aufrufe, Tische, Ergebnisse | Alle weiteren Anmeldungen & Abgleich F | Nachmeldungen click-TT |
-| **13:30–16:00 Uhr** | F startet (14:00); Jugend läuft | B bis 16:00 | Spielbetrieb & Ergebnisse (Jugend & F) | Anmeldung B & Prüfung Mehrfachstarter (Jugend beendet?) | Nachmeldungen click-TT |
-| **ab 16:00 Uhr** | B wird ausgelost; Start 16:30 Uhr | Keine Nachmeldungen mehr für Mo. | B-Auslosung & Spielbetrieb (sowie Endrunden F/Jugend) | Nachbereitung, offene Fragen, Vorbereitung Di. | Standby / geschlossen |
+### Standardeinstellungen in MKTT
 
-#### Dienstag, 29.12.2026 (C, E)
-| Zeitraum | Laufender Spielbetrieb | Offene Anmeldungen | Aufgabe Laptop 1 | Aufgabe Laptop 2 | Laptop 3 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **vor 11:45 Uhr** (3 Schlangen) | Noch keine Konkurrenz | C (bis 11:30), E (bis 14:30) | **Schlange 1:** Anmeldung Damen/Herren C | **Schlange 2:** Anmeldung Damen/Herren E | **Schlange 3:** Nachmeldungen click-TT |
-| **11:45 Uhr** | Auslosung C | E bis 14:30 | **Wird aus Anmeldung genommen:** Auslosung C | Anmeldung E läuft weiter | Nachmeldungen click-TT |
-| **12:00–14:30 Uhr** | C Spielbetrieb | E bis 14:30 | C: Spielbetrieb, Aufrufe & Ergebnisse | Anmeldung E, Nachzügler & Abgleich | Nachmeldungen click-TT |
-| **ab 14:30 Uhr** | E wird ausgelost; Start 15:00 Uhr | Keine Nachmeldungen mehr für Di. | E-Auslosung & Spielbetrieb (sowie Endrunden C) | Unterstützung Spielbetrieb, Nachbereitung | Standby / geschlossen |
+- **Druckereinstellungen:** `8x A4 hoch (Format A4)`  
+- **Ausdruck bei Aufruf:** angehakt  
+- **MKTTlive Verbindung aktiv:** angehakt  
 
-#### Mittwoch, 30.12.2026 (D, A)
-| Zeitraum | Laufender Spielbetrieb | Offene Anmeldungen | Aufgabe Laptop 1 | Aufgabe Laptop 2 | Laptop 3 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **vor 11:45 Uhr** (3 Schlangen) | Noch keine Konkurrenz | D (bis 11:30), A (bis 14:30) | **Schlange 1:** Anmeldung Damen/Herren D | **Schlange 2:** Anmeldung Damen/Herren A | **Schlange 3:** Nachmeldungen click-TT |
-| **11:45 Uhr** | Auslosung D | A bis 14:30 | **Wird aus Anmeldung genommen:** Auslosung D | Anmeldung A läuft weiter | Nachmeldungen click-TT |
-| **12:00–14:30 Uhr** | D Spielbetrieb | A bis 14:30 | D: Spielbetrieb, Aufrufe & Ergebnisse | Anmeldung A, Nachzügler & Abgleich | Nachmeldungen click-TT |
-| **ab 14:30 Uhr** | A wird ausgelost; Start 15:00 Uhr | Keine Nachmeldungen mehr für Mi. | A-Auslosung & Spielbetrieb (sowie Endrunden D) | Vorbereitung click-TT Export, Turnierende | Standby / geschlossen |
+### Aufrufe & Spielzettelausgabe
+
+- Bei der **Gruppeneinteilung nicht auf *Schirizettel* klicken**, sonst werden **alle Spiele** gedruckt. Gedruckt wird stattdessen **beim Aufruf** der Spiele.  
+- **Immer erst neu aufrufen, wenn 3–4 Tische frei sind** (nicht Spiel für Spiel).  
+- Nach dem Aufruf kommen die Spieler zur Turnierleitung und holen **Spielzettel, Stift und Ball in einem Becher** ab. Dafür wird **für jeden Tisch ein Becher** benötigt (18 Becher).  
+
+### Ablaufplan an den Turniertagen
+
+| Zeitpunkt | Anmeldung (click+tt, Einzel- und Doppel-Schlange) | Turnierleitung (MKTT, 2 Laptops) |
+| :--- | :--- | :--- |
+| **Morgens vor Turnierbeginn** | Spielerlisten und Nachmelde-Zettel bereitlegen; Anmeldung öffnen | Import/Spielerabgleich aus click+tt; Spielerlisten drucken und zur Anmeldung bringen; Laptops, Datenbank, Drucker, Hotspot testen |
+| **Bis Meldeschluss (30 Min. vor Start)** | Spieler abhaken (bezahlt); Nachmeldungen in click+tt erfassen und auf Zettel notieren | Spielbetrieb vorheriger Klassen; Vorbereitung |
+| **Meldeschluss** | Zettel der Konkurrenz an die Turnierleitung | Zettel entgegennehmen; ggf. Online-Spielerabgleich; alle Anwesenden in MKTT abhaken |
+| **15 Min. vor Start** | weitere Klassen anmelden | Auslosung (ohne *Schirizettel*) |
+| **Start** | – | Aufruf bei 3–4 freien Tischen; Spielzettel/Stift/Ball im Becher ausgeben; Ergebnisse eintragen |
+| **Abends** | Abrechnung auf dem Anmelde-Laptop | Datenbanksicherung, Tagesabschluss |
+
+Konkurrenzen und Zeiten: siehe Turnierübersicht oben. Details: [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md).
 
 ---
 
@@ -117,7 +123,10 @@ Zur Entzerrung des Turnierbetriebs arbeiten an der Turnierleitung drei Rechner. 
 
 ### 2. Praxishilfen & Schritt-für-Schritt-Guides  
 - [MKTT-Schritt-für-Schritt-Arbeitsanleitung](mktt_anleitung.md) – Umfassender Leitfaden von der Turniervorbereitung bis zur Siegerehrung  
-- [Anmeldung, Nachmeldung & 3-Schlangen-System](anmeldung_nachmeldung.md) – Rechner 3, click-TT, Abgleich und Kassenablauf  
+- [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md) – click+tt an der Anmeldung, Zettelübergabe, Abgleich in MKTT  
+- [Nachmelde-Zettel (Druckvorlage je Konkurrenz)](nachmeldeliste_vorlage.md) – Name, Vorname, Verein  
+- [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md) – Anleitung und Doppel-Zettel für die Doppel-Schlange  
+- [Hardwareaufbau & Stückliste](hardware_aufbau.md) – Diagramm, Material, Papierbedarf  
 - [Spielsysteme & Doppelkonkurrenzen](spielsysteme_doppel.md) – 3. Platz Einzel/Doppel, manuelle Doppel-Zuweisung & Startzeitpunkte  
 - [click-TT Ergebnisexport & Spielerabgleich](clicktt_export.md) – XML-Export und Rückmeldung an click-TT  
 - [Checkliste & Notfallkontakte / Quellen](checkliste.md) – Praktische Abhak-Checkliste und offizielle Verbands-Hilfelinks  

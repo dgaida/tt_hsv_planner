@@ -41,21 +41,19 @@
 
 ## 📋 Ablaufschritte für die Turnierleitung vor Ort
 
-1. **Bis 13:30 Uhr (Anmeldung & Laptop 2):**  
-   - Morgens vor 11:45 Uhr läuft die Voranmeldung für Klasse F an Schlange 2 / Laptop 2 (neben Schlange 1 für Jugend und Schlange 3 für click-TT Nachmeldungen).  
-   - Ab 11:45 Uhr (Auslosung Jugend auf Laptop 1) wickelt Laptop 2 alle Anmeldungen und Bezahlungen für Klasse F ab. Startgeld: 10 € (inkl. Doppel).  
-   - *Bezahlt* = *Anwesend* im Menü `Spieler`.  
-   - Nachmeldungen über Laptop 3 in click-TT anlegen, nach Bezahlung an Laptop 2 Online-Spielerabgleich machen.  
+1. **Bis 13:30 Uhr (Anmeldung über click+tt):**  
+   - Spielerliste Klasse F (aus MKTT gedruckt) liegt an der Anmeldung. Angemeldete und bezahlte Spieler (10 € inkl. Doppel) werden **abgehakt**.  
+   - Doppel an der Doppel-Schlange in click+tt anlegen ([Anleitung](clicktt_doppel_anleitung.md)). Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
    - Details: Siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md).  
 2. **13:30 bis 13:45 Uhr (Vorbereitung & Kontrolle):**  
-   - Um 13:30 Uhr Meldeschluss durchsetzen.  
-   - Q-TTR-Grenze prüfen: maximal 1200 Q-TTR (Stichtag 11.08.2026).  
-   - Abgleich anwesend / bezahlt. MKTT-Einstellungen für F kontrollieren (Einzel Platz 3 ja, Doppel Platz 3 nein).  
+   - Um 13:30 Uhr Meldeschluss durchsetzen; Zettel zur Turnierleitung.  
+   - Turnierleitung: ggf. Online-Spielerabgleich, alle Anwesenden laut Zettel in MKTT abhaken (*Bezahlt* = *Anwesend*).  
+   - Q-TTR-Grenze prüfen: maximal 1200 Q-TTR (Stichtag 11.08.2026). MKTT-Einstellungen für F kontrollieren (Einzel Platz 3 ja, Doppel Platz 3 nein).  
 3. **13:45 Uhr (Auslosung Einzel):**  
-   - Gruppen auslosen, Freilose/Vereinstrennung prüfen, „Spiele erstellen“.  
+   - Gruppen auslosen, Freilose/Vereinstrennung prüfen, „Spiele erstellen“ (**nicht** auf *Schirizettel* klicken).  
 4. **14:00 Uhr (Start Einzel-Gruppenphase):**  
-   - Spielbetrieb auf Laptop 1 leiten; Tische gemäß Hallenbelegung zuweisen (Tischabstimmung mit den noch laufenden Spielen der Jugend 19).  
-   - Spielzettel ausgeben oder Spiele per Hallenaufruf starten.  
+   - Erst aufrufen, wenn 3–4 Tische frei sind; Tische gemäß Hallenbelegung zuweisen (Abstimmung mit den noch laufenden Spielen der Jugend 19).  
+   - Spieler holen Spielzettel, Stift und Ball im Becher bei der Turnierleitung ab.  
 5. **Nach Abschluss der Gruppenphase (Start Doppel):**  
    - Doppelpaarungen manuell zusammenstellen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
    - K.-o.-Feld für Doppel erzeugen und starten.  
@@ -70,7 +68,7 @@
 ## 🔗 Nützliche Links & Vertiefungen  
 - [Hauptübersicht & Zeitplan (README.md)](README.md)  
 - [MKTT-Schritt-für-Schritt-Leitfaden](mktt_anleitung.md)  
-- [Anmeldung, Nachmeldung & 3-Schlangen-System](anmeldung_nachmeldung.md)  
+- [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md)  
 - [Spielsysteme & Doppel-Einstellungen](spielsysteme_doppel.md)  
 - [click-TT Export-Anleitung](clicktt_export.md)  
 - [Checkliste & Notfallkontakte](checkliste.md)  
