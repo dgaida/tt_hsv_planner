@@ -112,8 +112,9 @@ flowchart LR
 ### Annahmen
 
 - 7 Konkurrenzen: 6× Damen/Herren (A–F) und 1× Jugend 19.
-- **Realistisch:** 40 Teilnehmer je Damen/Herren-Klasse, 24 in der Jugend.  
-- **Maximal:** 64 Teilnehmer je Konkurrenz (Obergrenze).  
+- **Aktueller Meldestand (Einzel):** Jugend 19: 22, Damen/Herren F: 57, B: 56, C: 56, E: 31, A: 29, D: 50 = **301 Meldungen**. Doppel bisher nur 4 Meldungen (F: 3, E: 1; Annahme: Meldungen = Spieler bzw. Paare, nur wenige).  
+- **Realistisch:** Meldestand **+ 10 % Nachmeldungen** = ca. 331 Einzel; Doppel mit Reserve **8 Paare je Konkurrenz**.  
+- **Maximal:** Meldestand **+ 25 % Nachmeldungen** = ca. 376 Einzel; Doppel mit Reserve **14 Paare je Konkurrenz**.  
 - System: 4er-Gruppen, je Gruppe 6 Spiele; Erst- und Zweitplatzierte in die K.-o.-Runde; im Einzel Spiel um Platz 3; im Doppel KO ohne Spiel um Platz 3, Doppelpaare = n/2.  
 - Spielzettel: **8 Zettel pro A4-Seite** (Druckereinstellung „8x A4 hoch“).
 
@@ -124,20 +125,18 @@ Spiele je Konkurrenz mit n Teilnehmern:
 - Gruppenphase: n/4 Gruppen × 6 Spiele = **1,5 · n**  
 - Einzel-KO inkl. Platz 3: n/2 − 1 + 1 = **0,5 · n**  
 - Doppel-KO: n/2 Paare → n/2 − 1 = **0,5 · n − 1**  
-- Summe = **2,5 · n − 1** Spiele
+- Einzel gesamt = **2 · n** Spiele (Gruppen 1,5 · n + KO 0,5 · n)
 
-| Fall | Spiele (= Spielzettel) | Rechnung |
-| :--- | :---: | :--- |
-| Damen/Herren, n = 40 | 99 | 2,5 · 40 − 1 |
-| Jugend, n = 24 | 59 | 2,5 · 24 − 1 |
-| **Realistisch gesamt** | **653** | 6 · 99 + 59 |
-| Maximal, n = 64 | 159 | 2,5 · 64 − 1 |
-| **Maximal gesamt** | **1.113** | 7 · 159 |
+| Fall | Einzel (2 · n) | Doppel (7 Konkurrenzen · (Paare − 1)) | Spiele gesamt |
+| :--- | :---: | :---: | :---: |
+| Aktueller Meldestand | 2 · 301 = 602 | ca. 2 | **ca. 604** |
+| **Realistisch** (+10 %, 8 Paare) | 2 · 331 = 662 | 7 · 7 = 49 | **711** |
+| **Maximal** (+25 %, 14 Paare) | 2 · 376 = 752 | 7 · 13 = 91 | **843** |
 
 Mit 15 % Reserve (Fehldrucke, Nachdrucke, Neuaufrufe):
 
-- **Realistisch:** 653 · 1,15 ≈ 751 Zettel ÷ 8 = **ca. 94 Seiten**  
-- **Maximal:** 1.113 · 1,15 ≈ 1.280 Zettel ÷ 8 = **160 Seiten**
+- **Realistisch:** 711 · 1,15 ≈ 818 Zettel ÷ 8 = **ca. 103 Seiten**  
+- **Maximal:** 843 · 1,15 ≈ 970 Zettel ÷ 8 = **ca. 122 Seiten**
 
 ### Sonstige Ausdrucke
 
