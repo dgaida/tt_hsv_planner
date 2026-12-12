@@ -202,6 +202,6 @@
 
 ---
 
-## 🔗 Verwandte Dokumente
-- [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md)
-- [Hardwareaufbau & Stückliste](hardware_aufbau.md)
+## 🔗 Verwandte Dokumente  
+- [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md)  
+- [Hardwareaufbau & Stückliste](hardware_aufbau.md)  

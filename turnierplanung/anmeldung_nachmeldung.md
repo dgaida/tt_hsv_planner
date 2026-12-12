@@ -56,10 +56,10 @@ TURNIERLEITUNG
 
 ## 🖥️ Anmeldung (2 Schlangen: Einzel und Doppel, nur click+tt)
 
-- Die Rechner an der Anmeldung nutzen das Internet per WLAN über den **iPad-Hotspot der Anmeldung**.
-- **Zwei Schlangen:** **Schlange 1 (Einzel)** an Laptop 1 mit Kasse; **Schlange 2 (Doppel)** an Laptop 2. Doppel in click+tt anzulegen ist zeitaufwändig und läuft deshalb parallel an einem eigenen Rechner. Statt Laptop 2 kann ein **iPad-Browser** genutzt werden (dann 3 Laptops insgesamt); empfohlen sind **4 Laptops** (siehe [Hardwareaufbau](hardware_aufbau.md)).
-- Es läuft **nur click+tt** (Vereinszugang, Turnier geöffnet). **MKTT wird an der Anmeldung nicht genutzt.**
-- Papier an der Anmeldung: **Doppel-Zettel** (Vorlage in der [Doppel-Anleitung](clicktt_doppel_anleitung.md)), **Spielerliste je Konkurrenz** (aus MKTT gedruckt) und **Nachmelde-Zettel je Konkurrenz** ([Vorlage](nachmeldeliste_vorlage.md)), Stifte, Kasse/Wechselgeld.
+- Die Rechner an der Anmeldung nutzen das Internet per WLAN über den **iPad-Hotspot der Anmeldung**.  
+- **Zwei Schlangen:** **Schlange 1 (Einzel)** an Laptop 1 mit Kasse; **Schlange 2 (Doppel)** an Laptop 2. Doppel in click+tt anzulegen ist zeitaufwändig und läuft deshalb parallel an einem eigenen Rechner. Statt Laptop 2 kann ein **iPad-Browser** genutzt werden (dann 3 Laptops insgesamt); empfohlen sind **4 Laptops** (siehe [Hardwareaufbau](hardware_aufbau.md)).  
+- Es läuft **nur click+tt** (Vereinszugang, Turnier geöffnet). **MKTT wird an der Anmeldung nicht genutzt.**  
+- Papier an der Anmeldung: **Doppel-Zettel** (Vorlage in der [Doppel-Anleitung](clicktt_doppel_anleitung.md)), **Spielerliste je Konkurrenz** (aus MKTT gedruckt) und **Nachmelde-Zettel je Konkurrenz** ([Vorlage](nachmeldeliste_vorlage.md)), Stifte, Kasse/Wechselgeld.  
 
 ### Ablauf an der Anmeldung
 
@@ -99,7 +99,7 @@ Der Laptop der Einzel-Anmeldung (Kasse) wird **abends für die Abrechnung** genu
 
 - **Laptop A (Datenbank):** MKTT mit der Turnierdatenbank. Hauptrechner für Auslosung, Aufrufe/Ausdruck und Ergebniseingabe.  
 - **Laptop B (verbunden mit der Datenbank von Laptop A):** MKTT als zweiter Arbeitsplatz, z. B. für Anwesenheit abhaken, Ergebniseingabe und Vorbereitung der nächsten Klasse.  
-- Beide Laptops stehen an der Turnierleitung. Details und Aufbau: [Hardwareaufbau & Stückliste](hardware_aufbau.md).
+- Beide Laptops stehen an der Turnierleitung. Details und Aufbau: [Hardwareaufbau & Stückliste](hardware_aufbau.md).  
 
 ---
 
@@ -113,7 +113,7 @@ Der Laptop der Einzel-Anmeldung (Kasse) wird **abends für die Abrechnung** genu
 
 ## 🔗 Verwandte Dokumente  
 - [Hauptübersicht & Zeitplan (README.md)](README.md)  
-- [Nachmelde-Zettel (Druckvorlage je Konkurrenz)](nachmeldeliste_vorlage.md)
+- [Nachmelde-Zettel (Druckvorlage je Konkurrenz)](nachmeldeliste_vorlage.md)  
 - [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)  
 - [Hardwareaufbau & Stückliste](hardware_aufbau.md)  
 - [MKTT-Schritt-für-Schritt-Leitfaden](mktt_anleitung.md)  

@@ -90,6 +90,6 @@ In MKTT ist nicht sichtbar, wer noch keinen Doppelpartner hat. Deshalb werden **
 - [Hauptübersicht & Zeitplan (README.md)](README.md)  
 - [MKTT-Schritt-für-Schritt-Leitfaden](mktt_anleitung.md)  
 - [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md)  
-- [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)
+- [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)  
 - [click-TT Export-Anleitung](clicktt_export.md)  
 - [Checkliste & Notfallkontakte](checkliste.md)  

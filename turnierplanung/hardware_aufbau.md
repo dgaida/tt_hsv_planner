@@ -61,7 +61,7 @@ flowchart LR
 - **Großer Monitor (Spielleitung):** hängt per HDMI/DisplayPort an Laptop A (oder B) und zeigt als zweiter Bildschirm Tischbelegung/Spielplan, damit man freie Tische und offene Spiele auf einen Blick sieht (Aufruf bei 3–4 freien Tischen).  
 - **Drucker:** steht an der Turnierleitung und ist per WLAN mit dem **Hotspot von iPad 2** verbunden.  
 - **Alle Funkverbindungen sind WLAN** (Hotspots, Drucker, Datenbankzugriff von Laptop B); nur der Monitor hängt per Kabel am Laptop.  
-- Die Anmeldung und die Turnierleitung tauschen Daten **nur über Papier** aus (siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md)).
+- Die Anmeldung und die Turnierleitung tauschen Daten **nur über Papier** aus (siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md)).  
 
 ---
 
@@ -111,12 +111,12 @@ flowchart LR
 
 ### Annahmen
 
-- 7 Konkurrenzen: 6× Damen/Herren (A–F) und 1× Jugend 19.
+- 7 Konkurrenzen: 6× Damen/Herren (A–F) und 1× Jugend 19.  
 - **Aktueller Meldestand (Einzel):** Jugend 19: 22, Damen/Herren F: 57, B: 56, C: 56, E: 31, A: 29, D: 50 = **301 Meldungen**. Doppel bisher nur 4 Meldungen (F: 3, E: 1; Annahme: Meldungen = Spieler bzw. Paare, nur wenige).  
 - **Realistisch:** Meldestand **+ 10 % Nachmeldungen** = ca. 331 Einzel; Doppel mit Reserve **8 Paare je Konkurrenz**.  
 - **Maximal:** Meldestand **+ 25 % Nachmeldungen** = ca. 376 Einzel; Doppel mit Reserve **14 Paare je Konkurrenz**.  
 - System: 4er-Gruppen, je Gruppe 6 Spiele; Erst- und Zweitplatzierte in die K.-o.-Runde; im Einzel Spiel um Platz 3; im Doppel KO ohne Spiel um Platz 3, Doppelpaare = n/2.  
-- Spielzettel: Druckereinstellung „8x A4 hoch“ = max. 8 Zettel pro A4-Seite. **Da Tische sofort belegt werden müssen, wird bei Aufruf gedruckt und die Seiten sind oft nur mit 2–3 Paarungen gefüllt.** Gerechnet wird deshalb mit **durchschnittlich 3 Spielen pro Seite (realistisch)** bzw. **2 Spielen pro Seite (ungünstig/maximal)**, nicht mit 8.
+- Spielzettel: Druckereinstellung „8x A4 hoch“ = max. 8 Zettel pro A4-Seite. **Da Tische sofort belegt werden müssen, wird bei Aufruf gedruckt und die Seiten sind oft nur mit 2–3 Paarungen gefüllt.** Gerechnet wird deshalb mit **durchschnittlich 3 Spielen pro Seite (realistisch)** bzw. **2 Spielen pro Seite (ungünstig/maximal)**, nicht mit 8.  
 
 ### Spielzettel
 
@@ -125,7 +125,7 @@ Spiele je Konkurrenz mit n Teilnehmern:
 - Gruppenphase: n/4 Gruppen × 6 Spiele = **1,5 · n**  
 - Einzel-KO inkl. Platz 3: n/2 − 1 + 1 = **0,5 · n**  
 - Doppel-KO: n/2 Paare → n/2 − 1 = **0,5 · n − 1**  
-- Einzel gesamt = **2 · n** Spiele (Gruppen 1,5 · n + KO 0,5 · n)
+- Einzel gesamt = **2 · n** Spiele (Gruppen 1,5 · n + KO 0,5 · n)  
 
 | Fall | Einzel (2 · n) | Doppel (7 Konkurrenzen · (Paare − 1)) | Spiele gesamt |
 | :--- | :---: | :---: | :---: |
@@ -137,7 +137,7 @@ Mit 15 % Reserve (Fehldrucke, Nachdrucke, Neuaufrufe):
 
 - **Realistisch:** 711 · 1,15 ≈ 818 Zettel ÷ 3 = **ca. 273 Seiten**  
 - **Maximal:** 843 · 1,15 ≈ 970 Zettel ÷ 2 = **ca. 485 Seiten**  
-- Zum Vergleich: Bei voller Belegung (8 pro Seite) wären es nur 103 bzw. 122 Seiten – das ist unrealistisch.
+- Zum Vergleich: Bei voller Belegung (8 pro Seite) wären es nur 103 bzw. 122 Seiten – das ist unrealistisch.  
 
 ### Sonstige Ausdrucke
 
@@ -173,7 +173,7 @@ Mit 15 % Reserve (Fehldrucke, Nachdrucke, Neuaufrufe):
 ## 🔗 Verwandte Dokumente  
 - [Hauptübersicht & Zeitplan (README.md)](README.md)  
 - [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md)  
-- [Nachmelde-Zettel (Druckvorlage)](nachmeldeliste_vorlage.md)
+- [Nachmelde-Zettel (Druckvorlage)](nachmeldeliste_vorlage.md)  
 - [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)  
 - [MKTT-Schritt-für-Schritt-Leitfaden](mktt_anleitung.md)  
 - [Checkliste & Notfallkontakte](checkliste.md)  
