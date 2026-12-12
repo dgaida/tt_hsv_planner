@@ -6,10 +6,10 @@
 
 ## Verwendung
 
-- Pro Konkurrenz **eine Seite** ausdrucken (bei Bedarf doppelt).
-- Nachmeldungen werden in **click+tt** erfasst und zusätzlich **per Hand** auf dem Zettel eingetragen (Name, Vorname, Verein).
-- Nach Bezahlung das Kästchen in der Spalte *Bezahlt* ankreuzen.
-- Bei Meldeschluss geht der Zettel zusammen mit der Spielerliste an die Turnierleitung.
+- Pro Konkurrenz **eine Seite** ausdrucken (bei Bedarf doppelt).  
+- Nachmeldungen werden in **click+tt** erfasst und zusätzlich **per Hand** auf dem Zettel eingetragen (Name, Vorname, Verein).  
+- Nach Bezahlung das Kästchen in der Spalte *Bezahlt* ankreuzen.  
+- Bei Meldeschluss geht der Zettel zusammen mit der Spielerliste an die Turnierleitung.  
 
 ## Seiten im PDF
 
