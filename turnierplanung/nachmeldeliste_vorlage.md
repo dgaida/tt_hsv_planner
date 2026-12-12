@@ -2,206 +2,27 @@
 
 **Zurück zur Hauptübersicht:** [README.md](README.md) · [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md)
 
-> **Verwendung:** Pro Konkurrenz **eine Seite** ausdrucken (7 Seiten, bei Bedarf doppelt). Nachmeldungen werden in **click+tt** erfasst und zusätzlich **per Hand** hier eingetragen (Name, Vorname, Verein). Nach Bezahlung ✔ in der Spalte *Bezahlt*. Bei Meldeschluss geht der Zettel zusammen mit der Spielerliste an die Turnierleitung.
+> **Zum Ausdrucken:** [nachmeldeliste_vorlage.pdf](nachmeldeliste_vorlage.pdf) – **7 Seiten, eine A4-Seite (hochkant) je Konkurrenz**, 20 Zeilen mit breiten Spalten für Name, Vorname und Verein sowie einem Kästchen *Bezahlt*. Beim Drucken „Tatsächliche Größe“ (100 %) wählen.
 
----
+## Verwendung
 
-<div style="page-break-after: always;"></div>
+- Pro Konkurrenz **eine Seite** ausdrucken (bei Bedarf doppelt).
+- Nachmeldungen werden in **click+tt** erfasst und zusätzlich **per Hand** auf dem Zettel eingetragen (Name, Vorname, Verein).
+- Nach Bezahlung das Kästchen in der Spalte *Bezahlt* ankreuzen.
+- Bei Meldeschluss geht der Zettel zusammen mit der Spielerliste an die Turnierleitung.
 
-## Nachmeldungen – Jugend 19
+## Seiten im PDF
 
-**Datum:** Montag 28.12.2026 · **Meldeschluss:** 11:30 Uhr · **Startgeld:** Jugend: 5 €
+| Seite | Konkurrenz | Datum | Meldeschluss | Startgeld |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Jugend 19 | Mo 28.12.2026 | 11:30 Uhr | 5 € |
+| 2 | Damen/Herren F | Mo 28.12.2026 | 13:30 Uhr | 10 € |
+| 3 | Damen/Herren B | Mo 28.12.2026 | 16:00 Uhr | 10 € |
+| 4 | Damen/Herren C | Di 29.12.2026 | 11:30 Uhr | 10 € |
+| 5 | Damen/Herren E | Di 29.12.2026 | 14:30 Uhr | 10 € |
+| 6 | Damen/Herren D | Mi 30.12.2026 | 11:30 Uhr | 10 € |
+| 7 | Damen/Herren A | Mi 30.12.2026 | 14:30 Uhr | 10 € |
 
-| Nr. | Name | Vorname | Verein | Bezahlt |
-| :--- | :--- | :--- | :--- | :---: |
-| 1 |  |  |  | ☐ |
-| 2 |  |  |  | ☐ |
-| 3 |  |  |  | ☐ |
-| 4 |  |  |  | ☐ |
-| 5 |  |  |  | ☐ |
-| 6 |  |  |  | ☐ |
-| 7 |  |  |  | ☐ |
-| 8 |  |  |  | ☐ |
-| 9 |  |  |  | ☐ |
-| 10 |  |  |  | ☐ |
-| 11 |  |  |  | ☐ |
-| 12 |  |  |  | ☐ |
-| 13 |  |  |  | ☐ |
-| 14 |  |  |  | ☐ |
-| 15 |  |  |  | ☐ |
+## PDF neu erzeugen
 
-Übergeben an Turnierleitung um: ________ Uhr · Anzahl Nachmeldungen: ______
-
----
-
-<div style="page-break-after: always;"></div>
-
-## Nachmeldungen – Damen/Herren F
-
-**Datum:** Montag 28.12.2026 · **Meldeschluss:** 13:30 Uhr · **Startgeld:** 10 €
-
-| Nr. | Name | Vorname | Verein | Bezahlt |
-| :--- | :--- | :--- | :--- | :---: |
-| 1 |  |  |  | ☐ |
-| 2 |  |  |  | ☐ |
-| 3 |  |  |  | ☐ |
-| 4 |  |  |  | ☐ |
-| 5 |  |  |  | ☐ |
-| 6 |  |  |  | ☐ |
-| 7 |  |  |  | ☐ |
-| 8 |  |  |  | ☐ |
-| 9 |  |  |  | ☐ |
-| 10 |  |  |  | ☐ |
-| 11 |  |  |  | ☐ |
-| 12 |  |  |  | ☐ |
-| 13 |  |  |  | ☐ |
-| 14 |  |  |  | ☐ |
-| 15 |  |  |  | ☐ |
-
-Übergeben an Turnierleitung um: ________ Uhr · Anzahl Nachmeldungen: ______
-
----
-
-<div style="page-break-after: always;"></div>
-
-## Nachmeldungen – Damen/Herren B
-
-**Datum:** Montag 28.12.2026 · **Meldeschluss:** 16:00 Uhr · **Startgeld:** 10 €
-
-| Nr. | Name | Vorname | Verein | Bezahlt |
-| :--- | :--- | :--- | :--- | :---: |
-| 1 |  |  |  | ☐ |
-| 2 |  |  |  | ☐ |
-| 3 |  |  |  | ☐ |
-| 4 |  |  |  | ☐ |
-| 5 |  |  |  | ☐ |
-| 6 |  |  |  | ☐ |
-| 7 |  |  |  | ☐ |
-| 8 |  |  |  | ☐ |
-| 9 |  |  |  | ☐ |
-| 10 |  |  |  | ☐ |
-| 11 |  |  |  | ☐ |
-| 12 |  |  |  | ☐ |
-| 13 |  |  |  | ☐ |
-| 14 |  |  |  | ☐ |
-| 15 |  |  |  | ☐ |
-
-Übergeben an Turnierleitung um: ________ Uhr · Anzahl Nachmeldungen: ______
-
----
-
-<div style="page-break-after: always;"></div>
-
-## Nachmeldungen – Damen/Herren C
-
-**Datum:** Dienstag 29.12.2026 · **Meldeschluss:** 11:30 Uhr · **Startgeld:** 10 €
-
-| Nr. | Name | Vorname | Verein | Bezahlt |
-| :--- | :--- | :--- | :--- | :---: |
-| 1 |  |  |  | ☐ |
-| 2 |  |  |  | ☐ |
-| 3 |  |  |  | ☐ |
-| 4 |  |  |  | ☐ |
-| 5 |  |  |  | ☐ |
-| 6 |  |  |  | ☐ |
-| 7 |  |  |  | ☐ |
-| 8 |  |  |  | ☐ |
-| 9 |  |  |  | ☐ |
-| 10 |  |  |  | ☐ |
-| 11 |  |  |  | ☐ |
-| 12 |  |  |  | ☐ |
-| 13 |  |  |  | ☐ |
-| 14 |  |  |  | ☐ |
-| 15 |  |  |  | ☐ |
-
-Übergeben an Turnierleitung um: ________ Uhr · Anzahl Nachmeldungen: ______
-
----
-
-<div style="page-break-after: always;"></div>
-
-## Nachmeldungen – Damen/Herren E
-
-**Datum:** Dienstag 29.12.2026 · **Meldeschluss:** 14:30 Uhr · **Startgeld:** 10 €
-
-| Nr. | Name | Vorname | Verein | Bezahlt |
-| :--- | :--- | :--- | :--- | :---: |
-| 1 |  |  |  | ☐ |
-| 2 |  |  |  | ☐ |
-| 3 |  |  |  | ☐ |
-| 4 |  |  |  | ☐ |
-| 5 |  |  |  | ☐ |
-| 6 |  |  |  | ☐ |
-| 7 |  |  |  | ☐ |
-| 8 |  |  |  | ☐ |
-| 9 |  |  |  | ☐ |
-| 10 |  |  |  | ☐ |
-| 11 |  |  |  | ☐ |
-| 12 |  |  |  | ☐ |
-| 13 |  |  |  | ☐ |
-| 14 |  |  |  | ☐ |
-| 15 |  |  |  | ☐ |
-
-Übergeben an Turnierleitung um: ________ Uhr · Anzahl Nachmeldungen: ______
-
----
-
-<div style="page-break-after: always;"></div>
-
-## Nachmeldungen – Damen/Herren D
-
-**Datum:** Mittwoch 30.12.2026 · **Meldeschluss:** 11:30 Uhr · **Startgeld:** 10 €
-
-| Nr. | Name | Vorname | Verein | Bezahlt |
-| :--- | :--- | :--- | :--- | :---: |
-| 1 |  |  |  | ☐ |
-| 2 |  |  |  | ☐ |
-| 3 |  |  |  | ☐ |
-| 4 |  |  |  | ☐ |
-| 5 |  |  |  | ☐ |
-| 6 |  |  |  | ☐ |
-| 7 |  |  |  | ☐ |
-| 8 |  |  |  | ☐ |
-| 9 |  |  |  | ☐ |
-| 10 |  |  |  | ☐ |
-| 11 |  |  |  | ☐ |
-| 12 |  |  |  | ☐ |
-| 13 |  |  |  | ☐ |
-| 14 |  |  |  | ☐ |
-| 15 |  |  |  | ☐ |
-
-Übergeben an Turnierleitung um: ________ Uhr · Anzahl Nachmeldungen: ______
-
----
-
-<div style="page-break-after: always;"></div>
-
-## Nachmeldungen – Damen/Herren A
-
-**Datum:** Mittwoch 30.12.2026 · **Meldeschluss:** 14:30 Uhr · **Startgeld:** 10 €
-
-| Nr. | Name | Vorname | Verein | Bezahlt |
-| :--- | :--- | :--- | :--- | :---: |
-| 1 |  |  |  | ☐ |
-| 2 |  |  |  | ☐ |
-| 3 |  |  |  | ☐ |
-| 4 |  |  |  | ☐ |
-| 5 |  |  |  | ☐ |
-| 6 |  |  |  | ☐ |
-| 7 |  |  |  | ☐ |
-| 8 |  |  |  | ☐ |
-| 9 |  |  |  | ☐ |
-| 10 |  |  |  | ☐ |
-| 11 |  |  |  | ☐ |
-| 12 |  |  |  | ☐ |
-| 13 |  |  |  | ☐ |
-| 14 |  |  |  | ☐ |
-| 15 |  |  |  | ☐ |
-
-Übergeben an Turnierleitung um: ________ Uhr · Anzahl Nachmeldungen: ______
-
----
-
-## 🔗 Verwandte Dokumente  
-- [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md)  
-- [Hardwareaufbau & Stückliste](hardware_aufbau.md)  
+Bei geänderten Zeiten oder Spaltenbreiten das Skript [erzeuge_nachmeldeliste_pdf.py](erzeuge_nachmeldeliste_pdf.py) anpassen und ausführen (`pip install reportlab`, dann `python erzeuge_nachmeldeliste_pdf.py` im Ordner `turnierplanung`).
