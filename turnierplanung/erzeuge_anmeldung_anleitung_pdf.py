@@ -64,6 +64,8 @@ def main():
         p("Anleitung für die Anmeldung", TITLE),
         p("<b>Zwei getrennte Schlangen – nur click+tt, kein MKTT an der Anmeldung</b>", BOX),
         Spacer(1, 2 * mm),
+        p("<b>TEILNEHMERGRENZE: Jede Klasse ist auf 64 Spieler begrenzt. Nur nach ausdrücklicher Freigabe dürfen weitere Meldungen bis zur absoluten Höchstgrenze von 70 Spielern angenommen werden. Niemals mehr als 70 Spieler annehmen; alle weiteren Spieler müssen abgewiesen und nach Hause geschickt werden.</b>", BOX),
+        Spacer(1, 2 * mm),
         Table([
             [p("Schlange 1: EINZEL & KASSE", H1), p("Schlange 2: DOPPEL", H1)],
             [p("Laptop 1: Anwesenheit, Startgeld, Einzel-Nachmeldungen. Dieser Laptop wird abends für die Abrechnung genutzt."), p("Laptop 2 (alternativ iPad-Browser): Doppelpaare in click+tt anlegen; Spieler ohne Partner notieren.")],
@@ -80,6 +82,7 @@ def main():
             "Kasse/Wechselgeld und Stifte bereitlegen.",
             "Je Konkurrenz bereitlegen: gedruckte Spielerliste, Nachmelde-Zettel und Doppel-Zettel.",
             "Meldeschluss prüfen: immer 30 Minuten vor Beginn der jeweiligen Klasse.",
+            "Teilnehmerzahl prüfen: regulär höchstens 64; Erweiterung nur nach Freigabe und niemals über 70 Spieler.",
         ]),
         p("Schlange 1 – Einzel, Anwesenheit und Kasse", H1),
         checklist([
