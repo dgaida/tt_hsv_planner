@@ -102,7 +102,8 @@ flowchart LR
 | 10 | Kugelschreiber (Anmeldung/Turnierleitung) | Zettel abhaken |
 | 7 | Doppel-Zettel (Vorlage in der Doppel-Anleitung) | je Konkurrenz ausdrucken (+7 Reserve) |
 | 3 | Marker / Textmarker | Listen abhaken |
-| 2 | Tacker + Büroklammern + Ordner | Zettel nach Tisch/Runde ablegen |
+| 2 | Tacker + Büroklammern + Ordner | Unterlagen nach Konkurrenz/Runde ablegen |
+| 1–2 | Tupperware / verschließbare Archivbox | Erfasste Spielzettel trocken, vollständig und nach Konkurrenz/Runde sortiert archivieren |
 | 1 | Klebeband / Schere | Aushänge |
 
 ---

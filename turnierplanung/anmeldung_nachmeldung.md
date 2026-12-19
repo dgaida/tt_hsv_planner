@@ -3,6 +3,8 @@
 **Praxisleitfaden für die Anmeldung und Einlasskontrolle am Turniertag**
 **Zurück zur Hauptübersicht:** [README.md](README.md)
 
+**Zum Ausdrucken für das Anmeldungsteam:** [Kurzanleitung Anmeldung (PDF)](anmeldung_anleitung.pdf)
+
 ---
 
 ## 💡 Grundprinzip: Anmeldung (click+tt) und Turnierleitung (MKTT) sind getrennt

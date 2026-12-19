@@ -25,6 +25,7 @@
 
 ### Einzel  
 - **Gruppenphase:** 4er-Gruppen (bei abweichenden Teilnehmerzahlen 3er-Gruppen).  
+  Bei Erweiterung am Turniertag auf maximal 70 Teilnehmer **keine neue Gruppe erstellen**, sondern nötige Gruppen auf **5 Spieler** erhöhen.  
 - **Hauptrunde:** Einfaches K.-o.-System für die beiden Erstplatzierten jeder Gruppe (1. und 2. Platz).  
 - **3. Platz ausspielen:** **JA**, der 3. Platz wird im Einzel ausgespielt!  
   *(In MKTT: Menü `Spielklasse` > Jugend 19 doppelklicken > Haken bei „3. Platz ausspielen“ setzen).*  
