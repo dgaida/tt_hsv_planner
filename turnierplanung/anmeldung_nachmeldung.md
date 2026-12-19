@@ -61,7 +61,7 @@ TURNIERLEITUNG
 - Die Rechner an der Anmeldung nutzen das Internet per WLAN über den **iPad-Hotspot der Anmeldung**.  
 - **Zwei Schlangen:** **Schlange 1 (Einzel)** an Laptop 1 mit Kasse; **Schlange 2 (Doppel)** an Laptop 2. Doppel in click+tt anzulegen ist zeitaufwändig und läuft deshalb parallel an einem eigenen Rechner. Statt Laptop 2 kann ein **iPad-Browser** genutzt werden (dann 3 Laptops insgesamt); empfohlen sind **4 Laptops** (siehe [Hardwareaufbau](hardware_aufbau.md)).  
 - Es läuft **nur click+tt** (Vereinszugang, Turnier geöffnet). **MKTT wird an der Anmeldung nicht genutzt.**  
-- Papier an der Anmeldung: **Doppel-Zettel** (Vorlage in der [Doppel-Anleitung](clicktt_doppel_anleitung.md)), **Spielerliste je Konkurrenz** (aus MKTT gedruckt) und **Nachmelde-Zettel je Konkurrenz** ([Vorlage](nachmeldeliste_vorlage.md)), Stifte, Kasse/Wechselgeld.  
+- Papier an der Anmeldung: **Liste der vorab gemeldeten Doppel** und **Spielerliste je Konkurrenz** (ausgedruckt) sowie **Nachmelde-Zettel je Konkurrenz** ([Vorlage](nachmeldeliste_vorlage.md)), Stifte, Kasse/Wechselgeld. Neu angelegte Doppel werden nicht handschriftlich erfasst.  
 
 ### Ablauf an der Anmeldung
 
@@ -71,9 +71,9 @@ TURNIERLEITUNG
    1. Spieler in **click+tt** in der gewünschten Konkurrenz erfassen (Q-TTR-Grenze und Altersstichtag prüfen).  
    2. Spieler **per Hand** auf dem Nachmelde-Zettel der Konkurrenz eintragen: **Name, Vorname, Verein**.  
    3. Startgeld kassieren → in der Spalte *Bezahlt* abhaken.  
-4. **Doppel (Schlange 2):** Nach der Einzel-Anmeldung geht der Spieler mit seinem Partner zur **Doppel-Schlange**. Dort wird das **Doppelpaar in click+tt angelegt** – nur so ist in MKTT später sichtbar, wer ein Paar bildet bzw. noch keinen Partner hat. Ablauf: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md). Spieler ohne Partner stehen auf dem Doppel-Zettel unter "sucht Partner".  
+4. **Doppel (Schlange 2):** Nach der Einzel-Anmeldung geht der Spieler mit seinem Partner zur **Doppel-Schlange**. Vorab gemeldete Doppel werden auf der ausgedruckten Doppelliste abgehakt, sobald beide Spieler anwesend sind. Neue Doppel werden in click+tt angelegt und **nicht handschriftlich erfasst**. Ablauf: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md).  
 5. **Mehrfachstart:** Ein Spieler meldet sich immer nur für **eine** Klasse an. Er darf in einer weiteren Klasse erst starten, wenn seine vorherige Klasse vollständig beendet ist (keine offenen Einzel-/Doppelspiele); dann erneut anmelden und bezahlen (Meldeschluss der zweiten Klasse beachten).  
-6. **Bei Meldeschluss** (30 Minuten vor Start): Spielerliste, Nachmelde-Zettel und Doppel-Zettel der Konkurrenz einsammeln und **zur Turnierleitung bringen**. Danach keine Anmeldungen mehr annehmen.  
+6. **Bei Meldeschluss** (30 Minuten vor Start): Einzel-Spielerliste, Nachmelde-Zettel und abgehakte Liste der vorab gemeldeten Doppel einsammeln und **zur Turnierleitung bringen**. Nach der click+tt-Synchronisierung gelten als anwesend: (a) vorab gemeldete Doppel mit Haken und (b) neue Doppel, die in MKTT stehen, aber nicht auf der ausgedruckten Liste standen. Vorab gemeldete Doppel ohne Haken sind nicht anwesend und werden nicht berücksichtigt. Danach keine Anmeldungen mehr annehmen.  
 
 ### Abends: Abrechnung
 

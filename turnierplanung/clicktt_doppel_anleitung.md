@@ -25,14 +25,14 @@
 5. **Spieler 1** über Name bzw. Vereinssuche auswählen.  
 6. **Spieler 2** (Partner) auswählen. Spieler beider Vereine müssen in der Suche auffindbar sein; sonst Namen/Verein prüfen (wie beim Einzel).  
 7. Q-TTR-Grenze der Klasse und – in Jugend 19 – den Altersstichtag (01.01.2008) für **beide** Spieler prüfen.  
-8. **Speichern / Melden** und kontrollieren, dass das Paar in der Doppelliste erscheint.  
-9. Das Paar auf der **Spielerliste der Konkurrenz** (Spalte *Doppelpartner*) bzw. dem Doppel-Zettel notieren (Name 1 / Name 2 / Konkurrenz) und abhaken.  
-10. Bei Meldeschluss geht der Doppel-Zettel zusammen mit der Spielerliste an die Turnierleitung.  
+8. **Speichern / Melden** und kontrollieren, dass das Paar in der Doppelliste erscheint. Das neu angelegte Paar wird **nicht handschriftlich erfasst**.  
+9. **Vorangemeldetes Doppel:** Auf der ausgedruckten Liste der vorab gemeldeten Doppel abhaken, sobald beide Spieler anwesend sind.  
+10. Bei Meldeschluss geht die abgehakte Liste der vorab gemeldeten Doppel zusammen mit der Spielerliste an die Turnierleitung.
 
 ### Spieler ohne Partner
 
-- Spieler ohne Partner werden auf dem Doppel-Zettel in der Rubrik **„sucht Partner“** notiert.  
-- An der Anmeldung (oder per Hallenansage) Partner zusammenbringen; Paar wird dann wie oben angelegt.  
+- Spieler ohne Partner werden an die Turnierleitung verwiesen; dafür wird kein Doppel-Zettel geführt.  
+- An der Anmeldung (oder per Hallenansage) Partner zusammenbringen; Paar wird dann wie oben in click+tt angelegt.
 - Wer bis zum Doppelstart keinen Partner hat, wird von der Turnierleitung nach Absprache oder Los zugeteilt und dann in MKTT von Hand eingetragen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
 
 ### Wichtige Regeln
@@ -40,24 +40,15 @@
 - **Das Doppel ist im Startgeld der Einzel-Klasse inklusive** (kein zusätzliches Startgeld).  
 - Doppel werden vor dem **Meldeschluss der jeweiligen Klasse** (30 Min. vor Start) angelegt, damit die Turnierleitung sie im Abgleich importieren kann.  
 - Nach dem Meldeschluss: **Spielerabgleich in MKTT** (`click-TT Teilnehmerliste erneut importieren (direkt online)`) und die Paare im Menü `Spieler / Paare` kontrollieren.  
+- **Anwesend** sind (a) vorab gemeldete Doppel mit Haken auf der ausgedruckten Liste und (b) neue Doppel, die nach dem Abgleich in MKTT stehen, aber nicht auf der ausgedruckten Liste standen.  
+- **Nicht anwesend** sind vorab gemeldete Doppel, die auf der ausgedruckten Liste keinen Haken haben; diese in MKTT nicht berücksichtigen.  
 - Das **Doppel startet erst nach Abschluss der Einzel-Gruppenphase**; 3. Platz im Doppel wird nicht ausgespielt.  
 
 ---
 
-## Vorlage Doppel-Zettel (je Konkurrenz)
+## Abgleich ohne handschriftlichen Doppel-Zettel
 
-| Nr. | Spieler 1 (Name, Vorname, Verein) | Spieler 2 (Name, Vorname, Verein) | In click+tt angelegt |
-| :--- | :--- | :--- | :---: |
-| 1 |  |  | ☐ |
-| 2 |  |  | ☐ |
-| 3 |  |  | ☐ |
-| 4 |  |  | ☐ |
-| 5 |  |  | ☐ |
-| 6 |  |  | ☐ |
-| 7 |  |  | ☐ |
-| 8 |  |  | ☐ |
-
-**Sucht Partner:** ________________________________________________
+Die aus click+tt gedruckte Liste der **vorab gemeldeten Doppel** ist die einzige Papierliste. Dort werden nur anwesende vorab gemeldete Doppel abgehakt. Während der Anmeldung neu in click+tt angelegte Doppel erscheinen nach der Synchronisierung in MKTT und werden daran erkannt, dass sie nicht auf der ursprünglichen Papierliste standen. Eine zusätzliche handschriftliche Erfassung ist nicht erforderlich.
 
 ---
 

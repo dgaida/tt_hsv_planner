@@ -129,7 +129,7 @@ Konkurrenzen und Zeiten: siehe Turnierübersicht oben. Details: [Anmeldung, Nach
 - [MKTT-Schritt-für-Schritt-Arbeitsanleitung](mktt_anleitung.md) – Umfassender Leitfaden von der Turniervorbereitung bis zur Siegerehrung  
 - [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md) – click+tt an der Anmeldung, Zettelübergabe, Abgleich in MKTT  
 - [Nachmelde-Zettel (Druckvorlage je Konkurrenz)](nachmeldeliste_vorlage.md) – Name, Vorname, Verein  
-- [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md) – Anleitung und Doppel-Zettel für die Doppel-Schlange  
+- [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md) – Anleitung und Anwesenheitsabgleich für die Doppel-Schlange  
 - [Hardwareaufbau & Stückliste](hardware_aufbau.md) – Diagramm, Material, Papierbedarf  
 - [Spielsysteme & Doppelkonkurrenzen](spielsysteme_doppel.md) – 3. Platz Einzel/Doppel, manuelle Doppel-Zuweisung & Startzeitpunkte  
 - [click-TT Ergebnisexport & Spielerabgleich](clicktt_export.md) – XML-Export und Rückmeldung an click-TT  

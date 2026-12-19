@@ -29,9 +29,9 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
 - [ ] **4. Anwesenheit & Nachmeldungen:**  
   - [ ] Morgens click+tt in MKTT importiert, Spielerliste und Nachmelde-Zettel gedruckt und zur Anmeldung gebracht.  
   - [ ] Anmeldung (2 Laptops nur click+tt: Einzel- und Doppel-Schlange): Spieler auf Spielerliste abgehakt (bezahlt); Nachmeldungen in click+tt erfasst **und** per Hand notiert (Name, Vorname, Verein).  
-  - [ ] Doppel an der Doppel-Schlange in click+tt angelegt (siehe [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)); Doppel-Zettel geführt, Spieler ohne Partner notiert.  
-  - [ ] Bei Meldeschluss alle Zettel (Spielerliste, Nachmeldungen, Doppel) an Turnierleitung übergeben.  
-  - [ ] Nach Spielerabgleich Doppelpaare in MKTT (Spieler / Paare) kontrolliert.  
+  - [ ] Vorab gemeldete Doppel auf der ausgedruckten Doppelliste abgehakt; neue Doppel an der Doppel-Schlange in click+tt angelegt und nicht handschriftlich erfasst (siehe [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)).  
+  - [ ] Bei Meldeschluss Einzel-Spielerliste, Nachmelde-Zettel und abgehakte Liste der vorab gemeldeten Doppel an die Turnierleitung übergeben.  
+  - [ ] Nach Spielerabgleich Doppelpaare in MKTT (`Spieler / Paare`) kontrolliert: vorab gemeldete Doppel mit Haken und neue, nicht auf der Papierliste stehende Doppel sind anwesend; vorab gemeldete Doppel ohne Haken sind nicht anwesend.
   - [ ] Online-Spielerabgleich in MKTT; alle anwesenden Spieler laut Zettel auf **Anwesend** gesetzt (*Bezahlt* = *Anwesend*).  
   - [ ] Startgeld kassiert (für jede Konkurrenz separat; Doppel inklusive).  
   - [ ] Mehrfachstarter kontrolliert: Vorherige Konkurrenz muss vollständig abgeschlossen sein (keine offenen Einzel/Doppel); Neuanmeldung erst danach!  
