@@ -67,10 +67,22 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 ## 4. Auslosung und Start der Spiele
 
 14. **Richtige Konkurrenz öffnen:** Im Bereich `Gruppeneinteilung` die Konkurrenz auswählen und den Namen erneut kontrollieren.  
-15. **Gruppen oder KO-Feld bilden:** Das in Ausschreibung und Setzungsregeln vorgesehene System verwenden (4er-Gruppen).  
+15. **Gruppen oder KO-Feld bilden:** Das in Ausschreibung und Setzungsregeln vorgesehene System verwenden (4er-Gruppen). Werden Klassen am Turniertag auf **maximal 70 Teilnehmer** erweitert, **keine neue Gruppe anlegen**; stattdessen bestehende Gruppen auf **5er-Gruppen** erhöhen und gleichmäßig befüllen.  
 16. **Auslosung kontrollieren:** Prüfen, ob alle anwesenden Teilnehmer enthalten sind, niemand doppelt vorkommt und Paarungen/Freilose plausibel sind (Vereinstrennung beachten).  
 17. **Spiele erstellen:** Nach der Kontrolle `Spiele erstellen` wählen und die erzeugten Begegnungen prüfen. **Nicht auf *Schirizettel* klicken** – sonst werden alle Spiele auf einmal gedruckt. Gedruckt wird stattdessen beim Aufruf („Ausdruck bei Aufruf“).  
 18. **Tische zuweisen:** Zum `Spielbetrieb` wechseln und freie Tische verwenden oder Begegnungen manuell zuweisen (18 Tische verfügbar).  
+
+### Finalspiel einem bestimmten Tisch zuweisen
+
+> Die Tischzuweisung für den laufenden Turnierbetrieb erfolgt in **MKTT, nicht in click-TT**. click-TT dient hier der Meldung bzw. späteren Ergebnisübertragung. Menübezeichnungen können je nach MKTT-Version leicht abweichen; den Ablauf vor dem Turnier einmal testen.
+
+1. In MKTT die richtige Konkurrenz und `Spielbetrieb` bzw. die **Endrunde/Finalrunde** öffnen.
+2. Das gewünschte Finalspiel markieren; Gegner und Runde (Finale oder Spiel um Platz 3) nochmals prüfen.
+3. Über **Tisch zuweisen**, das Tischfeld oder das Kontextmenü der Begegnung die gewünschte Tischnummer auswählen.
+4. Nur einen tatsächlich freien und geprüften Tisch wählen, z. B. den vorgesehenen Centercourt/Finaltisch.
+5. Zuweisung speichern und kontrollieren, dass die Tischnummer an der Begegnung angezeigt wird.
+6. Erst danach das Spiel aufrufen. Aufruf, Ausdruck und Spielzettel müssen dieselbe Tischnummer zeigen.
+7. Bei einer Änderung die alte Zuweisung zuerst lösen/ändern, erneut kontrollieren und die Spieler eindeutig über den neuen Tisch informieren.  
 19. **Spieler aufrufen:** **Erst neu aufrufen, wenn 3–4 Tische frei sind.** Konkurrenz, Runde, Gegner und Tischnummer klar über Mikrofon/Halle aufrufen. Die aufgerufenen Spieler kommen zur Turnierleitung und holen **Spielzettel, Stift und Ball in einem Becher** ab (ein Becher je Tisch, 18 Becher).  
 
 ---
@@ -80,7 +92,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 20. **Begegnung öffnen:** Im Register `Spielbetrieb` die betreffende Begegnung auswählen (Doppelklick öffnet die Ergebniseingabe).  
 21. **Satzergebnisse eintragen:** Alle geforderten Satzresultate exakt vom Spielzettel übernehmen und die Spielerreihenfolge strikt beachten.  
 22. **Ergebnis kontrollieren:** Vor dem Speichern Eingabe und Sieger mit dem Spielzettel vergleichen. Bei Unklarheiten Rücksprache mit Spielern/Schiedsgericht halten.  
-23. **Spielzettel ablegen:** Spielzettel nach Tisch/Runde geordnet ablegen. Prüfen, ob alle beendeten Spiele erfasst sind.  
+23. **Spielzettel ablegen:** Erfasste Spielzettel nach Konkurrenz und Runde sortiert in der mitgebrachten **Tupperware/Archivbox** ablegen. Prüfen, ob alle beendeten Spiele erfasst sind.  
 24. **Nächste Runde erstellen:** Erst wenn alle Ergebnisse der Runde vollständig und geprüft sind, nächste Runde oder Endrunde erzeugen und danach Tische zuweisen.  
 25. **Aufgabe/Ausstieg behandeln:** Die dafür vorgesehene MKTT-Funktion (w.o. / Aufgabe) verwenden und Turnierleitung informieren. Keine Ergebnisse erfinden!  
 
@@ -95,7 +107,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 29. **Endrundenspiele durchführen:** Spiele freigeben, Tische zuweisen, Spieler aufrufen und Ergebnisse erfassen.  
 30. **Endstand prüfen:** Nach dem letzten Spiel Sieger, Finalist und Platz 3 im Einzel sowie Finalisten im Doppel kontrollieren.  
 31. **Urkunden drucken:** Namen, Konkurrenz und Platzierung vor Ausgabe prüfen (Einzel: 1.–3. Platz; Doppel: 1.–2. Platz).  
-32. **Siegerehrung:** Erst nach bestätigtem Endstand durchführen; Preise gemäß Ausschreibung überreichen und Datenstand sichern.  
+32. **Siegerehrung:** Erst nach bestätigtem Endstand durchführen; Preise gemäß Ausschreibung überreichen und Datenstand sichern. Nach der **finalen Urkundenübergabe ein Foto** der Geehrten mit Urkunden aufnehmen (Einwilligung/Datenschutz beachten).  
 
 ---
 

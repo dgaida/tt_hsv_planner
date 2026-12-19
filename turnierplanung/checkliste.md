@@ -5,6 +5,17 @@
 
 ---
 
+## 🛠️ Sonntag: Anhänger, Aufbau und Tischkontrolle
+
+- [ ] **Vor dem Ausräumen** des eng gepackten Anhängers mehrere Fotos aus verschiedenen Blickwinkeln machen; Details und Reihenfolge der Tischtennisplatten müssen erkennbar sein. Fotos bis zum Wiedereinräumen griffbereit halten.
+- [ ] Nach dem Aufbau **jeden Tisch einzeln kontrollieren** und Mängel sofort beheben/kennzeichnen:
+  - [ ] Spielfläche eben und beide Tischhälften bündig.
+  - [ ] Tisch steht stabil; Beine, Rollen und Verriegelungen fest, nichts wackelt.
+  - [ ] Netz mittig, gespannt und auf korrekter Höhe (**15,25 cm**); Netzpfosten fest.
+- [ ] Beim Wiedereinräumen die Fotos als Vorlage verwenden und die Platten in derselben Anordnung sichern.
+
+---
+
 ## ✅ Abhak-Checkliste für jede Konkurrenz
 
 Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schritt ab:
@@ -29,23 +40,30 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
   - [ ] **Keine** Startnummern vergeben.  
   - [ ] Setzungen anhand der Q-TTR-Werte (Stichtag: 11.08.2026) geprüft und durch zweiten Helfer gegengeprüft.  
 - [ ] **6. Auslosung:**  
-  - [ ] Gruppeneinteilung kontrolliert (keine doppelten Spieler, Vereinstrennung).  
+  - [ ] Gruppeneinteilung kontrolliert (keine doppelten Spieler, Vereinstrennung). Bei Erweiterung auf max. 70 Teilnehmer **keine neue Gruppe**, sondern nötige Gruppen auf **5 Spieler** erhöhen.  
   - [ ] Schaltfläche **Spiele erstellen** betätigt, **nicht** auf *Schirizettel* geklickt.  
 - [ ] **7. Spielbetrieb Einzel:**  
   - [ ] Erst aufgerufen, wenn 3–4 Tische frei waren (Ausdruck bei Aufruf).  
   - [ ] Spielzettel, Stift und Ball im Becher (je Tisch ein Becher) an der Turnierleitung ausgegeben.  
   - [ ] Satzergebnisse exakt vom Spielzettel übernommen und kontrolliert.  
+  - [ ] Erfasste Spielzettel nach Konkurrenz/Runde sortiert in der Tupperware/Archivbox abgelegt.  
 - [ ] **8. Start Doppelkonkurrenz:**  
   - [ ] Start erst **nach Abschluss der Einzel-Gruppenphase**.  
   - [ ] Doppelpaare aus click+tt kontrolliert; Spieler ohne Partner **manuell** zugeordnet (keine automatische Vergabe!).  
   - [ ] K.-o.-Feld ausgelost und gestartet.  
 - [ ] **9. Endrunde Einzel:**  
   - [ ] Endrunde für Gruppen-1. und 2. erzeugt.  
+  - [ ] Finalspiele in MKTT einem bestimmten freien Tisch zugewiesen; Anzeige, Ausdruck und Aufruf kontrolliert.  
   - [ ] **Spiel um Platz 3 im Einzel nicht vergessen!**  
 - [ ] **10. Siegerehrung:**  
   - [ ] Endstand und Platzierungen final kontrolliert.  
   - [ ] Urkunden und Preise gemäß Ausschreibung übergeben.  
-- [ ] **11. Tagesabschluss & Export:**  
+  - [ ] Nach der finalen Urkundenübergabe Foto der Geehrten mit Urkunden gemacht (Einwilligung/Datenschutz beachtet).  
+- [ ] **11. Pflichtaushänge:**
+  - [ ] Gruppenauslosung direkt nach Freigabe ausgedruckt und gut sichtbar ausgehängt.
+  - [ ] Nach Gruppenende alle Gruppenergebnisse vollständig ausgedruckt und ausgehängt.
+  - [ ] Finalrunden/KO-Pläne nach Erstellung ausgedruckt und ausgehängt; bei Änderungen aktualisiert.
+- [ ] **12. Tagesabschluss & Export:**  
   - [ ] Vollständige Datenbanksicherung auf externen USB-Stick kopiert.  
   - [ ] Schichtübergabe notiert (offene Runden, Besonderheiten).  
   - [ ] Ergebnis-XML erzeugt und in click-TT importiert (Stichprobe geprüft).  

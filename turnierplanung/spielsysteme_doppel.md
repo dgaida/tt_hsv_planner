@@ -8,7 +8,8 @@
 ## 🏆 Grundsysteme im Überblick
 
 ### 1. Einzelkonkurrenzen  
-- **Vorrunde:** Gruppenspiele in 4er-Gruppen (bei Restzahlen 3er-Gruppen).  
+- **Vorrunde:** Gruppenspiele grundsätzlich in 4er-Gruppen (bei Restzahlen 3er-Gruppen).  
+- **Erweiterung am Turniertag auf maximal 70 Teilnehmer:** **Auf keinen Fall eine oder mehrere zusätzliche Gruppen anlegen.** Die vorhandene/geplante Anzahl Gruppen bleibt unverändert; stattdessen die nötigen Gruppen auf **5 Spieler** erhöhen und die Teilnehmer möglichst gleichmäßig verteilen. Danach Gruppenzahl und Verteilung durch eine zweite Person kontrollieren.  
 - **Hauptrunde:** Einfaches K.-o.-System für die zwei Bestplatzierten jeder Gruppe (1. und 2. Platz).  
 - **3. Platz im Einzel:**  
   **JA, der 3. Platz wird im Einzel ausnahmslos in allen Klassen ausgespielt!**

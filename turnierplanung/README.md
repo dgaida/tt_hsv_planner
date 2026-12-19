@@ -8,6 +8,8 @@
 
 Dieses Dokument dient der **Turnierleitung während des Turniers** als Leitfaden und Schnellübersicht, um zu jedem Zeitpunkt des Spielbetriebs die richtigen Schritte auszuführen.
 
+**Ausdruck für das Anmeldungsteam:** [Kurzanleitung Anmeldung (PDF)](anmeldung_anleitung.pdf)
+
 ---
 
 ## 📅 Turnierübersicht & Zeitplan (Die 3 Turniertage)
@@ -92,6 +94,8 @@ Doppel werden an der Anmeldung in click+tt angelegt (nicht in MKTT). Der Aufbau 
 ### Aufrufe & Spielzettelausgabe
 
 - Bei der **Gruppeneinteilung nicht auf *Schirizettel* klicken**, sonst werden **alle Spiele** gedruckt. Gedruckt wird stattdessen **beim Aufruf** der Spiele.  
+- Bei Erweiterung einer Klasse auf maximal 70 Teilnehmer **keine zusätzliche Gruppe erstellen**, sondern die nötigen Gruppen auf **5 Spieler** erhöhen.  
+- Pflichtaushänge je Konkurrenz: **Gruppenauslosung**, danach **alle Gruppenergebnisse**, anschließend **Finalrunden/KO-Pläne**.  
 - **Immer erst neu aufrufen, wenn 3–4 Tische frei sind** (nicht Spiel für Spiel).  
 - Nach dem Aufruf kommen die Spieler zur Turnierleitung und holen **Spielzettel, Stift und Ball in einem Becher** ab. Dafür wird **für jeden Tisch ein Becher** benötigt (18 Becher).  
 
