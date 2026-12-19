@@ -64,7 +64,7 @@ def main():
         p("Anleitung für die Anmeldung", TITLE),
         p("<b>Zwei getrennte Schlangen – nur click+tt, kein MKTT an der Anmeldung</b>", BOX),
         Spacer(1, 2 * mm),
-        p("<b>TEILNEHMERGRENZE: Jede Klasse ist auf 64 Spieler begrenzt. Nur nach ausdrücklicher Freigabe dürfen weitere Meldungen bis zur absoluten Höchstgrenze von 70 Spielern angenommen werden. Niemals mehr als 70 Spieler annehmen; alle weiteren Spieler müssen abgewiesen und nach Hause geschickt werden.</b>", BOX),
+        p("<b>TEILNEHMERGRENZE: Jede Klasse ist regulär auf 64 Spieler begrenzt. Weitere Interessenten zunächst auf einer Warteliste erfassen und bis zum Meldeschluss nicht endgültig abweisen: Vorangemeldete Spieler können fehlen. Erst bei Meldeschluss die tatsächlich anwesenden Spieler zählen. Nur nach ausdrücklicher Freigabe bis maximal 70 Anwesende zulassen; erst danach überzählige Spieler abweisen und nach Hause schicken.</b>", BOX),
         Spacer(1, 2 * mm),
         Table([
             [p("Schlange 1: EINZEL & KASSE", H1), p("Schlange 2: DOPPEL", H1)],
@@ -82,7 +82,7 @@ def main():
             "Kasse/Wechselgeld und Stifte bereitlegen.",
             "Je Konkurrenz bereitlegen: gedruckte Spielerliste, Nachmelde-Zettel und Doppel-Zettel.",
             "Meldeschluss prüfen: immer 30 Minuten vor Beginn der jeweiligen Klasse.",
-            "Teilnehmerzahl prüfen: regulär höchstens 64; Erweiterung nur nach Freigabe und niemals über 70 Spieler.",
+            "Teilnehmerzahl vorbereiten: regulär höchstens 64; weitere Interessenten bis zum Meldeschluss auf einer Warteliste erfassen.",
         ]),
         p("Schlange 1 – Einzel, Anwesenheit und Kasse", H1),
         checklist([
@@ -110,6 +110,8 @@ def main():
         p("Bei Meldeschluss", H1),
         checklist([
             "Keine weiteren Meldungen für die Konkurrenz annehmen.",
+            "Tatsächlich anwesende Spieler zählen und freie Plätze fehlender Voranmeldungen mit der Warteliste auffüllen.",
+            "Nur nach ausdrücklicher Freigabe mehr als 64, jedoch niemals mehr als 70 Anwesende zulassen; erst jetzt überzählige Spieler abweisen.",
             "Spielerliste, Nachmelde-Zettel und Doppel-Zettel vollständig einsammeln.",
             "Anzahl der abgehakten/zahlenden Spieler kurz prüfen.",
             "Alle drei Zettel sofort zur Turnierleitung bringen; dort erfolgen Spielerabgleich und Anwesenheitsmarkierung in MKTT.",
