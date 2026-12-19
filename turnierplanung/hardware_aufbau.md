@@ -17,7 +17,7 @@ flowchart LR
         IPAD1["iPad 1<br/>eSIM + Hotspot"]
         LAP1["Laptop 1 Einzel-Schlange<br/>click+tt, Kasse<br/>abends: Abrechnung"]
         LAP2["Laptop 2 Doppel-Schlange<br/>click+tt: Doppel anlegen<br/>(alternativ iPad-Browser)"]
-        PAP1["Spielerlisten +<br/>Nachmelde-/Doppel-Zettel<br/>Kasse"]
+        PAP1["Einzel-/Doppellisten +<br/>Nachmelde-Zettel<br/>Kasse"]
         IPAD1 -- "WLAN (Hotspot)" --> LAP1
         IPAD1 -- "WLAN (Hotspot)" --> LAP2
         LAP1 -. "Papier" .- PAP1
@@ -100,7 +100,6 @@ flowchart LR
 | ca. 60 Blatt | Urkundenpapier (A4, dicker) | Urkunden |
 | 1 | Geldkassette + Wechselgeld | Startgeld (Anmeldung) |
 | 10 | Kugelschreiber (Anmeldung/Turnierleitung) | Zettel abhaken |
-| 7 | Doppel-Zettel (Vorlage in der Doppel-Anleitung) | je Konkurrenz ausdrucken (+7 Reserve) |
 | 3 | Marker / Textmarker | Listen abhaken |
 | 2 | Tacker + Büroklammern + Ordner | Unterlagen nach Konkurrenz/Runde ablegen |
 | 1–2 | Tupperware / verschließbare Archivbox | Erfasste Spielzettel trocken, vollständig und nach Konkurrenz/Runde sortiert archivieren |
@@ -146,7 +145,6 @@ Mit 15 % Reserve (Fehldrucke, Nachdrucke, Neuaufrufe):
 | :--- | :--- | :---: |
 | Spielerlisten (morgens + aktualisiert bei Meldeschluss) | 7 Konkurrenzen × 2 Seiten × 2 | 28 |
 | Nachmelde-Zettel | 7 + 7 Reserve | 14 |
-| Doppel-Zettel | 7 + 7 Reserve | 14 |
 | Gruppeneinteilung / Tabellen | 7 × 3 | 21 |
 | K.-o.-Plan Einzel | 7 × 2 | 14 |
 | K.-o.-Plan Doppel | 7 × 2 | 14 |
@@ -154,14 +152,14 @@ Mit 15 % Reserve (Fehldrucke, Nachdrucke, Neuaufrufe):
 | Checklisten Turnierleitung | 7 × 2 | 14 |
 | Aushänge (Zeitplan, Hallenplan, Hinweise) | pauschal | 10 |
 | Abrechnung / Kassenlisten (3 Tage) | pauschal | 15 |
-| **Summe sonstige Ausdrucke** |  | **158** |
+| **Summe sonstige Ausdrucke** |  | **144** |
 
 ### Gesamtbedarf
 
 | Position | Realistisch | Maximal |
 | :--- | :---: | :---: |
 | Spielzettel (A4-Seiten) | 273 | 485 |
-| Sonstige Ausdrucke | 158 | 158 |
+| Sonstige Ausdrucke | 144 | 144 |
 | **Summe** | **431** | **643** |
 | + Reserve 30 % (Papierstau, Testdrucke, Fehler) | **ca. 560** | **ca. 835** |
 

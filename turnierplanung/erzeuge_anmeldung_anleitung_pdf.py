@@ -68,7 +68,7 @@ def main():
         Spacer(1, 2 * mm),
         Table([
             [p("Schlange 1: EINZEL & KASSE", H1), p("Schlange 2: DOPPEL", H1)],
-            [p("Laptop 1: Anwesenheit, Startgeld, Einzel-Nachmeldungen. Dieser Laptop wird abends für die Abrechnung genutzt."), p("Laptop 2 (alternativ iPad-Browser): Doppelpaare in click+tt anlegen; Spieler ohne Partner notieren.")],
+            [p("Laptop 1: Anwesenheit, Startgeld, Einzel-Nachmeldungen. Dieser Laptop wird abends für die Abrechnung genutzt."), p("Laptop 2 (alternativ iPad-Browser): Vorab gemeldete Doppel abhaken und neue Doppel in click+tt anlegen; keine handschriftliche Doppelerfassung.")],
         ], colWidths=[86 * mm, 86 * mm], style=[
             ("BOX", (0,0), (-1,-1), 0.8, colors.HexColor("#17365D")),
             ("INNERGRID", (0,0), (-1,-1), 0.4, colors.grey),
@@ -80,7 +80,7 @@ def main():
         checklist([
             "iPad-Hotspot einschalten; beide Arbeitsplätze per WLAN verbinden; click+tt öffnen und anmelden.",
             "Kasse/Wechselgeld und Stifte bereitlegen.",
-            "Je Konkurrenz bereitlegen: gedruckte Spielerliste, Nachmelde-Zettel und Doppel-Zettel.",
+            "Je Konkurrenz bereitlegen: gedruckte Einzel-Spielerliste, Nachmelde-Zettel und Liste der vorab gemeldeten Doppel.",
             "Meldeschluss prüfen: immer 30 Minuten vor Beginn der jeweiligen Klasse.",
             "Teilnehmerzahl vorbereiten: regulär höchstens 64; weitere Interessenten bis zum Meldeschluss auf einer Warteliste erfassen.",
         ]),
@@ -103,18 +103,20 @@ def main():
             "Beide Spieler müssen vorher an der Einzel-Schlange angemeldet und bezahlt sein.",
             "Passende Doppelkonkurrenz in click+tt öffnen und neues Doppel/Doppelpaar hinzufügen.",
             "Spieler 1 und Spieler 2 auswählen; Q-TTR-Grenze bzw. Jugend-Alter für beide prüfen.",
-            "Speichern und kontrollieren, dass das Paar in der Doppelliste erscheint.",
-            "Paar auf dem Doppel-Zettel notieren und als in click+tt angelegt abhaken.",
-            "Spieler ohne Partner unter „sucht Partner“ notieren; kein zusätzliches Startgeld kassieren.",
+            "Vorangemeldetes Doppel: auf der ausgedruckten Doppelliste abhaken, sobald beide Spieler anwesend sind.",
+            "Neu angelegtes Doppel: nur in click+tt speichern und kontrollieren, dass es in der Doppelliste erscheint; nicht handschriftlich erfassen.",
+            "Spieler ohne Partner an die Turnierleitung verweisen; kein zusätzliches Startgeld kassieren.",
         ]),
         p("Bei Meldeschluss", H1),
         checklist([
             "Keine weiteren Meldungen für die Konkurrenz annehmen.",
             "Tatsächlich anwesende Spieler zählen und freie Plätze fehlender Voranmeldungen mit der Warteliste auffüllen.",
             "Nur nach ausdrücklicher Freigabe mehr als 64, jedoch niemals mehr als 70 Anwesende zulassen; erst jetzt überzählige Spieler abweisen.",
-            "Spielerliste, Nachmelde-Zettel und Doppel-Zettel vollständig einsammeln.",
+            "Einzel-Spielerliste, Nachmelde-Zettel und abgehakte Liste der vorab gemeldeten Doppel vollständig einsammeln.",
             "Anzahl der abgehakten/zahlenden Spieler kurz prüfen.",
-            "Alle drei Zettel sofort zur Turnierleitung bringen; dort erfolgen Spielerabgleich und Anwesenheitsmarkierung in MKTT.",
+            "Listen sofort zur Turnierleitung bringen und Doppel in MKTT mit click+tt synchronisieren.",
+            "Anwesend sind vorab gemeldete Doppel mit Haken sowie neue Doppel, die nach der Synchronisierung in MKTT stehen, aber nicht auf der ausgedruckten Liste standen.",
+            "Nicht anwesend sind vorab gemeldete Doppel, die auf der ausgedruckten Liste keinen Haken haben; diese in MKTT nicht berücksichtigen.",
         ]),
         p("Abends", H1),
         checklist([
