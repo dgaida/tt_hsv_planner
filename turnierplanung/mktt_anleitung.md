@@ -76,12 +76,12 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 
 > Die Tischzuweisung für den laufenden Turnierbetrieb erfolgt in **MKTT, nicht in click-TT**. click-TT dient hier der Meldung bzw. späteren Ergebnisübertragung. Menübezeichnungen können je nach MKTT-Version leicht abweichen; den Ablauf vor dem Turnier einmal testen.
 
-1. In MKTT die richtige Konkurrenz und `Spielbetrieb` bzw. die **Endrunde/Finalrunde** öffnen.
-2. Das gewünschte Finalspiel markieren; Gegner und Runde (Finale oder Spiel um Platz 3) nochmals prüfen.
-3. Über **Tisch zuweisen**, das Tischfeld oder das Kontextmenü der Begegnung die gewünschte Tischnummer auswählen.
-4. Nur einen tatsächlich freien und geprüften Tisch wählen, z. B. den vorgesehenen Centercourt/Finaltisch.
-5. Zuweisung speichern und kontrollieren, dass die Tischnummer an der Begegnung angezeigt wird.
-6. Erst danach das Spiel aufrufen. Aufruf, Ausdruck und Spielzettel müssen dieselbe Tischnummer zeigen.
+1. In MKTT die richtige Konkurrenz und `Spielbetrieb` bzw. die **Endrunde/Finalrunde** öffnen.  
+2. Das gewünschte Finalspiel markieren; Gegner und Runde (Finale oder Spiel um Platz 3) nochmals prüfen.  
+3. Über **Tisch zuweisen**, das Tischfeld oder das Kontextmenü der Begegnung die gewünschte Tischnummer auswählen.  
+4. Nur einen tatsächlich freien und geprüften Tisch wählen, z. B. den vorgesehenen Centercourt/Finaltisch.  
+5. Zuweisung speichern und kontrollieren, dass die Tischnummer an der Begegnung angezeigt wird.  
+6. Erst danach das Spiel aufrufen. Aufruf, Ausdruck und Spielzettel müssen dieselbe Tischnummer zeigen.  
 7. Bei einer Änderung die alte Zuweisung zuerst lösen/ändern, erneut kontrollieren und die Spieler eindeutig über den neuen Tisch informieren.  
 19. **Spieler aufrufen:** **Erst neu aufrufen, wenn 3–4 Tische frei sind.** Konkurrenz, Runde, Gegner und Tischnummer klar über Mikrofon/Halle aufrufen. Die aufgerufenen Spieler kommen zur Turnierleitung und holen **Spielzettel, Stift und Ball in einem Becher** ab (ein Becher je Tisch, 18 Becher).  
 

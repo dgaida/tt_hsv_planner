@@ -7,12 +7,12 @@
 
 ## 🛠️ Sonntag: Anhänger, Aufbau und Tischkontrolle
 
-- [ ] **Vor dem Ausräumen** des eng gepackten Anhängers mehrere Fotos aus verschiedenen Blickwinkeln machen; Details und Reihenfolge der Tischtennisplatten müssen erkennbar sein. Fotos bis zum Wiedereinräumen griffbereit halten.
-- [ ] Nach dem Aufbau **jeden Tisch einzeln kontrollieren** und Mängel sofort beheben/kennzeichnen:
-  - [ ] Spielfläche eben und beide Tischhälften bündig.
-  - [ ] Tisch steht stabil; Beine, Rollen und Verriegelungen fest, nichts wackelt.
-  - [ ] Netz mittig, gespannt und auf korrekter Höhe (**15,25 cm**); Netzpfosten fest.
-- [ ] Beim Wiedereinräumen die Fotos als Vorlage verwenden und die Platten in derselben Anordnung sichern.
+- [ ] **Vor dem Ausräumen** des eng gepackten Anhängers mehrere Fotos aus verschiedenen Blickwinkeln machen; Details und Reihenfolge der Tischtennisplatten müssen erkennbar sein. Fotos bis zum Wiedereinräumen griffbereit halten.  
+- [ ] Nach dem Aufbau **jeden Tisch einzeln kontrollieren** und Mängel sofort beheben/kennzeichnen:  
+  - [ ] Spielfläche eben und beide Tischhälften bündig.  
+  - [ ] Tisch steht stabil; Beine, Rollen und Verriegelungen fest, nichts wackelt.  
+  - [ ] Netz mittig, gespannt und auf korrekter Höhe (**15,25 cm**); Netzpfosten fest.  
+- [ ] Beim Wiedereinräumen die Fotos als Vorlage verwenden und die Platten in derselben Anordnung sichern.  
 
 ---
 
@@ -59,10 +59,10 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
   - [ ] Endstand und Platzierungen final kontrolliert.  
   - [ ] Urkunden und Preise gemäß Ausschreibung übergeben.  
   - [ ] Nach der finalen Urkundenübergabe Foto der Geehrten mit Urkunden gemacht (Einwilligung/Datenschutz beachtet).  
-- [ ] **11. Pflichtaushänge:**
-  - [ ] Gruppenauslosung direkt nach Freigabe ausgedruckt und gut sichtbar ausgehängt.
-  - [ ] Nach Gruppenende alle Gruppenergebnisse vollständig ausgedruckt und ausgehängt.
-  - [ ] Finalrunden/KO-Pläne nach Erstellung ausgedruckt und ausgehängt; bei Änderungen aktualisiert.
+- [ ] **11. Pflichtaushänge:**  
+  - [ ] Gruppenauslosung direkt nach Freigabe ausgedruckt und gut sichtbar ausgehängt.  
+  - [ ] Nach Gruppenende alle Gruppenergebnisse vollständig ausgedruckt und ausgehängt.  
+  - [ ] Finalrunden/KO-Pläne nach Erstellung ausgedruckt und ausgehängt; bei Änderungen aktualisiert.  
 - [ ] **12. Tagesabschluss & Export:**  
   - [ ] Vollständige Datenbanksicherung auf externen USB-Stick kopiert.  
   - [ ] Schichtübergabe notiert (offene Runden, Besonderheiten).  
