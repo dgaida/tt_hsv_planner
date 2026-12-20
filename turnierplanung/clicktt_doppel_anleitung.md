@@ -16,8 +16,6 @@
 
 ## Schritt für Schritt (Doppel-Laptop)
 
-**Voraussetzung:** Beide Spieler sind angemeldet (Einzel-Meldung vorhanden, Startgeld bezahlt) bzw. werden vorher an der Einzel-Schlange angemeldet.
-
 1. Am Doppel-Laptop im Browser **click+tt** öffnen und mit dem **Vereinszugang** einloggen (Internet über den iPad-Hotspot der Anmeldung).  
 2. Das Turnier **„Heiligenhauser Tischtennis-Turnier 2026“** öffnen (Bereich *Turniere / Veranstaltungen* des Vereins).  
 3. Zur **Meldung / Teilnehmerverwaltung** des Turniers wechseln und die passende **Doppelkonkurrenz** wählen (z. B. *Damen/Herren C Doppel*).  
@@ -26,7 +24,7 @@
 6. **Spieler 2** (Partner) auswählen. Spieler beider Vereine müssen in der Suche auffindbar sein; sonst Namen/Verein prüfen (wie beim Einzel).  
 7. Q-TTR-Grenze der Klasse und – in Jugend 19 – den Altersstichtag (01.01.2008) für **beide** Spieler prüfen.  
 8. **Speichern / Melden** und kontrollieren, dass das Paar in der Doppelliste erscheint. Das neu angelegte Paar wird **nicht handschriftlich erfasst**.  
-9. **Vorangemeldetes Doppel:** Auf der ausgedruckten Liste der vorab gemeldeten Doppel abhaken, sobald beide Spieler anwesend sind.  
+9. **Vorangemeldetes Doppel:** Jeden Spieler bei seinem Eintreffen **einzeln** auf der ausgedruckten Doppelliste abhaken. Sind beide da, stehen am Ende zwei Haken beim Paar.  
 10. Bei Meldeschluss geht die abgehakte Liste der vorab gemeldeten Doppel zusammen mit der Spielerliste an die Turnierleitung.  
 
 ### Spieler ohne Partner
@@ -40,15 +38,15 @@
 - **Das Doppel ist im Startgeld der Einzel-Klasse inklusive** (kein zusätzliches Startgeld).  
 - Doppel werden vor dem **Meldeschluss der jeweiligen Klasse** (30 Min. vor Start) angelegt, damit die Turnierleitung sie im Abgleich importieren kann.  
 - Nach dem Meldeschluss: **Spielerabgleich in MKTT** (`click-TT Teilnehmerliste erneut importieren (direkt online)`) und die Paare im Menü `Spieler / Paare` kontrollieren.  
-- **Anwesend** sind (a) vorab gemeldete Doppel mit Haken auf der ausgedruckten Liste und (b) neue Doppel, die nach dem Abgleich in MKTT stehen, aber nicht auf der ausgedruckten Liste standen.  
-- **Nicht anwesend** sind vorab gemeldete Doppel, die auf der ausgedruckten Liste keinen Haken haben; diese in MKTT nicht berücksichtigen.  
+- **Vorangemeldete Doppel:** Zwei Haken bedeuten, dass beide Spieler anwesend sind. Bei nur einem Haken den anwesenden Spieler informieren, dass sein Partner fehlt und ihm jemand anderes zugelost wird. Ohne Haken fehlen beide.  
+- **Neue Doppel:** Nach dem Abgleich in MKTT bei jedem Paar kontrollieren, ob beide Spieler anwesend sind. Fehlt ein Spieler, den anwesenden Partner informieren und ihm einen anderen Partner zulosen.
 - Das **Doppel startet erst nach Abschluss der Einzel-Gruppenphase**; 3. Platz im Doppel wird nicht ausgespielt.  
 
 ---
 
 ## Abgleich ohne handschriftlichen Doppel-Zettel
 
-Die aus click+tt gedruckte Liste der **vorab gemeldeten Doppel** ist die einzige Papierliste. Dort werden nur anwesende vorab gemeldete Doppel abgehakt. Während der Anmeldung neu in click+tt angelegte Doppel erscheinen nach der Synchronisierung in MKTT und werden daran erkannt, dass sie nicht auf der ursprünglichen Papierliste standen. Eine zusätzliche handschriftliche Erfassung ist nicht erforderlich.
+Die aus click+tt gedruckte Liste der **vorab gemeldeten Doppel** ist die einzige Papierliste. Dort wird jeder tatsächlich erschienene Spieler einzeln abgehakt; ein vollständiges Paar hat somit zwei Haken. Während der Anmeldung neu in click+tt angelegte Doppel erscheinen nach der Synchronisierung in MKTT und werden daran erkannt, dass sie nicht auf der ursprünglichen Papierliste standen. Auch bei ihnen muss am Ende geprüft werden, ob beide Spieler anwesend sind. Eine zusätzliche handschriftliche Erfassung ist nicht erforderlich.
 
 ---
 

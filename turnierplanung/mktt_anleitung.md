@@ -107,7 +107,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 29. **Endrundenspiele durchführen:** Spiele freigeben, Tische zuweisen, Spieler aufrufen und Ergebnisse erfassen.  
 30. **Endstand prüfen:** Nach dem letzten Spiel Sieger, Finalist und Platz 3 im Einzel sowie Finalisten im Doppel kontrollieren.  
 31. **Urkunden drucken:** Namen, Konkurrenz und Platzierung vor Ausgabe prüfen (Einzel: 1.–3. Platz; Doppel: 1.–2. Platz).  
-32. **Siegerehrung:** Erst nach bestätigtem Endstand durchführen; Preise gemäß Ausschreibung überreichen und Datenstand sichern. Nach der **finalen Urkundenübergabe ein Foto** der Geehrten mit Urkunden aufnehmen (Einwilligung/Datenschutz beachten).  
+32. **Siegerehrung:** Den Spielbetrieb an **allen Tischen per Mikrofonansage kurz stoppen**. Erst nach bestätigtem Endstand durchführen; Preise gemäß Ausschreibung überreichen und Datenstand sichern. Nach der **finalen Urkundenübergabe ein Foto** der Geehrten mit Urkunden aufnehmen (Einwilligung/Datenschutz beachten).  
 
 ---
 
