@@ -7,12 +7,12 @@
 
 ## 🛠️ Sonntag: Anhänger, Aufbau und Tischkontrolle
 
-- [ ] **Vor dem Ausräumen** des eng gepackten Anhängers mehrere Fotos aus verschiedenen Blickwinkeln machen; Details und Reihenfolge der Tischtennisplatten müssen erkennbar sein. Fotos bis zum Wiedereinräumen griffbereit halten.
-- [ ] Nach dem Aufbau **jeden Tisch einzeln kontrollieren** und Mängel sofort beheben/kennzeichnen:
-  - [ ] Spielfläche eben und beide Tischhälften bündig.
-  - [ ] Tisch steht stabil; Beine, Rollen und Verriegelungen fest, nichts wackelt.
-  - [ ] Netz mittig, gespannt und auf korrekter Höhe (**15,25 cm**); Netzpfosten fest.
-- [ ] Beim Wiedereinräumen die Fotos als Vorlage verwenden und die Platten in derselben Anordnung sichern.
+- [ ] **Vor dem Ausräumen** des eng gepackten Anhängers mehrere Fotos aus verschiedenen Blickwinkeln machen; Details und Reihenfolge der Tischtennisplatten müssen erkennbar sein. Fotos bis zum Wiedereinräumen griffbereit halten.  
+- [ ] Nach dem Aufbau **jeden Tisch einzeln kontrollieren** und Mängel sofort beheben/kennzeichnen:  
+  - [ ] Spielfläche eben und beide Tischhälften bündig.  
+  - [ ] Tisch steht stabil; Beine, Rollen und Verriegelungen fest, nichts wackelt.  
+  - [ ] Netz mittig, gespannt und auf korrekter Höhe (**15,25 cm**); Netzpfosten fest.  
+- [ ] Beim Wiedereinräumen die Fotos als Vorlage verwenden und die Platten in derselben Anordnung sichern.  
 
 ---
 
@@ -31,7 +31,7 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
   - [ ] Anmeldung (2 Laptops nur click+tt: Einzel- und Doppel-Schlange): Spieler auf Spielerliste abgehakt (bezahlt); Nachmeldungen in click+tt erfasst **und** per Hand notiert (Name, Vorname, Verein).  
   - [ ] Bei vorab gemeldeten Doppeln jeden erschienenen Spieler einzeln auf der ausgedruckten Doppelliste abgehakt (vollständiges Paar = zwei Haken); neue Doppel in click+tt angelegt und nicht handschriftlich erfasst (siehe [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)).  
   - [ ] Bei Meldeschluss Einzel-Spielerliste, Nachmelde-Zettel und abgehakte Liste der vorab gemeldeten Doppel an die Turnierleitung übergeben.  
-  - [ ] Nach Spielerabgleich alle Doppel in MKTT (`Spieler / Paare`) kontrolliert. Bei einem fehlenden Partner den anwesenden Spieler informiert und einen anderen Partner zugelost; dies gilt für vorab und neu gemeldete Doppel.
+  - [ ] Nach Spielerabgleich alle Doppel in MKTT (`Spieler / Paare`) kontrolliert: vorab gemeldete Doppel mit zwei Haken und neue, nicht auf der Papierliste stehende Doppel sind vollständig anwesend; vorab gemeldete Doppel ohne Haken sind nicht anwesend. Bei nur einem Haken oder einem fehlenden Partner in einem neu gemeldeten Doppel den anwesenden Spieler informiert und einen anderen Partner zugelost.  
   - [ ] Online-Spielerabgleich in MKTT; alle anwesenden Spieler laut Zettel auf **Anwesend** gesetzt (*Bezahlt* = *Anwesend*).  
   - [ ] Startgeld kassiert (für jede Konkurrenz separat; Doppel inklusive).  
   - [ ] Mehrfachstarter kontrolliert: Vorherige Konkurrenz muss vollständig abgeschlossen sein (keine offenen Einzel/Doppel); Neuanmeldung erst danach!  
@@ -60,10 +60,10 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
   - [ ] Endstand und Platzierungen final kontrolliert.  
   - [ ] Urkunden und Preise gemäß Ausschreibung übergeben.  
   - [ ] Nach der finalen Urkundenübergabe Foto der Geehrten mit Urkunden gemacht (Einwilligung/Datenschutz beachtet).  
-- [ ] **11. Pflichtaushänge:**
-  - [ ] Gruppenauslosung direkt nach Freigabe ausgedruckt und gut sichtbar ausgehängt.
-  - [ ] Nach Gruppenende alle Gruppenergebnisse vollständig ausgedruckt und ausgehängt.
-  - [ ] Finalrunden/KO-Pläne nach Erstellung ausgedruckt und ausgehängt; bei Änderungen aktualisiert.
+- [ ] **11. Pflichtaushänge:**  
+  - [ ] Gruppenauslosung direkt nach Freigabe ausgedruckt und gut sichtbar ausgehängt.  
+  - [ ] Nach Gruppenende alle Gruppenergebnisse vollständig ausgedruckt und ausgehängt.  
+  - [ ] Finalrunden/KO-Pläne nach Erstellung ausgedruckt und ausgehängt; bei Änderungen aktualisiert.  
 - [ ] **12. Tagesabschluss & Export:**  
   - [ ] Vollständige Datenbanksicherung auf externen USB-Stick kopiert.  
   - [ ] Schichtübergabe notiert (offene Runden, Besonderheiten).  

@@ -25,12 +25,12 @@
 7. Q-TTR-Grenze der Klasse und – in Jugend 19 – den Altersstichtag (01.01.2008) für **beide** Spieler prüfen.  
 8. **Speichern / Melden** und kontrollieren, dass das Paar in der Doppelliste erscheint. Das neu angelegte Paar wird **nicht handschriftlich erfasst**.  
 9. **Vorangemeldetes Doppel:** Jeden Spieler bei seinem Eintreffen **einzeln** auf der ausgedruckten Doppelliste abhaken. Sind beide da, stehen am Ende zwei Haken beim Paar.  
-10. Bei Meldeschluss geht die abgehakte Liste der vorab gemeldeten Doppel zusammen mit der Spielerliste an die Turnierleitung.
+10. Bei Meldeschluss geht die abgehakte Liste der vorab gemeldeten Doppel zusammen mit der Spielerliste an die Turnierleitung.  
 
 ### Spieler ohne Partner
 
 - Spieler ohne Partner werden an die Turnierleitung verwiesen; dafür wird kein Doppel-Zettel geführt.  
-- An der Anmeldung (oder per Hallenansage) Partner zusammenbringen; Paar wird dann wie oben in click+tt angelegt.
+- An der Anmeldung (oder per Hallenansage) Partner zusammenbringen; Paar wird dann wie oben in click+tt angelegt.  
 - Wer bis zum Doppelstart keinen Partner hat, wird von der Turnierleitung nach Absprache oder Los zugeteilt und dann in MKTT von Hand eingetragen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
 
 ### Wichtige Regeln
