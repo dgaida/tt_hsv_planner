@@ -39,7 +39,7 @@
 - Doppel werden vor dem **Meldeschluss der jeweiligen Klasse** (30 Min. vor Start) angelegt, damit die Turnierleitung sie im Abgleich importieren kann.  
 - Nach dem Meldeschluss: **Spielerabgleich in MKTT** (`click-TT Teilnehmerliste erneut importieren (direkt online)`) und die Paare im Menü `Spieler / Paare` kontrollieren.  
 - **Vorangemeldete Doppel:** Zwei Haken bedeuten, dass beide Spieler anwesend sind. Bei nur einem Haken den anwesenden Spieler informieren, dass sein Partner fehlt und ihm jemand anderes zugelost wird. Ohne Haken fehlen beide.  
-- **Neue Doppel:** Nach dem Abgleich in MKTT bei jedem Paar kontrollieren, ob beide Spieler anwesend sind. Fehlt ein Spieler, den anwesenden Partner informieren und ihm einen anderen Partner zulosen.
+- **Neue Doppel:** Nach dem Abgleich in MKTT bei jedem Paar kontrollieren, ob beide Spieler anwesend sind. Fehlt ein Spieler, den anwesenden Partner informieren und ihm einen anderen Partner zulosen.  
 - Das **Doppel startet erst nach Abschluss der Einzel-Gruppenphase**; 3. Platz im Doppel wird nicht ausgespielt.  
 
 ---
