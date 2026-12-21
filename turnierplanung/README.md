@@ -10,6 +10,8 @@ Dieses Dokument dient der **Turnierleitung während des Turniers** als Leitfaden
 
 **Ausdruck für das Anmeldungsteam:** [Kurzanleitung Anmeldung (PDF)](anmeldung_anleitung.pdf)
 
+**Aushang im Eingangsbereich:** [Hinweis zu Foto- und Videoaufnahmen (PDF)](foto_hinweis.pdf)
+
 ---
 
 ## 📅 Turnierübersicht & Zeitplan (Die 3 Turniertage)
