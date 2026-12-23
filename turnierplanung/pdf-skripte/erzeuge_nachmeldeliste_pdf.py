@@ -1,6 +1,7 @@
 """Erzeugt nachmeldeliste_vorlage.pdf (eine A4-Seite je Konkurrenz).
 
-Aufruf: python erzeuge_nachmeldeliste_pdf.py   (benötigt: pip install reportlab)
+Aufruf im Ordner turnierplanung: python pdf-skripte/erzeuge_nachmeldeliste_pdf.py
+(benötigt: pip install reportlab)
 """
 from pathlib import Path
 
@@ -81,7 +82,7 @@ def seite(c, titel, datum, schluss, startgeld):
 
 
 def main():
-    ziel = Path(__file__).with_name("nachmeldeliste_vorlage.pdf")
+    ziel = Path(__file__).parent.parent / "pdfs" / "nachmeldeliste_vorlage.pdf"
     c = canvas.Canvas(str(ziel), pagesize=A4)
     c.setTitle("Nachmelde-Zettel")
     for k in KONKURRENZEN:

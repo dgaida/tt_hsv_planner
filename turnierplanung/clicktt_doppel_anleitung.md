@@ -24,7 +24,7 @@
 6. **Spieler 2** (Partner) auswählen. Spieler beider Vereine müssen in der Suche auffindbar sein; sonst Namen/Verein prüfen (wie beim Einzel).  
 7. Q-TTR-Grenze der Klasse und – in Jugend 19 – den Altersstichtag (01.01.2008) für **beide** Spieler prüfen.  
 8. **Speichern / Melden** und kontrollieren, dass das Paar in der Doppelliste erscheint. Das neu angelegte Paar wird **nicht handschriftlich erfasst**.  
-9. **Vorangemeldetes Doppel:** Jeden Spieler bei seinem Eintreffen **einzeln** auf der ausgedruckten Doppelliste abhaken. Sind beide da, stehen am Ende zwei Haken beim Paar.  
+9. **Vorangemeldetes Doppel:** Jeden Spieler bei seinem Eintreffen **einzeln** auf der ausgedruckten Doppelliste abhaken. Sind beide da, stehen am Ende **zwei Haken beim Paar – je Spieler ein Haken**. MKTT prüft bei einem Doppel nicht, ob beide Spieler anwesend sind.  
 10. Bei Meldeschluss geht die abgehakte Liste der vorab gemeldeten Doppel zusammen mit der Spielerliste an die Turnierleitung.  
 
 ### Spieler ohne Partner
@@ -38,7 +38,8 @@
 - **Das Doppel ist im Startgeld der Einzel-Klasse inklusive** (kein zusätzliches Startgeld).  
 - Doppel werden vor dem **Meldeschluss der jeweiligen Klasse** (30 Min. vor Start) angelegt, damit die Turnierleitung sie im Abgleich importieren kann.  
 - Nach dem Meldeschluss: **Spielerabgleich in MKTT** (`click-TT Teilnehmerliste erneut importieren (direkt online)`) und die Paare im Menü `Spieler / Paare` kontrollieren.  
-- **Vorangemeldete Doppel:** Zwei Haken bedeuten, dass beide Spieler anwesend sind. Bei nur einem Haken den anwesenden Spieler informieren, dass sein Partner fehlt und ihm jemand anderes zugelost wird. Ohne Haken fehlen beide.  
+- **Wichtig:** MKTT prüft bei einem Doppel **nicht**, ob beide Spieler anwesend sind, und kann deshalb Spiele mit fehlenden Spielern ansetzen. Vor dem Ansetzen der Doppel muss die Turnierleitung jedes Paar kontrollieren.  
+- **Vorangemeldete Doppel:** Zwei Haken bedeuten, dass beide Spieler anwesend sind (**je Spieler ein Haken**). Bei nur einem Haken den anwesenden Spieler informieren, dass sein Partner fehlt und ihm jemand anderes zugelost wird. Ohne Haken fehlen beide.  
 - **Neue Doppel:** Nach dem Abgleich in MKTT bei jedem Paar kontrollieren, ob beide Spieler anwesend sind. Fehlt ein Spieler, den anwesenden Partner informieren und ihm einen anderen Partner zulosen.  
 - Das **Doppel startet erst nach Abschluss der Einzel-Gruppenphase**; 3. Platz im Doppel wird nicht ausgespielt.  
 

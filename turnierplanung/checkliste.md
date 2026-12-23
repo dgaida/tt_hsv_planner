@@ -49,11 +49,12 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
   - [ ] Erfasste Spielzettel nach Konkurrenz/Runde sortiert in der Tupperware/Archivbox abgelegt.  
 - [ ] **8. Start Doppelkonkurrenz:**  
   - [ ] Start erst **nach Abschluss der Einzel-Gruppenphase**.  
+  - [ ] Vor dem Ansetzen jedes Doppels geprüft, ob **beide Spieler anwesend** sind (MKTT prüft dies nicht!); bei Voranmeldungen stehen **zwei Haken je Paar – einer pro Spieler**.  
   - [ ] Doppelpaare aus click+tt kontrolliert; Spieler ohne Partner **manuell** zugeordnet (keine automatische Vergabe!).  
   - [ ] K.-o.-Feld ausgelost und gestartet.  
 - [ ] **9. Endrunde Einzel:**  
   - [ ] Endrunde für Gruppen-1. und 2. erzeugt.  
-  - [ ] Finalspiele in MKTT einem bestimmten freien Tisch zugewiesen; Anzeige, Ausdruck und Aufruf kontrolliert.  
+  - [ ] Finalspiele und Spiel um Platz 3 in MKTT per **Drag-and-drop auf den gewünschten freien Tisch gezogen**; Anzeige, Ausdruck und Aufruf kontrolliert.  
   - [ ] **Spiel um Platz 3 im Einzel nicht vergessen!**  
 - [ ] **10. Siegerehrung:**  
   - [ ] Spielbetrieb an allen Tischen per Mikrofonansage für die Siegerehrung kurz gestoppt.  

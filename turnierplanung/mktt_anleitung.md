@@ -70,7 +70,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 15. **Gruppen oder KO-Feld bilden:** Das in Ausschreibung und Setzungsregeln vorgesehene System verwenden (4er-Gruppen). Werden Klassen am Turniertag auf **maximal 70 Teilnehmer** erweitert, **keine neue Gruppe anlegen**; stattdessen bestehende Gruppen auf **5er-Gruppen** erhöhen und gleichmäßig befüllen.  
 16. **Auslosung kontrollieren:** Prüfen, ob alle anwesenden Teilnehmer enthalten sind, niemand doppelt vorkommt und Paarungen/Freilose plausibel sind (Vereinstrennung beachten).  
 17. **Spiele erstellen:** Nach der Kontrolle `Spiele erstellen` wählen und die erzeugten Begegnungen prüfen. **Nicht auf *Schirizettel* klicken** – sonst werden alle Spiele auf einmal gedruckt. Gedruckt wird stattdessen beim Aufruf („Ausdruck bei Aufruf“).  
-18. **Tische zuweisen:** Zum `Spielbetrieb` wechseln und freie Tische verwenden oder Begegnungen manuell zuweisen (18 Tische verfügbar).  
+18. **Tische zuweisen:** Zum `Spielbetrieb` wechseln. Das gewünschte Spiel per **Drag-and-drop auf den freien Tisch ziehen** (18 Tische verfügbar). Das ist besonders für Finalspiele und das Spiel um Platz 3 wichtig.  
 
 ### Finalspiel einem bestimmten Tisch zuweisen
 
@@ -78,7 +78,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 
 1. In MKTT die richtige Konkurrenz und `Spielbetrieb` bzw. die **Endrunde/Finalrunde** öffnen.  
 2. Das gewünschte Finalspiel markieren; Gegner und Runde (Finale oder Spiel um Platz 3) nochmals prüfen.  
-3. Über **Tisch zuweisen**, das Tischfeld oder das Kontextmenü der Begegnung die gewünschte Tischnummer auswählen.  
+3. Das Spiel per **Drag-and-drop auf den gewünschten freien Tisch ziehen**.  
 4. Nur einen tatsächlich freien und geprüften Tisch wählen, z. B. den vorgesehenen Centercourt/Finaltisch.  
 5. Zuweisung speichern und kontrollieren, dass die Tischnummer an der Begegnung angezeigt wird.  
 6. Erst danach das Spiel aufrufen. Aufruf, Ausdruck und Spielzettel müssen dieselbe Tischnummer zeigen.  
@@ -101,7 +101,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 ## 6. KO-Endrunde, Platzierungen und Siegerehrung
 
 26. **Qualifikanten kontrollieren:** Bei der Gruppenphase die jeweils Erst- und Zweitplatzierten anhand der Ausschreibung und MKTT-Auswertung prüfen.  
-27. **Doppel starten:** Die Doppelkonkurrenz startet, **sobald die Gruppenphase im Einzel durch ist**. Doppelpaare sind bereits an der Anmeldung in click+tt angelegt und kommen per Spielerabgleich nach MKTT; Paare im Menü Spieler / Paare kontrollieren, übrige Spieler ohne Partner manuell zuordnen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
+27. **Doppel starten:** Die Doppelkonkurrenz startet, **sobald die Gruppenphase im Einzel durch ist**. Doppelpaare sind bereits an der Anmeldung in click+tt angelegt und kommen per Spielerabgleich nach MKTT. **Achtung: MKTT prüft nicht, ob beide Spieler eines Doppels anwesend sind, und setzt sonst auch Spiele mit fehlenden Spielern an.** Deshalb vor dem Ansetzen jedes Paar kontrollieren: Bei vorangemeldeten Doppeln müssen auf der Anmeldeliste **zwei Haken stehen (je Spieler ein Haken)**. Paare im Menü Spieler / Paare kontrollieren und übrige Spieler ohne Partner manuell zuordnen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
 28. **Endrunde erzeugen:** Endrunden-/KO-Funktion nutzen; Paarungen, Setzungen und Freilose kontrollieren.  
     *(Aufpassen: Im Einzel wird das Spiel um Platz 3 ausgetragen; im Doppel nicht).*  
 29. **Endrundenspiele durchführen:** Spiele freigeben, Tische zuweisen, Spieler aufrufen und Ergebnisse erfassen.  
