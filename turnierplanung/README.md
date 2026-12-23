@@ -8,9 +8,11 @@
 
 Dieses Dokument dient der **Turnierleitung während des Turniers** als Leitfaden und Schnellübersicht, um zu jedem Zeitpunkt des Spielbetriebs die richtigen Schritte auszuführen.
 
-**Ausdruck für das Anmeldungsteam:** [Kurzanleitung Anmeldung (PDF)](anmeldung_anleitung.pdf)
+**Alle Druckdateien:** [PDF-Ordner](pdfs/)
 
-**Aushang im Eingangsbereich:** [Hinweis zu Foto- und Videoaufnahmen (PDF)](foto_hinweis.pdf)
+**Ausdruck für das Anmeldungsteam:** [Kurzanleitung Anmeldung (PDF)](pdfs/anmeldung_anleitung.pdf)
+
+**Aushang im Eingangsbereich:** [Hinweis zu Foto- und Videoaufnahmen (PDF)](pdfs/foto_hinweis.pdf)
 
 ---
 

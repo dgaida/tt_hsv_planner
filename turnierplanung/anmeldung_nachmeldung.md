@@ -3,7 +3,7 @@
 **Praxisleitfaden für die Anmeldung und Einlasskontrolle am Turniertag**
 **Zurück zur Hauptübersicht:** [README.md](README.md)
 
-**Zum Ausdrucken für das Anmeldungsteam:** [Kurzanleitung Anmeldung (PDF)](anmeldung_anleitung.pdf)
+**Zum Ausdrucken für das Anmeldungsteam:** [Kurzanleitung Anmeldung (PDF)](pdfs/anmeldung_anleitung.pdf)
 
 ---
 

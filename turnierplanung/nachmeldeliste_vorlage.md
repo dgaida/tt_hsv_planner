@@ -2,7 +2,7 @@
 
 **Zurück zur Hauptübersicht:** [README.md](README.md) · [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md)
 
-> **Zum Ausdrucken:** [nachmeldeliste_vorlage.pdf](nachmeldeliste_vorlage.pdf) – **7 Seiten, eine A4-Seite (hochkant) je Konkurrenz**, 20 Zeilen mit breiten Spalten für Name, Vorname und Verein sowie einem Kästchen *Bezahlt*. Beim Drucken „Tatsächliche Größe“ (100 %) wählen.
+> **Zum Ausdrucken:** [nachmeldeliste_vorlage.pdf](pdfs/nachmeldeliste_vorlage.pdf) – **7 Seiten, eine A4-Seite (hochkant) je Konkurrenz**, 20 Zeilen mit breiten Spalten für Name, Vorname und Verein sowie einem Kästchen *Bezahlt*. Beim Drucken „Tatsächliche Größe“ (100 %) wählen.
 
 ## Verwendung
 
@@ -25,4 +25,4 @@
 
 ## PDF neu erzeugen
 
-Bei geänderten Zeiten oder Spaltenbreiten das Skript [erzeuge_nachmeldeliste_pdf.py](erzeuge_nachmeldeliste_pdf.py) anpassen und ausführen (`pip install reportlab`, dann `python erzeuge_nachmeldeliste_pdf.py` im Ordner `turnierplanung`).
+Bei geänderten Zeiten oder Spaltenbreiten das Skript [erzeuge_nachmeldeliste_pdf.py](pdf-skripte/erzeuge_nachmeldeliste_pdf.py) anpassen und ausführen (`pip install reportlab`, dann `python pdf-skripte/erzeuge_nachmeldeliste_pdf.py` im Ordner `turnierplanung`).

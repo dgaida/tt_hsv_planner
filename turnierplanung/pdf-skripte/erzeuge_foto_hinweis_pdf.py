@@ -2,7 +2,7 @@
 
 Aufruf im Ordner turnierplanung:
     pip install reportlab
-    python erzeuge_foto_hinweis_pdf.py
+    python pdf-skripte/erzeuge_foto_hinweis_pdf.py
 """
 from pathlib import Path
 
@@ -12,7 +12,7 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas
 
-OUT = Path(__file__).with_name("foto_hinweis.pdf")
+OUT = Path(__file__).parent.parent / "pdfs" / "foto_hinweis.pdf"
 PAGE_W, PAGE_H = A4
 BLUE = colors.HexColor("#17365D")
 LIGHT_BLUE = colors.HexColor("#EAF2F8")

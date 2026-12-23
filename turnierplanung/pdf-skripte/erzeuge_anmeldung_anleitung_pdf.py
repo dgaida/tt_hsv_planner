@@ -2,7 +2,7 @@
 
 Aufruf im Ordner turnierplanung:
     pip install reportlab
-    python erzeuge_anmeldung_anleitung_pdf.py
+    python pdf-skripte/erzeuge_anmeldung_anleitung_pdf.py
 """
 from pathlib import Path
 
@@ -15,7 +15,7 @@ from reportlab.platypus import (
     BaseDocTemplate, Frame, PageBreak, PageTemplate, Paragraph, Spacer, Table, TableStyle,
 )
 
-OUT = Path(__file__).with_name("anmeldung_anleitung.pdf")
+OUT = Path(__file__).parent.parent / "pdfs" / "anmeldung_anleitung.pdf"
 PAGE_W, PAGE_H = A4
 MARGIN = 14 * mm
 
