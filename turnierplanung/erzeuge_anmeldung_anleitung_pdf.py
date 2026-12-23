@@ -100,7 +100,7 @@ def main():
         p("Anleitung für die Anmeldung – Doppel & Übergabe", TITLE),
         p("Schlange 2 – Doppel", H1),
         checklist([
-            "Vorangemeldetes Doppel: Jeden Spieler bei seinem Eintreffen einzeln auf der ausgedruckten Doppelliste abhaken; am Ende müssen je Paar zwei Haken stehen.",
+            "Vorangemeldetes Doppel: Jeden Spieler bei seinem Eintreffen einzeln auf der ausgedruckten Doppelliste abhaken; am Ende müssen je Paar zwei Haken stehen – je Spieler ein Haken. MKTT prüft nicht, ob beide Spieler anwesend sind.",
             "Passende Doppelkonkurrenz in click+tt öffnen und neues Doppel/Doppelpaar hinzufügen.",
             "Spieler 1 und Spieler 2 auswählen; Q-TTR-Grenze bzw. Jugend-Alter für beide prüfen.",
             "Vorangemeldetes Doppel mit nur einem Haken: Anwesenden Spieler informieren, dass der Partner fehlt und ihm jemand anderes zugelost wird.",
@@ -115,7 +115,7 @@ def main():
             "Einzel-Spielerliste, Nachmelde-Zettel und abgehakte Liste der vorab gemeldeten Doppel vollständig einsammeln.",
             "Anzahl der abgehakten/zahlenden Spieler kurz prüfen.",
             "Listen sofort zur Turnierleitung bringen und Doppel in MKTT mit click+tt synchronisieren.",
-            "Vorangemeldete Doppel prüfen: zwei Haken = beide da; ein Haken = Partner fehlt, anwesenden Spieler informieren und neuen Partner zulosen; kein Haken = beide fehlen.",
+            "Vor dem Ansetzen jedes Doppel prüfen: MKTT kontrolliert die Anwesenheit beider Spieler nicht. Zwei Haken = beide da; ein Haken = Partner fehlt, anwesenden Spieler informieren und neuen Partner zulosen; kein Haken = beide fehlen.",
             "Neue Doppel nach der Synchronisierung in MKTT prüfen: Sind nicht beide Spieler da, den anwesenden Spieler informieren und einen neuen Partner zulosen.",
         ]),
         p("Abends", H1),
