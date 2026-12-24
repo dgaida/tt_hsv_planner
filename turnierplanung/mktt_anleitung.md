@@ -26,7 +26,7 @@ Vor Auslosung, Start einer neuen Runde und Ergebnisexport immer Konkurrenz, Teil
    - **„MKTTlive Verbindung aktiv“** anhaken  
    
    Danach Testdruck machen.  
-6a. **Spielerlisten drucken:** Morgens vor Turnierstart die angemeldeten Konkurrenzen aus click+tt importieren (`Spielerabgleich`) und die **Spielerliste je Konkurrenz** drucken (für die Anmeldung zum Abhaken). Zusätzlich die [Nachmelde-Zettel](nachmeldeliste_vorlage.md) drucken.  
+6a. **Teilnehmerlisten drucken:** Morgens vor Turnierstart die angemeldeten Konkurrenzen aus click+tt importieren (`Spielerabgleich`) und die **Teilnehmerliste je Konkurrenz mit [DruckTeilnehmerListe](https://github.com/FrankUrbach/DruckTeilnehmerListe)** drucken (mit Spalten zum Abhaken und für den Doppelpartner). Zusätzlich die [Nachmelde-Zettel](nachmeldeliste_vorlage.md) drucken. Separate Doppellisten gibt es nicht.  
 7. **Sicherung erstellen:** Vor dem ersten Spiel und danach bei Schichtwechseln sowie am Tagesende eine Kopie der Turnierdatenbank erstellen; zusätzlich auf einem zweiten Medium (USB-Stick) sichern.  
 
 ---
@@ -48,7 +48,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 ## 3. Anmeldung am Turniertag
 
 8. **Anmeldung (click+tt) und Turnierleitung (MKTT) getrennt:**  
-   - Die Anmeldung läuft an **zwei Laptops nur über click+tt** (Schlange 1 Einzel, Schlange 2 Doppel; Doppelpaare werden dort in click+tt angelegt, siehe [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)) (Internet über das iPad der Anmeldung). Dort gibt es **kein MKTT**. Der Zettel mit der Spielerliste liegt aus; Angemeldete, die bezahlt haben, werden **angehakt**. Nachmeldungen werden in click+tt erfasst und **per Hand** auf dem Nachmelde-Zettel notiert (Name, Vorname, Verein).  
+   - Die Anmeldung läuft an **zwei Laptops nur über click+tt** (Schlange 1 Einzel, Schlange 2 Doppel; Doppelpaare werden dort in click+tt angelegt, siehe [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)) (Internet über das iPad der Anmeldung). Dort gibt es **kein MKTT**. Die Teilnehmerliste liegt aus; Angemeldete, die bezahlt haben, werden **angehakt** und ihr Doppelpartner wird in derselben Liste eingetragen bzw. bestätigt. Nachmeldungen werden in click+tt erfasst und **per Hand** auf dem Nachmelde-Zettel notiert (Name, Vorname, Verein, Doppelpartner). Separate Doppellisten gibt es nicht.  
    - Bei Meldeschluss geht der Zettel an die Turnierleitung. Die Turnierleitung (2 Laptops mit MKTT) hakt alle anwesenden Spieler der Konkurrenz in MKTT ab.  
 9. **Konkurrenz auswählen & Anwesenheit erfassen:**  
    - Im Register `Spieler` die Konkurrenz auswählen und die auf dem Zettel angehakten Spieler als anwesend markieren.  
@@ -70,7 +70,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 15. **Gruppen oder KO-Feld bilden:** Das in Ausschreibung und Setzungsregeln vorgesehene System verwenden (4er-Gruppen). Werden Klassen am Turniertag auf **maximal 70 Teilnehmer** erweitert, **keine neue Gruppe anlegen**; stattdessen bestehende Gruppen auf **5er-Gruppen** erhöhen und gleichmäßig befüllen.  
 16. **Auslosung kontrollieren:** Prüfen, ob alle anwesenden Teilnehmer enthalten sind, niemand doppelt vorkommt und Paarungen/Freilose plausibel sind (Vereinstrennung beachten).  
 17. **Spiele erstellen:** Nach der Kontrolle `Spiele erstellen` wählen und die erzeugten Begegnungen prüfen. **Nicht auf *Schirizettel* klicken** – sonst werden alle Spiele auf einmal gedruckt. Gedruckt wird stattdessen beim Aufruf („Ausdruck bei Aufruf“).  
-18. **Tische zuweisen:** Zum `Spielbetrieb` wechseln. Das gewünschte Spiel per **Drag-and-drop auf den freien Tisch ziehen** (18 Tische verfügbar). Das ist besonders für Finalspiele und das Spiel um Platz 3 wichtig.  
+18. **Tische zuweisen:** Zum `Spielbetrieb` wechseln. Das gewünschte Spiel per **Drag-and-drop auf den freien Tisch ziehen** (18 Tische verfügbar). **Finale und Spiel um Platz 3 werden auf zwei vorab festgelegten Tischen gespielt, die besonders gut einsehbar und mit Zählgeräten ausgestattet sind; für jedes dieser Spiele wird ein Vereinsmitglied als Zähler eingeteilt.**  
 
 ### Finalspiel einem bestimmten Tisch zuweisen
 
@@ -79,7 +79,7 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 1. In MKTT die richtige Konkurrenz und `Spielbetrieb` bzw. die **Endrunde/Finalrunde** öffnen.  
 2. Das gewünschte Finalspiel markieren; Gegner und Runde (Finale oder Spiel um Platz 3) nochmals prüfen.  
 3. Das Spiel per **Drag-and-drop auf den gewünschten freien Tisch ziehen**.  
-4. Nur einen tatsächlich freien und geprüften Tisch wählen, z. B. den vorgesehenen Centercourt/Finaltisch.  
+4. Einen der beiden vorab bestimmten, besonders gut einsehbaren und mit Zählgerät ausgestatteten Finaltische wählen. Finale und Spiel um Platz 3 sollen auf diesen beiden Tischen stattfinden.  
 5. Zuweisung speichern und kontrollieren, dass die Tischnummer an der Begegnung angezeigt wird.  
 6. Erst danach das Spiel aufrufen. Aufruf, Ausdruck und Spielzettel müssen dieselbe Tischnummer zeigen.  
 7. Bei einer Änderung die alte Zuweisung zuerst lösen/ändern, erneut kontrollieren und die Spieler eindeutig über den neuen Tisch informieren.  
@@ -101,10 +101,10 @@ Die sieben Konkurrenzen müssen so in MKTT vorhanden sein, wie sie in der genehm
 ## 6. KO-Endrunde, Platzierungen und Siegerehrung
 
 26. **Qualifikanten kontrollieren:** Bei der Gruppenphase die jeweils Erst- und Zweitplatzierten anhand der Ausschreibung und MKTT-Auswertung prüfen.  
-27. **Doppel starten:** Die Doppelkonkurrenz startet, **sobald die Gruppenphase im Einzel durch ist**. Doppelpaare sind bereits an der Anmeldung in click+tt angelegt und kommen per Spielerabgleich nach MKTT. **Achtung: MKTT prüft nicht, ob beide Spieler eines Doppels anwesend sind, und setzt sonst auch Spiele mit fehlenden Spielern an.** Deshalb vor dem Ansetzen jedes Paar kontrollieren: Bei vorangemeldeten Doppeln müssen auf der Anmeldeliste **zwei Haken stehen (je Spieler ein Haken)**. Paare im Menü Spieler / Paare kontrollieren und übrige Spieler ohne Partner manuell zuordnen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
+27. **Doppel starten:** Die Doppelkonkurrenz startet, **sobald die Gruppenphase im Einzel durch ist**. Doppelpaare sind bereits an der Anmeldung in click+tt angelegt und kommen per Spielerabgleich nach MKTT. **Achtung: MKTT prüft nicht, ob beide Spieler eines Doppels anwesend sind, und setzt sonst auch Spiele mit fehlenden Spielern an.** Deshalb prüft die Spielleitung vor dem Ansetzen jedes Paars anhand der Spalte *Doppelpartner* der Teilnehmer- und Nachmeldelisten, ob der eingetragene Partner tatsächlich anwesend ist. Paare im Menü Spieler / Paare kontrollieren und übrige Spieler ohne Partner manuell zuordnen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
 28. **Endrunde erzeugen:** Endrunden-/KO-Funktion nutzen; Paarungen, Setzungen und Freilose kontrollieren.  
     *(Aufpassen: Im Einzel wird das Spiel um Platz 3 ausgetragen; im Doppel nicht).*  
-29. **Endrundenspiele durchführen:** Spiele freigeben, Tische zuweisen, Spieler aufrufen und Ergebnisse erfassen.  
+29. **Endrundenspiele durchführen:** Spiele freigeben, Tische zuweisen, Spieler aufrufen und Ergebnisse erfassen. Für das Finale und das Spiel um Platz 3 jeweils ein Vereinsmitglied als Zähler bereitstellen und beide Spiele auf den zwei vorab festgelegten, gut einsehbaren Finaltischen mit Zählgeräten ansetzen.  
 30. **Endstand prüfen:** Nach dem letzten Spiel Sieger, Finalist und Platz 3 im Einzel sowie Finalisten im Doppel kontrollieren.  
 31. **Urkunden drucken:** Namen, Konkurrenz und Platzierung vor Ausgabe prüfen (Einzel: 1.–3. Platz; Doppel: 1.–2. Platz).  
 32. **Siegerehrung:** Den Spielbetrieb an **allen Tischen per Mikrofonansage kurz stoppen**. Erst nach bestätigtem Endstand durchführen; Preise gemäß Ausschreibung überreichen und Datenstand sichern. Nach der **finalen Urkundenübergabe ein Foto** der Geehrten mit Urkunden aufnehmen (Einwilligung/Datenschutz beachten).  

@@ -49,7 +49,7 @@ In MKTT muss das Ausspielen des 3. Platzes korrekt konfiguriert sein:
 **Antwort: Gar nicht! In MKTT muss die Zuweisung von Doppelpaaren zwingend MANUELL vorgenommen werden.**
 
 ### Doppelmeldung an der Anmeldung
-In MKTT ist nicht sichtbar, wer noch keinen Doppelpartner hat. Deshalb werden **Doppelpaare bei der Anmeldung in click+tt angelegt** (eigene Doppel-Schlange mit eigenem Laptop). Anleitung: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md). Per Spielerabgleich kommen die Paare nach MKTT.
+In MKTT ist nicht sichtbar, wer noch keinen Doppelpartner hat. Deshalb werden **Doppelpaare bei der Anmeldung in click+tt angelegt** (eigene Doppel-Schlange mit eigenem Laptop). Der Partner wird in der Spalte *Doppelpartner* der mit [DruckTeilnehmerListe](https://github.com/FrankUrbach/DruckTeilnehmerListe) gedruckten Teilnehmerliste bzw. der Nachmeldeliste notiert; eine separate Doppelliste gibt es nicht. Anleitung: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md). Per Spielerabgleich kommen die Paare nach MKTT.
 
 ### Vorgehensweise in MKTT (Kontrolle und Restzuordnung):  
 1. Zur entsprechenden Doppelkonkurrenz im Menü `Spieler / Paare` wechseln.  

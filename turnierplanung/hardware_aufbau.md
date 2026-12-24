@@ -17,7 +17,7 @@ flowchart LR
         IPAD1["iPad 1<br/>eSIM + Hotspot"]
         LAP1["Laptop 1 Einzel-Schlange<br/>click+tt, Kasse<br/>abends: Abrechnung"]
         LAP2["Laptop 2 Doppel-Schlange<br/>click+tt: Doppel anlegen<br/>(alternativ iPad-Browser)"]
-        PAP1["Einzel-/Doppellisten +<br/>Nachmelde-Zettel<br/>Kasse"]
+        PAP1["Teilnehmerlisten mit Doppelpartner +<br/>Nachmelde-Zettel<br/>Kasse"]
         IPAD1 -- "WLAN (Hotspot)" --> LAP1
         IPAD1 -- "WLAN (Hotspot)" --> LAP2
         LAP1 -. "Papier" .- PAP1

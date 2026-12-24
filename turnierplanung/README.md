@@ -78,13 +78,13 @@ Anmeldung und Turnierleitung sind räumlich getrennt. Die Rechner beider Orte la
   - **Turnierleitung:** 2 Laptops (MKTT) plus ein **großer Monitor** für die Spielleitung (Tischbelegung/Spielplan), angeschlossen an einen Laptop.  
   - Anmeldung und Nachmeldung erfolgen **ausschließlich in click+tt**. Dort läuft **kein MKTT**.  
   - Es liegt ein **iPad (eSIM, Hotspot)** bei der Anmeldung, über das der Laptop Internet hat.  
-  - An der Anmeldung liegen **Zettel mit der Spielerliste je Konkurrenz**. Angemeldete und bezahlte Spieler werden **angehakt**. **Nachmeldungen** werden in click+tt erfasst und **per Hand** auf dem Nachmelde-Zettel notiert (Name, Vorname, Verein – [Druckvorlage je Konkurrenz](nachmeldeliste_vorlage.md)).  
+  - An der Anmeldung liegt je Konkurrenz **eine Teilnehmerliste** mit der Spalte *Doppelpartner*; separate Doppellisten gibt es nicht. Die Listen werden mit [DruckTeilnehmerListe](https://github.com/FrankUrbach/DruckTeilnehmerListe) gedruckt. Angemeldete und bezahlte Spieler werden **angehakt** und ihr Doppelpartner wird eingetragen bzw. bestätigt. **Nachmeldungen** werden in click+tt erfasst und **per Hand** auf dem Nachmelde-Zettel notiert (Name, Vorname, Verein, Doppelpartner – [Druckvorlage je Konkurrenz](nachmeldeliste_vorlage.md)).  
   - Bei Meldeschluss geht der Zettel an die Turnierleitung.  
   - **Abends** wird der Anmelde-Laptop für die **Abrechnung** genutzt.  
 - **Turnierleitung (2 Laptops, nur MKTT):**  
   - Auf **beiden** Laptops läuft MKTT; auf **einem** läuft die **Datenbank**, der **andere** verbindet sich mit dieser Datenbank.  
   - Das zweite **iPad (eSIM, Hotspot)** liegt bei der Turnierleitung. **Laptops und Drucker** sind mit diesem Hotspot verbunden.  
-  - **Morgens vor Turnierstart** werden die angemeldeten Konkurrenzen aus click+tt in MKTT **importiert (Spielerabgleich)** und die **Spielerliste je Konkurrenz gedruckt**.  
+  - **Morgens vor Turnierstart** werden die angemeldeten Konkurrenzen aus click+tt in MKTT **importiert (Spielerabgleich)** und die **Teilnehmerliste je Konkurrenz mit [DruckTeilnehmerListe](https://github.com/FrankUrbach/DruckTeilnehmerListe) gedruckt**.  
   - Bei Meldeschluss hakt die Turnierleitung anhand des Zettels **alle anwesenden Spieler der Konkurrenz in MKTT** ab (*Anwesend*).  
 
 Doppel werden an der Anmeldung in click+tt angelegt (nicht in MKTT). Der Aufbau ist im Diagramm dargestellt: [Hardwareaufbau & Stückliste](hardware_aufbau.md).
@@ -107,8 +107,8 @@ Doppel werden an der Anmeldung in click+tt angelegt (nicht in MKTT). Der Aufbau 
 
 | Zeitpunkt | Anmeldung (click+tt, Einzel- und Doppel-Schlange) | Turnierleitung (MKTT, 2 Laptops) |
 | :--- | :--- | :--- |
-| **Morgens vor Turnierbeginn** | Spielerlisten und Nachmelde-Zettel bereitlegen; Anmeldung öffnen | Import/Spielerabgleich aus click+tt; Spielerlisten drucken und zur Anmeldung bringen; Laptops, Datenbank, Drucker, Hotspot testen |
-| **Bis Meldeschluss (30 Min. vor Start)** | Spieler abhaken (bezahlt); Nachmeldungen in click+tt erfassen und auf Zettel notieren | Spielbetrieb vorheriger Klassen; Vorbereitung |
+| **Morgens vor Turnierbeginn** | Teilnehmerlisten und Nachmelde-Zettel bereitlegen; Anmeldung öffnen | Import/Spielerabgleich aus click+tt; Teilnehmerlisten mit DruckTeilnehmerListe drucken und zur Anmeldung bringen; Laptops, Datenbank, Drucker, Hotspot testen |
+| **Bis Meldeschluss (30 Min. vor Start)** | Spieler abhaken (bezahlt), Doppelpartner eintragen/bestätigen; Nachmeldungen in click+tt erfassen und auf Zettel notieren | Spielbetrieb vorheriger Klassen; Vorbereitung |
 | **Meldeschluss** | Zettel der Konkurrenz an die Turnierleitung | Zettel entgegennehmen; ggf. Online-Spielerabgleich; alle Anwesenden in MKTT abhaken |
 | **15 Min. vor Start** | weitere Klassen anmelden | Auslosung (ohne *Schirizettel*) |
 | **Start** | – | Aufruf bei 3–4 freien Tischen; Spielzettel/Stift/Ball im Becher ausgeben; Ergebnisse eintragen |
@@ -132,7 +132,7 @@ Konkurrenzen und Zeiten: siehe Turnierübersicht oben. Details: [Anmeldung, Nach
 ### 2. Praxishilfen & Schritt-für-Schritt-Guides  
 - [MKTT-Schritt-für-Schritt-Arbeitsanleitung](mktt_anleitung.md) – Umfassender Leitfaden von der Turniervorbereitung bis zur Siegerehrung  
 - [Anmeldung, Nachmeldung & Zettelsystem](anmeldung_nachmeldung.md) – click+tt an der Anmeldung, Zettelübergabe, Abgleich in MKTT  
-- [Nachmelde-Zettel (Druckvorlage je Konkurrenz)](nachmeldeliste_vorlage.md) – Name, Vorname, Verein  
+- [Nachmelde-Zettel (Druckvorlage je Konkurrenz)](nachmeldeliste_vorlage.md) – Name, Vorname, Verein, Doppelpartner  
 - [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md) – Anleitung und Anwesenheitsabgleich für die Doppel-Schlange  
 - [Hardwareaufbau & Stückliste](hardware_aufbau.md) – Diagramm, Material, Papierbedarf  
 - [Spielsysteme & Doppelkonkurrenzen](spielsysteme_doppel.md) – 3. Platz Einzel/Doppel, manuelle Doppel-Zuweisung & Startzeitpunkte  
