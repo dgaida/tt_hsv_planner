@@ -2,12 +2,12 @@
 
 **Zurück zur Hauptübersicht:** [README.md](README.md) · [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md)
 
-> **Zum Ausdrucken:** [nachmeldeliste_vorlage.pdf](pdfs/nachmeldeliste_vorlage.pdf) – **7 Seiten, eine A4-Seite (hochkant) je Konkurrenz**, 20 Zeilen mit breiten Spalten für Name, Vorname und Verein sowie einem Kästchen *Bezahlt*. Beim Drucken „Tatsächliche Größe“ (100 %) wählen.
+> **Zum Ausdrucken:** [nachmeldeliste_vorlage.pdf](pdfs/nachmeldeliste_vorlage.pdf) – **7 Seiten, eine A4-Seite (hochkant) je Konkurrenz**, 20 Zeilen mit Spalten für Name, Vorname, Verein und Doppelpartner sowie einem Kästchen *Bezahlt*. Beim Drucken „Tatsächliche Größe“ (100 %) wählen.
 
 ## Verwendung
 
 - Pro Konkurrenz **eine Seite** ausdrucken (bei Bedarf doppelt).  
-- Nachmeldungen werden in **click+tt** erfasst und zusätzlich **per Hand** auf dem Zettel eingetragen (Name, Vorname, Verein).  
+- Nachmeldungen werden in **click+tt** erfasst und zusätzlich **per Hand** auf dem Zettel eingetragen (Name, Vorname, Verein, Doppelpartner). Ist noch kein Doppelpartner bekannt, bleibt das Feld zunächst leer und wird nachgetragen.  
 - Nach Bezahlung das Kästchen in der Spalte *Bezahlt* ankreuzen.  
 - Bei Meldeschluss geht der Zettel zusammen mit der Spielerliste an die Turnierleitung.  
 

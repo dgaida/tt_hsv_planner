@@ -19,8 +19,9 @@ KONKURRENZEN = [
     ("Damen/Herren A", "Mittwoch 30.12.2026", "14:30 Uhr", "10 €"),
 ]
 
-# Spaltenbreiten in mm: Nr, Name, Vorname, Verein, Bezahlt (Name/Vorname/Verein doppelt so breit wie zuvor)
-COLS = [9, 55, 50, 58, 18]
+# Spaltenbreiten in mm: Nr, Name, Vorname, Verein, Doppelpartner, Bezahlt
+# Die Vereinsspalte ist zugunsten der Doppelpartner-Spalte bewusst schmaler.
+COLS = [8, 42, 37, 35, 51, 17]
 ROWS = 20
 ROW_H = 10.5 * mm
 
@@ -40,11 +41,11 @@ def seite(c, titel, datum, schluss, startgeld):
     c.drawString(
         left,
         h - 34 * mm,
-        "Nachmeldung auch in click+tt erfassen. Nach Bezahlung Kästchen ankreuzen.",
+        "Auch in click+tt erfassen. Doppelpartner eintragen. Nach Bezahlung ankreuzen.",
     )
 
     top = h - 40 * mm
-    heads = ["Nr.", "Name", "Vorname", "Verein", "Bezahlt"]
+    heads = ["Nr.", "Name", "Vorname", "Verein", "Doppelpartner", "Bezahlt"]
     x = left
     c.setFont("Helvetica-Bold", 11)
     c.setFillGray(0.88)

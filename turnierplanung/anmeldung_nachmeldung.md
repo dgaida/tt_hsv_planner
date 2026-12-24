@@ -13,7 +13,7 @@ Anmeldung und Turnierleitung befinden sich **nicht am selben Ort**. Die Rechner 
 
 | Ort | Rechner | Software | Aufgabe |
 | :--- | :--- | :--- | :--- |
-| **Anmeldung** | 2 Laptops (+ iPad-Hotspot); alternativ 1 Laptop + iPad als zweiter Arbeitsplatz | **nur click+tt** (Browser) | **Schlange 1 Einzel:** Anmeldung, Nachmeldung, Kasse; **Schlange 2 Doppel:** Doppel in click+tt anlegen; abends Abrechnung |
+| **Anmeldung** | 2 Laptops (+ iPad-Hotspot); alternativ 1 Laptop + iPad als zweiter Arbeitsplatz | **nur click+tt** (Browser) | **Schlange 1 Einzel:** Anmeldung, Nachmeldung, Kasse; **Schlange 2 Doppel:** Doppel in click+tt anlegen und Doppelpartner in der Teilnehmer-/Nachmeldeliste eintragen; abends Abrechnung |
 | **Turnierleitung** | 2 Laptops (+ iPad-Hotspot, Drucker, alles WLAN) | **nur MKTT** | Spielerabgleich, Anwesenheit, Auslosung, Spielbetrieb |
 
 Es gibt **keine Rechnerverbindung** zwischen Anmeldung und Turnierleitung. Die Übergabe erfolgt ausschließlich über **Papier (Zettel)**.
@@ -34,7 +34,7 @@ MORGENS (vor Turnierbeginn, Turnierleitung)
   click+tt-Meldungen in MKTT importieren (Spielerabgleich)
         │
         ▼
-  Spielerliste je Konkurrenz aus MKTT drucken  ─────────────┐
+  Teilnehmerliste je Konkurrenz mit DruckTeilnehmerListe drucken ─┐
                                                             │ Zettel zur Anmeldung
 ANMELDUNG                                                   ▼
   Spieler erscheint ─► Name auf Spielerliste gefunden? ─► Startgeld kassieren ─► ✔ abhaken
@@ -42,10 +42,10 @@ ANMELDUNG                                                   ▼
                        ▼
         Nachmeldung in click+tt erfassen (Laptop)
         + per Hand auf Nachmelde-Zettel notieren
-          (Name, Vorname, Verein) ─► Startgeld kassieren ─► ✔ abhaken
+          (Name, Vorname, Verein, Doppelpartner) ─► Startgeld kassieren ─► ✔ abhaken
                                                             │
 MELDESCHLUSS (30 Min. vor Start)                            │
-  Zettel (Spielerliste + Nachmeldungen) ─► zur Turnierleitung ◄┘
+  Zettel (Teilnehmerliste + Nachmeldungen) ─► zur Turnierleitung ◄┘
         │
         ▼
 TURNIERLEITUNG
@@ -61,7 +61,7 @@ TURNIERLEITUNG
 - Die Rechner an der Anmeldung nutzen das Internet per WLAN über den **iPad-Hotspot der Anmeldung**.  
 - **Zwei Schlangen:** **Schlange 1 (Einzel)** an Laptop 1 mit Kasse; **Schlange 2 (Doppel)** an Laptop 2. Doppel in click+tt anzulegen ist zeitaufwändig und läuft deshalb parallel an einem eigenen Rechner. Statt Laptop 2 kann ein **iPad-Browser** genutzt werden (dann 3 Laptops insgesamt); empfohlen sind **4 Laptops** (siehe [Hardwareaufbau](hardware_aufbau.md)).  
 - Es läuft **nur click+tt** (Vereinszugang, Turnier geöffnet). **MKTT wird an der Anmeldung nicht genutzt.**  
-- Papier an der Anmeldung: **Liste der vorab gemeldeten Doppel** und **Spielerliste je Konkurrenz** (ausgedruckt) sowie **Nachmelde-Zettel je Konkurrenz** ([Vorlage](nachmeldeliste_vorlage.md)), Stifte, Kasse/Wechselgeld. Neu angelegte Doppel werden nicht handschriftlich erfasst.  
+- Papier an der Anmeldung: **eine Teilnehmerliste je Konkurrenz** mit der Spalte *Doppelpartner* sowie **Nachmelde-Zettel je Konkurrenz** ([Vorlage](nachmeldeliste_vorlage.md)), Stifte, Kasse/Wechselgeld. Es gibt **keine separaten Doppellisten**. Die Teilnehmerlisten werden mit dem Tool [DruckTeilnehmerListe](https://github.com/FrankUrbach/DruckTeilnehmerListe) gedruckt.  
 
 ### Ablauf an der Anmeldung
 
@@ -69,11 +69,11 @@ TURNIERLEITUNG
 2. **Vorangemeldet:** Name steht auf der gedruckten Spielerliste → Startgeld kassieren → Spieler **abhaken**.  
 3. **Nicht angemeldet (Nachmeldung):**  
    1. Spieler in **click+tt** in der gewünschten Konkurrenz erfassen (Q-TTR-Grenze und Altersstichtag prüfen).  
-   2. Spieler **per Hand** auf dem Nachmelde-Zettel der Konkurrenz eintragen: **Name, Vorname, Verein**.  
+   2. Spieler **per Hand** auf dem Nachmelde-Zettel der Konkurrenz eintragen: **Name, Vorname, Verein, Doppelpartner**. Ist der Partner noch offen, zunächst leer lassen und später nachtragen.  
    3. Startgeld kassieren → in der Spalte *Bezahlt* abhaken.  
-4. **Doppel (Schlange 2):** Spieler können unabhängig voneinander zur Doppel-Schlange kommen. Bei vorab gemeldeten Doppeln wird jeder tatsächlich erschienene Spieler einzeln auf der ausgedruckten Doppelliste abgehakt; ein vollständiges Paar hat am Ende zwei Haken. Neue Doppel werden in click+tt angelegt und **nicht handschriftlich erfasst**. Bei Meldeschluss muss auch dort geprüft werden, ob beide Spieler anwesend sind. Ablauf: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md).  
+4. **Doppel (Schlange 2):** Spieler können unabhängig voneinander zur Doppel-Schlange kommen. Den Doppelpartner bei jedem Spieler in der Spalte *Doppelpartner* der Teilnehmerliste bestätigen bzw. eintragen; bei Nachmeldungen dieselbe Spalte auf dem Nachmelde-Zettel verwenden. Neue Doppel zusätzlich in click+tt anlegen. Es gibt keine separate Doppelliste und kein zweimaliges Abhaken eines Paares. Ablauf: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md).  
 5. **Mehrfachstart:** Ein Spieler meldet sich immer nur für **eine** Klasse an. Er darf in einer weiteren Klasse erst starten, wenn seine vorherige Klasse vollständig beendet ist (keine offenen Einzel-/Doppelspiele); dann erneut anmelden und bezahlen (Meldeschluss der zweiten Klasse beachten).  
-6. **Bei Meldeschluss** (30 Minuten vor Start): Einzel-Spielerliste, Nachmelde-Zettel und abgehakte Liste der vorab gemeldeten Doppel einsammeln und **zur Turnierleitung bringen**. Nach der click+tt-Synchronisierung alle Doppel prüfen: Bei vorab gemeldeten Paaren bedeuten zwei Haken, dass beide da sind; bei einem Haken wird der anwesende Spieler über den fehlenden Partner und die Neuzulosung informiert; ohne Haken fehlen beide. Bei neu angelegten Doppeln ebenfalls kontrollieren, ob beide Spieler anwesend sind, und bei einem fehlenden Partner genauso verfahren. Danach keine Anmeldungen mehr annehmen.  
+6. **Bei Meldeschluss** (30 Minuten vor Start): Teilnehmerliste und Nachmelde-Zettel einsammeln und **zur Turnierleitung bringen**. Die Spielleitung prüft anhand der Spalte *Doppelpartner* und nach der click+tt-Synchronisierung, ob jeder eingetragene Partner tatsächlich anwesend ist. Fehlt ein Partner, wird der anwesende Spieler informiert und ein neuer Partner zugelost. Danach keine Anmeldungen mehr annehmen.  
 
 ### Abends: Abrechnung
 
@@ -86,13 +86,13 @@ Der Laptop der Einzel-Anmeldung (Kasse) wird **abends für die Abrechnung** genu
 ### Morgens vor Turnierbeginn
 
 1. Konkurrenzen des Tages aus click+tt in MKTT **importieren / Spielerabgleich** (`Spielerabgleich` → `click-TT Teilnehmerliste erneut importieren (direkt online)`).  
-2. **Spielerliste je Konkurrenz drucken** und zur Anmeldung bringen (mit Spalte zum Abhaken).  
+2. **Teilnehmerliste je Konkurrenz mit dem Tool [DruckTeilnehmerListe](https://github.com/FrankUrbach/DruckTeilnehmerListe) drucken** und zur Anmeldung bringen (mit Spalten zum Abhaken und für den Doppelpartner).  
 3. Nachmelde-Zettel ([Vorlage](nachmeldeliste_vorlage.md)) je Konkurrenz ausdrucken und zur Anmeldung bringen.  
 
 ### Bei Meldeschluss der Konkurrenz
 
 1. Zettel von der Anmeldung entgegennehmen.  
-2. Falls Nachmeldungen oder neue Doppel auf den Zetteln stehen: erneut `Spielerabgleich` → `click-TT Teilnehmerliste erneut importieren (direkt online)` (Internet über den iPad-Hotspot der Turnierleitung). Nachmelder und Doppelpaare erscheinen dann in MKTT (Paare im Menü Spieler / Paare kontrollieren).  
+2. Falls Nachmeldungen oder neue Doppel auf den Zetteln stehen: erneut `Spielerabgleich` → `click-TT Teilnehmerliste erneut importieren (direkt online)` (Internet über den iPad-Hotspot der Turnierleitung). Nachmelder und Doppelpaare erscheinen dann in MKTT (Paare im Menü Spieler / Paare kontrollieren). Anschließend anhand der Spalte *Doppelpartner* prüfen, ob jeder eingetragene Partner tatsächlich anwesend ist.  
 3. **Alle auf dem Zettel abgehakten (anwesenden und bezahlten) Spieler** der Konkurrenz in MKTT im Menü `Spieler` auf **Anwesend** setzen.  
 4. Nicht erschienene Spieler **nicht** abhaken.  
 5. Teilnehmerzahl mit dem Zettel vergleichen (Anzahl ✔ = Anzahl *Anwesend*). Erst dann **15 Minuten vor Start** auslosen.  

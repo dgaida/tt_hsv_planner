@@ -27,11 +27,11 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
   - [ ] Einzel: Haken bei **„3. Platz ausspielen“** gesetzt!  
   - [ ] Doppel: Haken bei **„3. Platz ausspielen“ NICHT gesetzt**!  
 - [ ] **4. Anwesenheit & Nachmeldungen:**  
-  - [ ] Morgens click+tt in MKTT importiert, Spielerliste und Nachmelde-Zettel gedruckt und zur Anmeldung gebracht.  
-  - [ ] Anmeldung (2 Laptops nur click+tt: Einzel- und Doppel-Schlange): Spieler auf Spielerliste abgehakt (bezahlt); Nachmeldungen in click+tt erfasst **und** per Hand notiert (Name, Vorname, Verein).  
-  - [ ] Bei vorab gemeldeten Doppeln jeden erschienenen Spieler einzeln auf der ausgedruckten Doppelliste abgehakt (vollständiges Paar = zwei Haken); neue Doppel in click+tt angelegt und nicht handschriftlich erfasst (siehe [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)).  
-  - [ ] Bei Meldeschluss Einzel-Spielerliste, Nachmelde-Zettel und abgehakte Liste der vorab gemeldeten Doppel an die Turnierleitung übergeben.  
-  - [ ] Nach Spielerabgleich alle Doppel in MKTT (`Spieler / Paare`) kontrolliert: vorab gemeldete Doppel mit zwei Haken und neue, nicht auf der Papierliste stehende Doppel sind vollständig anwesend; vorab gemeldete Doppel ohne Haken sind nicht anwesend. Bei nur einem Haken oder einem fehlenden Partner in einem neu gemeldeten Doppel den anwesenden Spieler informiert und einen anderen Partner zugelost.  
+  - [ ] Morgens click+tt in MKTT importiert, Teilnehmerliste mit [DruckTeilnehmerListe](https://github.com/FrankUrbach/DruckTeilnehmerListe) sowie Nachmelde-Zettel gedruckt und zur Anmeldung gebracht.  
+  - [ ] Anmeldung (2 Laptops nur click+tt: Einzel- und Doppel-Schlange): Spieler auf Teilnehmerliste abgehakt (bezahlt); Doppelpartner in der dafür vorgesehenen Spalte eingetragen bzw. bestätigt; Nachmeldungen in click+tt erfasst **und** per Hand notiert (Name, Vorname, Verein, Doppelpartner).  
+  - [ ] Keine separate Doppelliste geführt und Spieler nicht doppelt abgehakt; neue Doppel in click+tt angelegt (siehe [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)).  
+  - [ ] Bei Meldeschluss Teilnehmerliste und Nachmelde-Zettel an die Turnierleitung übergeben.  
+  - [ ] Nach Spielerabgleich alle Doppel in MKTT (`Spieler / Paare`) und anhand der Spalte *Doppelpartner* kontrolliert: Jeder eingetragene Partner ist tatsächlich anwesend; bei fehlendem Partner den anwesenden Spieler informiert und einen anderen Partner zugelost.  
   - [ ] Online-Spielerabgleich in MKTT; alle anwesenden Spieler laut Zettel auf **Anwesend** gesetzt (*Bezahlt* = *Anwesend*).  
   - [ ] Startgeld kassiert (für jede Konkurrenz separat; Doppel inklusive).  
   - [ ] Mehrfachstarter kontrolliert: Vorherige Konkurrenz muss vollständig abgeschlossen sein (keine offenen Einzel/Doppel); Neuanmeldung erst danach!  
@@ -49,12 +49,13 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
   - [ ] Erfasste Spielzettel nach Konkurrenz/Runde sortiert in der Tupperware/Archivbox abgelegt.  
 - [ ] **8. Start Doppelkonkurrenz:**  
   - [ ] Start erst **nach Abschluss der Einzel-Gruppenphase**.  
-  - [ ] Vor dem Ansetzen jedes Doppels geprüft, ob **beide Spieler anwesend** sind (MKTT prüft dies nicht!); bei Voranmeldungen stehen **zwei Haken je Paar – einer pro Spieler**.  
+  - [ ] Vor dem Ansetzen jedes Doppels anhand der Spalte *Doppelpartner* geprüft, ob **beide Spieler anwesend** sind (MKTT prüft dies nicht!).  
   - [ ] Doppelpaare aus click+tt kontrolliert; Spieler ohne Partner **manuell** zugeordnet (keine automatische Vergabe!).  
   - [ ] K.-o.-Feld ausgelost und gestartet.  
 - [ ] **9. Endrunde Einzel:**  
   - [ ] Endrunde für Gruppen-1. und 2. erzeugt.  
-  - [ ] Finalspiele und Spiel um Platz 3 in MKTT per **Drag-and-drop auf den gewünschten freien Tisch gezogen**; Anzeige, Ausdruck und Aufruf kontrolliert.  
+  - [ ] Finale und Spiel um Platz 3 auf die **zwei vorab festgelegten, besonders gut einsehbaren und mit Zählgeräten ausgestatteten Tische** gelegt; Anzeige, Ausdruck und Aufruf kontrolliert.  
+  - [ ] Für Finale und Spiel um Platz 3 jeweils ein **Vereinsmitglied als Zähler** eingeteilt.  
   - [ ] **Spiel um Platz 3 im Einzel nicht vergessen!**  
 - [ ] **10. Siegerehrung:**  
   - [ ] Spielbetrieb an allen Tischen per Mikrofonansage für die Siegerehrung kurz gestoppt.  

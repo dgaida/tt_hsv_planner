@@ -43,9 +43,9 @@
 ## 📋 Ablaufschritte für die Turnierleitung vor Ort
 
 1. **Vor 11:30 Uhr (Tagesstart & Anmeldung über click+tt):**  
-   - Vortagesdatenbank sichern. Click+tt-Meldungen in MKTT importieren, Spielerlisten (C und E) drucken und zur Anmeldung bringen.  
+   - Vortagesdatenbank sichern. Click+tt-Meldungen in MKTT importieren, Teilnehmerlisten (C und E) mit [DruckTeilnehmerListe](https://github.com/FrankUrbach/DruckTeilnehmerListe) drucken und zur Anmeldung bringen.  
    - An der Anmeldung (Laptop, nur click+tt): Angemeldete und bezahlte Spieler (10 € inkl. Doppel) auf der Spielerliste **abhaken**.  
-   - Doppel an der Doppel-Schlange in click+tt anlegen ([Anleitung](clicktt_doppel_anleitung.md)). Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein).  
+   - Doppel an der Doppel-Schlange in click+tt anlegen ([Anleitung](clicktt_doppel_anleitung.md)); Doppelpartner in der Teilnehmerliste eintragen. Nachmeldungen in click+tt erfassen und per Hand auf dem [Nachmelde-Zettel](nachmeldeliste_vorlage.md) notieren (Name, Vorname, Verein, Doppelpartner).  
    - Details: Siehe [Anmeldung & Nachmeldung](anmeldung_nachmeldung.md).  
 2. **11:30 bis 11:45 Uhr (Vorbereitung & Kontrolle):**  
    - Meldeschluss um 11:30 Uhr einhalten; Zettel zur Turnierleitung.  
