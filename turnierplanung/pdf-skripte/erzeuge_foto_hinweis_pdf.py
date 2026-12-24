@@ -9,6 +9,9 @@ from pathlib import Path
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
+from reportlab.graphics import renderPDF
+from reportlab.graphics.barcode import qr
+from reportlab.graphics.shapes import Drawing
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas
 
@@ -17,6 +20,7 @@ PAGE_W, PAGE_H = A4
 BLUE = colors.HexColor("#17365D")
 LIGHT_BLUE = colors.HexColor("#EAF2F8")
 DARK = colors.HexColor("#202020")
+PRIVACY_URL = "https://www.mytischtennis.de/turnierwelt/datenschutz"
 
 
 def draw_camera(c, center_x, center_y):
@@ -72,53 +76,58 @@ def main():
     c.setLineWidth(2.2 * mm)
     c.roundRect(margin, margin, PAGE_W - 2 * margin, PAGE_H - 2 * margin, 4 * mm, fill=0, stroke=1)
 
-    c.setFillColor(BLUE)
-    c.setFont("Helvetica-Bold", 31)
-    c.drawCentredString(PAGE_W / 2, PAGE_H - 42 * mm, "BITTE LÄCHELN!")
-
-    draw_camera(c, PAGE_W / 2, PAGE_H - 92 * mm)
+    draw_camera(c, PAGE_W / 2, PAGE_H - 69 * mm)
 
     c.setFillColor(BLUE)
     c.setFont("Helvetica-Bold", 23)
-    c.drawCentredString(PAGE_W / 2, PAGE_H - 135 * mm, "FOTO- UND VIDEOAUFNAHMEN")
+    c.drawCentredString(PAGE_W / 2, PAGE_H - 111 * mm, "FOTO- UND VIDEOAUFNAHMEN")
 
-    y = PAGE_H - 156 * mm
+    y = PAGE_H - 131 * mm
     y = centered_wrapped_text(
         c,
-        "Während dieser Veranstaltung werden Foto- und Videoaufnahmen angefertigt.",
+        "W\u00e4hrend dieser Veranstaltung k\u00f6nnen Foto- und Videoaufnahmen angefertigt werden, die Teilnehmende des Turniers zeigen.",
         y,
         "Helvetica-Bold",
-        15,
+        14,
         PAGE_W - 48 * mm,
-        20,
+        19,
     )
-    y -= 6 * mm
-    y = centered_wrapped_text(
-        c,
-        "Mit der Teilnahme am Turnier erklären Sie sich damit einverstanden, dass Aufnahmen, auf denen Sie zu sehen sind, zur Dokumentation und Öffentlichkeitsarbeit des Heiligenhauser Sportverein e.V. verwendet und veröffentlicht werden können.",
-        y,
-        "Helvetica",
-        13,
-        PAGE_W - 48 * mm,
-        17,
-    )
-
-    box_y = 35 * mm
-    box_h = 34 * mm
-    c.setFillColor(LIGHT_BLUE)
-    c.roundRect(25 * mm, box_y, PAGE_W - 50 * mm, box_h, 4 * mm, fill=1, stroke=0)
-    c.setFillColor(BLUE)
-    c.setFont("Helvetica-Bold", 12.5)
-    c.drawCentredString(PAGE_W / 2, box_y + 22 * mm, "Sie möchten nicht aufgenommen werden?")
+    y -= 5 * mm
     centered_wrapped_text(
         c,
-        "Bitte sprechen Sie vor Turnierbeginn die Turnierleitung oder die fotografierende Person an.",
-        box_y + 13 * mm,
+        "Die Aufnahmen k\u00f6nnen zur Berichterstattung \u00fcber das Turnier in Verbands- oder Vereinsmedien, im Internet und in sozialen Medien sowie gegen\u00fcber dem zust\u00e4ndigen Landesverband, dem DTTB und der Presse verwendet werden. Dabei richten wir uns nach den Datenschutzbestimmungen der DTTB Turnierwelt, insbesondere Abschnitt 2.3.4.",
+        y,
         "Helvetica",
-        10.5,
-        PAGE_W - 64 * mm,
-        13,
+        11.5,
+        PAGE_W - 48 * mm,
+        15,
     )
+
+    box_y = 30 * mm
+    box_h = 48 * mm
+    c.setFillColor(LIGHT_BLUE)
+    c.roundRect(25 * mm, box_y, PAGE_W - 50 * mm, box_h, 4 * mm, fill=1, stroke=0)
+
+    qr_code = qr.QrCodeWidget(PRIVACY_URL)
+    qr_size = 31 * mm
+    bounds = qr_code.getBounds()
+    drawing = Drawing(
+        qr_size, qr_size,
+        transform=[qr_size / (bounds[2] - bounds[0]), 0, 0, qr_size / (bounds[3] - bounds[1]), 0, 0],
+    )
+    drawing.add(qr_code)
+    renderPDF.draw(drawing, c, 31 * mm, box_y + 8.5 * mm)
+
+    text_x = 70 * mm
+    c.setFillColor(BLUE)
+    c.setFont("Helvetica-Bold", 11.5)
+    c.drawString(text_x, box_y + 33 * mm, "Datenschutzbestimmungen")
+    c.setFont("Helvetica", 9.5)
+    c.setFillColor(DARK)
+    c.drawString(text_x, box_y + 25 * mm, "DTTB Turnierwelt, Abschnitt 2.3.4")
+    c.drawString(text_x, box_y + 18 * mm, "QR-Code scannen oder aufrufen:")
+    c.setFont("Helvetica", 7.7)
+    c.drawString(text_x, box_y + 11 * mm, "mytischtennis.de/turnierwelt/datenschutz")
 
     c.setFillColor(colors.HexColor("#555555"))
     c.setFont("Helvetica", 8.5)
