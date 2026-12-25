@@ -18,6 +18,8 @@
 
 ## ✅ Abhak-Checkliste für jede Konkurrenz
 
+**Zum Ausdrucken:** [Abhak-Checkliste (PDF)](pdfs/checkliste_konkurrenz.pdf)
+
 Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schritt ab:
 
 - [ ] **1. Datenbank & Vorbereitung:** Richtige Turnierdatenbank geöffnet; Datensicherung auf USB-Stick vorhanden.  
