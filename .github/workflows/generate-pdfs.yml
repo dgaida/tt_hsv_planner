@@ -1,0 +1,62 @@
+name: Generate Tournament PDFs
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'turnierplanung/pdf-skripte/**'
+      - 'turnierplanung/checkliste.md' # Textquelle von erzeuge_checkliste_pdf.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-pdfs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest state of the branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Install dependencies
+        run: pip install reportlab==5.2.0
+
+      - name: Generate PDFs
+        working-directory: turnierplanung
+        env:
+          RL_invariant: '1' # Ohne Zeitstempel, damit nur inhaltliche Änderungen committet werden
+        run: |
+          for script in pdf-skripte/erzeuge_*_pdf.py; do
+            python "$script"
+          done
+
+      - name: Commit and push changed PDFs
+        run: |
+          git add turnierplanung/pdfs
+          if git diff --cached --quiet; then
+            echo "PDFs sind bereits aktuell."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: regenerate tournament PDFs [skip ci]"
+          # Parallel pusht auch "Auto Version and Badges" auf diesen Branch
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
