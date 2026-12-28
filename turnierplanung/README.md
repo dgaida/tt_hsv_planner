@@ -14,6 +14,8 @@ Dieses Dokument dient der **Turnierleitung während des Turniers** als Leitfaden
 
 **Aushang im Eingangsbereich:** [Hinweis zu Foto- und Videoaufnahmen (PDF)](pdfs/foto_hinweis.pdf)
 
+**Zeitplan für die Turnierleitung:** [Alle wichtigen Zeiten, pro Tag eine Seite](pdfs/turnierleitung_zeiten.pdf)
+
 **Weitere Aushänge:** [Anmeldezeiten](pdfs/anmeldung_zeiten.pdf) · [Tagesprogramme](pdfs/tagesprogramme.pdf) · [Becher-Hinweis](pdfs/becher_hinweis.pdf) · [Umkleiden](pdfs/umkleiden.pdf) · [MKTT Live & Apps](pdfs/mktt_live_qr.pdf)
 
 ---
