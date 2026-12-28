@@ -199,8 +199,12 @@ def qr_poster():
     positions = [(PAGE_W / 2, 189 * mm, 53 * mm), (59 * mm, 78 * mm, 49 * mm), (151 * mm, 78 * mm, 49 * mm)]
     for (title, subtitle, url), (cx, cy, size) in zip(links, positions):
         renderPDF.draw(qr_drawing(url, size), c, cx - size / 2, cy - size / 2)
-        centered(c, title, cy - size / 2 - 9 * mm, 15, color=BLUE)
-        centered(c, subtitle, cy - size / 2 - 16 * mm, 10, font="Helvetica")
+        c.setFillColor(BLUE)
+        c.setFont("Helvetica-Bold", 15)
+        c.drawCentredString(cx, cy - size / 2 - 9 * mm, title)
+        c.setFillColor(DARK)
+        c.setFont("Helvetica", 10)
+        c.drawCentredString(cx, cy - size / 2 - 16 * mm, subtitle)
     centered(c, "QR-CODE SCANNEN", 22 * mm, 19, color=BLUE)
     c.showPage()
     c.save()
