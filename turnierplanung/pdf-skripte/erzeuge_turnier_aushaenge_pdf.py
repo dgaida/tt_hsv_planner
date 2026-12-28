@@ -4,6 +4,7 @@ Aufruf im Ordner turnierplanung:
     pip install reportlab
     python pdf-skripte/erzeuge_turnier_aushaenge_pdf.py
 """
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from reportlab.graphics import renderPDF
@@ -105,6 +106,49 @@ def registration_posters():
             centered(c, "Danach keine Anmeldung mehr!", y - 31 * mm, 13, color=colors.HexColor("#8B0000"))
             y -= block_h
         centered(c, "Bitte rechtzeitig anstellen.", 25 * mm, 16, color=BLUE)
+        c.showPage()
+    c.save()
+
+
+def add_minutes(time, minutes):
+    return (datetime.strptime(time, "%H:%M") + timedelta(minutes=minutes)).strftime("%H:%M")
+
+
+def tournament_management_schedule():
+    c = new_canvas("turnierleitung_zeiten.pdf", "Zeitplan Turnierleitung")
+    red = colors.HexColor("#8B0000")
+    for day in DAYS:
+        border(c)
+        centered(c, "ZEITPLAN TURNIERLEITUNG", PAGE_H - 29 * mm, 23, color=BLUE)
+        centered(c, f"{day['day']} · {day['date']}", PAGE_H - 44 * mm, 17)
+
+        y = PAGE_H - 61 * mm
+        for name, opens, deadline, start, _qttr in day["events"]:
+            draw_h = 55 * mm if len(day["events"]) == 3 else 67 * mm
+            draw_y = y - draw_h + 4 * mm
+            c.setFillColor(LIGHT_BLUE)
+            c.roundRect(19 * mm, draw_y, PAGE_W - 38 * mm, draw_h, 4 * mm, fill=1, stroke=0)
+            fit_centered(c, name, y - 7 * mm, 17, PAGE_W - 50 * mm, color=BLUE)
+
+            rows = [
+                (opens, "Anmeldung besetzen"),
+                (deadline, "Anmeldeschluss"),
+                (add_minutes(deadline, 15), "Auslosung Einzel"),
+                (start, "Start Einzel"),
+                (add_minutes(start, 45), "Auslosung Doppel (ca.)"),
+            ]
+            row_y = y - 17 * mm
+            for time, label in rows:
+                c.setFont("Helvetica-Bold", 12)
+                c.setFillColor(red if "Anmeldeschluss" in label else DARK)
+                c.drawRightString(53 * mm, row_y, time)
+                c.setFont("Helvetica", 11)
+                c.drawString(59 * mm, row_y, label)
+                row_y -= 7 * mm
+            y -= draw_h + 3 * mm
+
+        centered(c, "Doppelauslosung: Richtwert 45 Minuten nach Einzelstart.", 25 * mm, 10.5, color=BLUE)
+        centered(c, "Doppelstart weiterhin erst nach Ende der Einzel-Gruppenphase.", 18 * mm, 9.5)
         c.showPage()
     c.save()
 
@@ -213,11 +257,19 @@ def qr_poster():
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     registration_posters()
+    tournament_management_schedule()
     cup_poster()
     daily_programs()
     changing_room_posters()
     qr_poster()
-    for name in ("anmeldung_zeiten.pdf", "becher_hinweis.pdf", "tagesprogramme.pdf", "umkleiden.pdf", "mktt_live_qr.pdf"):
+    for name in (
+        "anmeldung_zeiten.pdf",
+        "turnierleitung_zeiten.pdf",
+        "becher_hinweis.pdf",
+        "tagesprogramme.pdf",
+        "umkleiden.pdf",
+        "mktt_live_qr.pdf",
+    ):
         print(OUT_DIR / name)
 
 
