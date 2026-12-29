@@ -239,7 +239,9 @@ def qr_poster():
     c = new_canvas("mktt_live_qr.pdf", "MKTT Live und Apps")
     border(c)
     centered(c, "MKTT LIVE", PAGE_H - 31 * mm, 32, color=BLUE)
-    centered(c, "Live-Ergebnisse und kostenlose App", PAGE_H - 44 * mm, 14)
+    centered(c, "Keine Installation notwendig – direkt im Browser", PAGE_H - 43 * mm, 13)
+    centered(c, "Alle Gruppen, KO-Runden, Spielpläne, Aufrufe und Ergebnisse", PAGE_H - 50 * mm, 10)
+    centered(c, "für deine Konkurrenz auf einen Blick", PAGE_H - 56 * mm, 10)
     positions = [(PAGE_W / 2, 189 * mm, 53 * mm), (59 * mm, 78 * mm, 49 * mm), (151 * mm, 78 * mm, 49 * mm)]
     for (title, subtitle, url), (cx, cy, size) in zip(links, positions):
         renderPDF.draw(qr_drawing(url, size), c, cx - size / 2, cy - size / 2)
