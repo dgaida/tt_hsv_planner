@@ -56,7 +56,7 @@
 4. **15:00 Uhr (Start Einzel-Gruppenphase):**  
    - Spielbetrieb Klasse E: erst aufrufen, wenn 3–4 Tische frei sind; Tische mit der noch laufenden Endrunde von Klasse C koordinieren; Spielzettel, Stift und Ball im Becher ausgeben.  
 5. **Nach Abschluss der Gruppenphase (Start Doppel):**  
-   - Doppelpaare manuell zusammenstellen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
+   - Doppelpaare in click+tt zusammenstellen, per Spielerabgleich übertragen und in MKTT wechselseitig kontrollieren (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
    - K.-o.-Feld für Doppel erzeugen und starten.  
    - KO-Endrunde Einzel starten.  
 6. **Endrunden, 3. Platz & Tagesabschluss:**  

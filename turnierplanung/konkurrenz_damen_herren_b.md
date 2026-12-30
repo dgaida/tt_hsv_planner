@@ -57,7 +57,7 @@
    - Spielbetrieb für Klasse B starten: erst aufrufen, wenn 3–4 Tische frei sind; Spielzettel, Stift und Ball im Becher an der Turnierleitung ausgeben.  
    - Parallel laufen noch Endrunden aus Jugend 19 und/oder F auf freien Tischen.  
 5. **Nach Gruppenphase (Start Doppel):**  
-   - Doppelpaarungen manuell zusammenstellen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
+   - Doppelpaare in click+tt zusammenstellen, per Spielerabgleich übertragen und in MKTT wechselseitig kontrollieren (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
    - Doppel-KO-Runde auslosen und starten.  
    - Einzel-KO-Endrunde starten.  
 6. **Endrunden, 3. Platz & Tagesabschluss:**  

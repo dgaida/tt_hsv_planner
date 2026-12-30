@@ -56,7 +56,7 @@
    - Erst aufrufen, wenn 3–4 Tische frei sind; Tische gemäß Hallenbelegung zuweisen (Abstimmung mit den noch laufenden Spielen der Jugend 19).  
    - Spieler holen Spielzettel, Stift und Ball im Becher bei der Turnierleitung ab.  
 5. **Nach Abschluss der Gruppenphase (Start Doppel):**  
-   - Doppelpaarungen manuell zusammenstellen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
+   - Doppelpaare in click+tt zusammenstellen, per Spielerabgleich übertragen und in MKTT wechselseitig kontrollieren (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
    - K.-o.-Feld für Doppel erzeugen und starten.  
    - Einzel-KO-Endrunde generieren und tischweise einsteuern.  
 6. **Endrunden, 3. Platz & Siegerehrung:**  

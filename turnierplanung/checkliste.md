@@ -22,7 +22,7 @@
 
 Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schritt ab:
 
-- [ ] **1. Datenbank & Vorbereitung:** Richtige Turnierdatenbank geöffnet; Datensicherung auf USB-Stick vorhanden.  
+- [ ] **1. Datenbank & Vorbereitung:** Für alle Turniertage dieselbe Turnierdatenbank geöffnet (an Tag 2/3 keinesfalls eine neue Datenbank beginnen, sonst zeigt MKTT Live falsche Gruppen und Spiele); Datensicherung auf USB-Stick vorhanden.  
 - [ ] **2. Ausschreibungs-Abgleich:** Konkurrenzname, Q-TTR-Grenzen und Startzeit mit der Ausschreibung abgeglichen.  
 - [ ] **3. Klasseneinstellungen in MKTT:**  
   - [ ] Standard: Drucker „8x A4 hoch (Format A4)“, „Ausdruck bei Aufruf“ und „MKTTlive Verbindung aktiv“ angehakt.  
@@ -33,8 +33,10 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
   - [ ] Anmeldung (2 Laptops nur click+tt: Einzel- und Doppel-Schlange): Spieler auf Teilnehmerliste abgehakt (bezahlt); Doppelpartner in der dafür vorgesehenen Spalte eingetragen bzw. bestätigt; Nachmeldungen in click+tt erfasst **und** per Hand notiert (Name, Vorname, Verein, Doppelpartner).  
   - [ ] Keine separate Doppelliste geführt und Spieler nicht doppelt abgehakt; neue Doppel in click+tt angelegt (siehe [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md)).  
   - [ ] Bei Meldeschluss Teilnehmerliste und Nachmelde-Zettel an die Turnierleitung übergeben.  
-  - [ ] Nach Spielerabgleich alle Doppel in MKTT (`Spieler / Paare`) und anhand der Spalte *Doppelpartner* kontrolliert: Jeder eingetragene Partner ist tatsächlich anwesend; bei fehlendem Partner den anwesenden Spieler informiert und einen anderen Partner zugelost.  
-  - [ ] Online-Spielerabgleich in MKTT; alle anwesenden Spieler laut Zettel auf **Anwesend** gesetzt (*Bezahlt* = *Anwesend*).  
+  - [ ] Neue Doppel ausschließlich in click+tt angelegt (inkl. Lizenz- und Q-TTR-Prüfung) und per Spielerabgleich nach MKTT übertragen; Jugendspieler für eine Erwachsenenklasse auch dann in click+tt hinzugefügt, wenn sie bereits in MKTT standen.  
+  - [ ] Vor Spielerabgleich Datenbank gesichert und geprüft, dass keine Doppelplanung offen ist (insbesondere kein ausgelostes, noch nicht freigegebenes K.-o.-Feld). Beachtet: Der Abgleich lädt nur von click+tt nach MKTT und entfernt keine in click+tt gelöschten Spieler aus MKTT.  
+  - [ ] Nach Spielerabgleich alle Doppel in MKTT (`Spieler / Paare`) kontrolliert: Jeder Partner ist anwesend und bei beiden Spielern steht wechselseitig derselbe Doppelpartner; bei nicht anwesenden Spielern den Haken der Doppelkonkurrenz entfernt.  
+  - [ ] Alle anwesenden Spieler laut Zettel auf **Anwesend** gesetzt (*Bezahlt* = *Anwesend*).  
   - [ ] Startgeld kassiert (für jede Konkurrenz separat; Doppel inklusive).  
   - [ ] Mehrfachstarter kontrolliert: Vorherige Konkurrenz muss vollständig abgeschlossen sein (keine offenen Einzel/Doppel); Neuanmeldung erst danach!  
   - [ ] Nicht erschienene Spieler vor der Auslosung gestrichen.  
@@ -46,13 +48,14 @@ Drucke oder hake diese Liste für jede der sieben Konkurrenzen Schritt für Schr
   - [ ] Schaltfläche **Spiele erstellen** betätigt, **nicht** auf *Schirizettel* geklickt.  
 - [ ] **7. Spielbetrieb Einzel:**  
   - [ ] Erst aufgerufen, wenn 3–4 Tische frei waren (Ausdruck bei Aufruf).  
+  - [ ] Tischbelegung ausgeglichen: Da MKTT numerisch aufsteigend zuweist, gelegentlich freie Tische mit niedriger Nummer gesperrt, damit höhere Tischnummern ebenfalls genutzt werden.  
   - [ ] Spielzettel, Stift und Ball im Becher (je Tisch ein Becher) an der Turnierleitung ausgegeben.  
   - [ ] Satzergebnisse exakt vom Spielzettel übernommen und kontrolliert.  
   - [ ] Erfasste Spielzettel nach Konkurrenz/Runde sortiert in der Tupperware/Archivbox abgelegt.  
 - [ ] **8. Start Doppelkonkurrenz:**  
   - [ ] Start erst **nach Abschluss der Einzel-Gruppenphase**.  
   - [ ] Vor dem Ansetzen jedes Doppels anhand der Spalte *Doppelpartner* geprüft, ob **beide Spieler anwesend** sind (MKTT prüft dies nicht!).  
-  - [ ] Doppelpaare aus click+tt kontrolliert; Spieler ohne Partner **manuell** zugeordnet (keine automatische Vergabe!).  
+  - [ ] Doppelpaare aus click+tt kontrolliert; Spieler ohne Partner in click+tt zugeordnet und per Spielerabgleich übertragen.  
   - [ ] K.-o.-Feld ausgelost und gestartet.  
 - [ ] **9. Endrunde Einzel:**  
   - [ ] Endrunde für Gruppen-1. und 2. erzeugt.  

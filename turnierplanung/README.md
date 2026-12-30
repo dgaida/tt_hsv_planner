@@ -48,8 +48,8 @@ Dieses Dokument dient der **Turnierleitung während des Turniers** als Leitfaden
 2. **3. Platz ausspielen:**  
    - Im **Einzel** wird der 3. Platz **immer ausgespielt** (in MKTT: Bei Menü *Spielklasse* die Konkurrenz auswählen, Doppelklick darauf und Haken bei *3. Platz ausspielen* setzen).  
    - Im **Doppel** wird der 3. Platz **NICHT** ausgespielt!  
-3. **Doppelpaare – keine automatische Zuweisung:**  
-   - MKTT kann Doppelpaare **nicht automatisch** zuweisen. Doppelpaarungen müssen manuell zusammengestellt werden.  
+3. **Doppelpaare ausschließlich über click+tt:**  
+   - Doppelpaare werden zwingend in click+tt angelegt und ausschließlich per Spielerabgleich nach MKTT übertragen. Nur click+tt prüft Turnierlizenz und Q-TTR-Grenzen; MKTT prüft die Zulässigkeit nicht.  
 4. **Startzeitpunkt des Doppels:**  
    - Der Doppelwettbewerb startet erst, **wenn die Gruppenphase der jeweiligen Kategorie im Einzel abgeschlossen** ist.  
 5. **Zeitliche Priorisierung & Vorrunden-Abschluss:**  

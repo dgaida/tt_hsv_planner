@@ -60,7 +60,7 @@
    - Erst aufrufen, wenn 3–4 Tische frei sind (Ausdruck bei Aufruf); Tische zuweisen (in der Regel Tische 1–18).  
    - Aufgerufene Spieler holen Spielzettel, Stift und Ball im Becher bei der Turnierleitung ab.  
 5. **Nach Beendigung der Gruppenphase (Start Doppel):**  
-   - Gemeldete Doppelpaare manuell zusammenstellen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
+   - Gemeldete Doppelpaare in click+tt zusammenstellen, per Spielerabgleich übertragen und in MKTT wechselseitig kontrollieren (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
    - K.-o.-Feld für Doppel auslosen und starten.  
    - Parallel: Endrunde Einzel für qualifizierte Gruppen-1. und 2. erzeugen und Tische zuweisen.  
 6. **Endrunden, 3. Platz & Siegerehrung:**  
