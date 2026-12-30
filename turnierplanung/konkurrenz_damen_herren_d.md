@@ -57,7 +57,7 @@
    - Erst aufrufen, wenn 3–4 Tische frei sind; Spieler holen Spielzettel, Stift und Ball im Becher bei der Turnierleitung ab.  
    - An der Anmeldung laufen parallel die Anmeldungen für Klasse A (Meldeschluss 14:30 Uhr).  
 5. **Nach Abschluss der Gruppenphase (Start Doppel):**  
-   - Doppelpaarungen manuell zusammenstellen (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
+   - Doppelpaare in click+tt zusammenstellen, per Spielerabgleich übertragen und in MKTT wechselseitig kontrollieren (siehe [Spielsysteme & Doppel](spielsysteme_doppel.md)).  
    - K.-o.-Feld für Doppel erzeugen und starten.  
    - KO-Endrunde Einzel starten.  
 6. **Endrunden, 3. Platz & Siegerehrung:**  

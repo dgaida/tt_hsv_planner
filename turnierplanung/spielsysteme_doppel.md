@@ -45,18 +45,25 @@ In MKTT muss das Ausspielen des 3. Platzes korrekt konfiguriert sein:
 
 ## 👥 Doppelpaare: Anlegen in click+tt, Kontrolle in MKTT
 
-### Frage: Wie kann man Doppelpaare automatisch zuweisen?
-**Antwort: Gar nicht! In MKTT muss die Zuweisung von Doppelpaaren zwingend MANUELL vorgenommen werden.**
+### Frage: Wo werden Doppelpaare angelegt?
+**Antwort: Zwingend in click+tt und niemals direkt in MKTT.** Nur click+tt prüft unter anderem Turnierlizenz und Q-TTR-Grenzen. Anschließend werden die Paare ausschließlich per Spielerabgleich nach MKTT übertragen.
 
 ### Doppelmeldung an der Anmeldung
-In MKTT ist nicht sichtbar, wer noch keinen Doppelpartner hat. Deshalb werden **Doppelpaare bei der Anmeldung in click+tt angelegt** (eigene Doppel-Schlange mit eigenem Laptop). Der Partner wird in der Spalte *Doppelpartner* der mit [DruckTeilnehmerListe](https://github.com/FrankUrbach/DruckTeilnehmerListe) gedruckten Teilnehmerliste bzw. der Nachmeldeliste notiert; eine separate Doppelliste gibt es nicht. Anleitung: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md). Per Spielerabgleich kommen die Paare nach MKTT.
+In MKTT ist nicht sichtbar, wer noch keinen Doppelpartner hat, und MKTT prüft die Zulässigkeit einer Paarung nicht ausreichend. Deshalb werden **Doppelpaare bei der Anmeldung in click+tt angelegt** (eigene Doppel-Schlange mit eigenem Laptop). Der Partner wird in der Spalte *Doppelpartner* der mit [DruckTeilnehmerListe](https://github.com/FrankUrbach/DruckTeilnehmerListe) gedruckten Teilnehmerliste bzw. der Nachmeldeliste notiert; eine separate Doppelliste gibt es nicht. Anleitung: [Doppel in click+tt anlegen](clicktt_doppel_anleitung.md). Per Spielerabgleich kommen die Paare nach MKTT.
 
-### Vorgehensweise in MKTT (Kontrolle und Restzuordnung):  
-1. Zur entsprechenden Doppelkonkurrenz im Menü `Spieler / Paare` wechseln.  
-2. Das Paarungsfenster öffnen.  
-3. Spieler 1 und Spieler 2 auswählen und zu einem Paar verknüpfen.  
-4. Bei Spielern ohne festen Partner: Prüfen, wer noch frei ist, und nach Absprache oder Los zusammenstellen.  
-5. Erst wenn alle Doppelpaarungen vollständig zusammengestellt sind, das K.-o.-Feld auslosen.  
+### Vorgehensweise (Kontrolle und Restzuordnung):  
+1. In MKTT zur entsprechenden Doppelkonkurrenz im Menü `Spieler / Paare` wechseln.  
+2. Alle aus click+tt übertragenen Paare kontrollieren.  
+3. Bei jedem Spieler prüfen, ob beim Partner **wechselseitig derselbe Spieler** eingetragen ist. Eine einseitige Zuordnung ist nicht ausreichend.  
+4. Bei Spielern ohne festen Partner prüfen, wer noch frei ist, und nach Absprache oder Los zusammenstellen. Das neue Paar **in click+tt anlegen und ausschließlich per Spielerabgleich nach MKTT übertragen**.  
+5. Nicht anwesende Spieler bleiben in MKTT unter Umständen im Doppel. Bei ihnen deshalb den Haken für die Doppelkonkurrenz entfernen.  
+6. Erst wenn alle Doppelpaarungen vollständig und wechselseitig kontrolliert sind, das K.-o.-Feld auslosen.  
+
+### ⚠️ Spielerabgleich während der Doppelplanung
+
+Der Spielerabgleich ist ein **reiner Download von click+tt nach MKTT**. Er entfernt keine Spieler aus MKTT: Wer in click+tt aus einer Konkurrenz gelöscht wurde, kann in MKTT weiterhin vorhanden sein. Jede Abweichung zwischen beiden Systemen muss daher vor einem Abgleich geklärt werden.
+
+**Keinen Spielerabgleich durchführen, während eine Doppelkonkurrenz geplant wird** – insbesondere nicht, nachdem das K.-o.-Feld ausgelost, aber noch nicht freigegeben wurde. Ein Abgleich kann sonst vermeintlich entfernte oder nicht anwesende Spieler erneut in die Planung bringen und das gesamte Doppel-K.-o.-Feld beschädigen. Vor jedem Abgleich Doppelplanung beenden bzw. einen sicheren Stand herstellen, Datenbank sichern und anschließend alle Teilnehmer und Paare erneut prüfen.
 
 ---
 
