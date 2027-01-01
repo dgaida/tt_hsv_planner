@@ -381,8 +381,30 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
           .select()
           .single();
 
-        if (error) throw error;
-        setAvailabilities((prev) => ({ ...prev, [matchId]: data }));
+        if (error) {
+          // A second click or a stale tab can race the initial insert. In that
+          // case the unique constraint means the existing vote should be updated.
+          if (error.code === '23505' && error.message?.includes('availabilities_match_id_player_id')) {
+            const { data: updated, error: updateError } = await supabase
+              .from('availabilities')
+              .update({
+                response: responseType,
+                comment: commentText,
+                version_responded: matchVersion,
+                updated_at: new Date().toISOString(),
+              })
+              .eq('match_id', matchId)
+              .eq('player_id', userId)
+              .select()
+              .single();
+            if (updateError) throw updateError;
+            setAvailabilities((prev) => ({ ...prev, [matchId]: updated }));
+          } else {
+            throw error;
+          }
+        } else {
+          setAvailabilities((prev) => ({ ...prev, [matchId]: data }));
+        }
       }
 
       const { data: allAvail } = await supabase
