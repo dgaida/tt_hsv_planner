@@ -6,10 +6,10 @@ import { getShortName } from '../lib/nameUtils';
 export default function GesamtUebersichtView() {
   const [matches, setMatches] = useState<any[]>([]);
   const [teams, setTeams] = useState<any[]>([]);
-  const [teamPlayers, setTeamPlayers] = useState<any[]>([]);
   const [availabilities, setAvailabilities] = useState<any[]>([]);
   const [profiles, setProfiles] = useState<any[]>([]);
   const [conflicts, setConflicts] = useState<any[]>([]);
+  const [rosterAssignments, setRosterAssignments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   const [expandedMatchId, setExpandedMatchId] = useState<string | null>(null);
@@ -36,11 +36,6 @@ export default function GesamtUebersichtView() {
       const fetchedMatches = matchesData || [];
       setMatches(fetchedMatches);
 
-      const { data: tpData } = await supabase
-        .from('team_players')
-        .select('*, teams(name)');
-      setTeamPlayers(tpData || []);
-
       const { data: avData } = await supabase
         .from('availabilities')
         .select('*, profiles(name)');
@@ -48,6 +43,8 @@ export default function GesamtUebersichtView() {
 
       const { data: profilesData } = await supabase.from('profiles').select('*');
       setProfiles(profilesData || []);
+      const { data: assignmentsData } = await supabase.from('roster_assignments').select('*');
+      setRosterAssignments(assignmentsData || []);
 
       calculateConflicts(fetchedMatches, avData || [], profilesData || [], activeTeams);
     } catch (err) {
@@ -200,26 +197,26 @@ export default function GesamtUebersichtView() {
             const teamIdx = teams.findIndex((t) => t.id === match.team_id);
             const teamNum = teamIdx !== -1 ? teamIdx + 1 : null;
 
-            const assignedPlayerIds = teamPlayers
-              .filter((tp) => tp.team_id === match.team_id)
-              .map((tp) => tp.player_id);
+            const rosterRound = match.matchday != null && match.matchday > 9 ? 'rr' : 'vr';
+            const assignedPlayerIds = rosterAssignments
+              .filter((assignment) => assignment.round === rosterRound && assignment.team_number === teamNum)
+              .map((assignment) => assignment.player_id);
 
             const isPlayerStamm = (playerId: string) => {
               const prof = profiles.find((p) => p.id === playerId);
               if (!prof) return false;
 
-              // 1. If profile is in team_players for this team
               if (assignedPlayerIds.includes(playerId)) {
-                // If they are a club_admin or sportwart but have no team_number assigned,
-                // they are unassigned/Ersatzspieler (e.g. Admin Dummy) and not a Stammspieler.
                 if ((prof.role === 'club_admin' || prof.role === 'sportwart') && !prof.team_number) {
                   return false;
                 }
                 return true;
               }
 
-              // 2. If profile's team_number matches teamNum, they are definitely Stammspieler
-              if (prof.team_number && teamNum && prof.team_number === teamNum) {
+              // 2. Resolve the official assignment for this match's half-season.
+              const rosterRound = match.matchday != null && match.matchday > 9 ? 'rr' : 'vr';
+              const assignment = rosterAssignments.find((a) => a.player_id === playerId && a.round === rosterRound);
+              if (assignment?.team_number && teamNum && assignment.team_number === teamNum) {
                 return true;
               }
 

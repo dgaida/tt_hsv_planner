@@ -222,6 +222,8 @@ export default function SportwartView() {
   // Scraper Settings
   const [scrapedSeason, setScrapedSeason] = useState('26--27');
   const [scrapedRound, setScrapedRound] = useState<'vr' | 'rr'>('vr');
+  const [displayRound, setDisplayRound] = useState<'vr' | 'rr'>('vr');
+  const [rosterAssignments, setRosterAssignments] = useState<any[]>([]);
 
   // Manual Paste fallback Settings
   const [showPasteArea, setShowPasteArea] = useState(false);
@@ -293,22 +295,14 @@ export default function SportwartView() {
         return;
       }
 
-      // 3. Clear existing team assignments & mappings
-      // Reset team_number and position_number for all existing profiles
-      const { error: resetErr } = await supabase
-        .from('profiles')
-        .update({ team_number: null, position_number: null })
-        .neq('id', '00000000-0000-0000-0000-000000000000');
-      if (resetErr) throw resetErr;
-
-      // Delete all team_players mappings
-      const { error: delErr } = await supabase
-        .from('team_players')
+      // 3. Replace only the selected round; the other round remains untouched.
+      const { error: roundDeleteErr } = await supabase
+        .from('roster_assignments')
         .delete()
-        .neq('id', '00000000-0000-0000-0000-000000000000'); // delete all rows
-      if (delErr) throw delErr;
+        .eq('round', scrapedRound);
+      if (roundDeleteErr) throw roundDeleteErr;
 
-      // 4. Upsert scraped players
+      // 4. Upsert scraped players and their selected-round assignments
       for (const sp of scrapedPlayers) {
         // Check if player already exists by name
         const existing = profiles.find(p => isNameMatch(p.name, sp.name));
@@ -320,8 +314,6 @@ export default function SportwartView() {
             .from('profiles')
             .update({
               name: sp.name,
-              team_number: sp.teamNumber,
-              position_number: sp.positionNumber,
               ttr_points: sp.ttrPoints,
               updated_at: new Date().toISOString(),
             })
@@ -335,24 +327,22 @@ export default function SportwartView() {
               id: playerId,
               name: sp.name,
               role: 'player',
-              team_number: sp.teamNumber,
-              position_number: sp.positionNumber,
               ttr_points: sp.ttrPoints,
             });
           if (insertErr) throw insertErr;
         }
 
-        // Map to team_players
-        const targetTeam = teams[sp.teamNumber - 1];
-        if (targetTeam) {
-          const { error: mapErr } = await supabase
-            .from('team_players')
-            .insert({
-              team_id: targetTeam.id,
-              player_id: playerId,
-            });
-          if (mapErr) console.error('Error mapping to team_players:', mapErr);
-        }
+        const { error: assignmentErr } = await supabase
+          .from('roster_assignments')
+          .upsert({
+            player_id: playerId,
+            round: scrapedRound,
+            team_number: sp.teamNumber,
+            position_number: sp.positionNumber,
+            ttr_points: sp.ttrPoints,
+            updated_at: new Date().toISOString(),
+          }, { onConflict: 'player_id,round' });
+        if (assignmentErr) throw assignmentErr;
       }
 
       alert(`Erfolgreich ${scrapedPlayers.length} Spieler heruntergeladen und importiert!`);
@@ -415,18 +405,12 @@ export default function SportwartView() {
         return;
       }
 
-      // 3. Clear existing team assignments & mappings
-      const { error: resetErr } = await supabase
-        .from('profiles')
-        .update({ team_number: null, position_number: null })
-        .neq('id', '00000000-0000-0000-0000-000000000000');
-      if (resetErr) throw resetErr;
-
-      const { error: delErr } = await supabase
-        .from('team_players')
+      // 3. Replace only the selected round; the other round remains untouched.
+      const { error: roundDeleteErr } = await supabase
+        .from('roster_assignments')
         .delete()
-        .neq('id', '00000000-0000-0000-0000-000000000000');
-      if (delErr) throw delErr;
+        .eq('round', scrapedRound);
+      if (roundDeleteErr) throw roundDeleteErr;
 
       // 4. Upsert scraped players
       for (const sp of scrapedPlayers) {
@@ -439,8 +423,6 @@ export default function SportwartView() {
             .from('profiles')
             .update({
               name: sp.name,
-              team_number: sp.teamNumber,
-              position_number: sp.positionNumber,
               ttr_points: sp.ttrPoints,
               updated_at: new Date().toISOString(),
             })
@@ -454,24 +436,22 @@ export default function SportwartView() {
               id: playerId,
               name: sp.name,
               role: 'player',
-              team_number: sp.teamNumber,
-              position_number: sp.positionNumber,
               ttr_points: sp.ttrPoints,
             });
           if (insertErr) throw insertErr;
         }
 
-        // Map to team_players
-        const targetTeam = teams[sp.teamNumber - 1];
-        if (targetTeam) {
-          const { error: mapErr } = await supabase
-            .from('team_players')
-            .insert({
-              team_id: targetTeam.id,
-              player_id: playerId,
-            });
-          if (mapErr) console.error('Error mapping to team_players:', mapErr);
-        }
+        const { error: assignmentErr } = await supabase
+          .from('roster_assignments')
+          .upsert({
+            player_id: playerId,
+            round: scrapedRound,
+            team_number: sp.teamNumber,
+            position_number: sp.positionNumber,
+            ttr_points: sp.ttrPoints,
+            updated_at: new Date().toISOString(),
+          }, { onConflict: 'player_id,round' });
+        if (assignmentErr) throw assignmentErr;
       }
 
       alert(`Erfolgreich ${scrapedPlayers.length} Spieler manuell importiert!`);
@@ -488,12 +468,19 @@ export default function SportwartView() {
   const loadData = async () => {
     setLoading(true);
     try {
-      // 1. Fetch profiles
+      // 1. Fetch profiles and round-specific roster assignments
       const { data: profs } = await supabase
         .from('profiles')
         .select('*')
         .order('name');
       setProfiles(profs || []);
+      const { data: assignments, error: assignmentsError } = await supabase
+        .from('roster_assignments')
+        .select('*');
+      if (assignmentsError) {
+        console.error('Error loading roster assignments:', assignmentsError);
+      }
+      setRosterAssignments(assignments || []);
 
       // 2. Fetch active teams
       const { data: teamsData } = await supabase
@@ -563,8 +550,9 @@ export default function SportwartView() {
     setFormName(p.name);
     setFormRole(p.role);
     setFormTtrPoints(p.ttr_points || 0);
-    setFormTeamNumber(p.team_number ? String(p.team_number) : '');
-    setFormPositionNumber(p.position_number ? String(p.position_number) : '');
+    const assignment = rosterAssignments.find((a) => a.player_id === p.id && a.round === displayRound);
+    setFormTeamNumber(assignment?.team_number ? String(assignment.team_number) : '');
+    setFormPositionNumber(assignment?.position_number ? String(assignment.position_number) : '');
   };
 
   const handleCancelForm = () => {
@@ -591,8 +579,6 @@ export default function SportwartView() {
             name: formName.trim(),
             role: formRole,
             ttr_points: ttr,
-            team_number: teamNum,
-            position_number: posNum,
           })
           .select()
           .single();
@@ -607,8 +593,6 @@ export default function SportwartView() {
             name: formName.trim(),
             role: formRole,
             ttr_points: ttr,
-            team_number: teamNum,
-            position_number: posNum,
             updated_at: new Date().toISOString(),
           })
           .eq('id', isEditing);
@@ -617,7 +601,19 @@ export default function SportwartView() {
         playerId = isEditing;
       }
 
-      // Sync team_players many-to-many map automatically if team_number is provided
+      const { error: assignmentErr } = await supabase
+        .from('roster_assignments')
+        .upsert({
+          player_id: playerId,
+          round: displayRound,
+          team_number: teamNum,
+          position_number: posNum,
+          ttr_points: ttr,
+          updated_at: new Date().toISOString(),
+        }, { onConflict: 'player_id,round' });
+      if (assignmentErr) throw assignmentErr;
+
+      // Keep the legacy mapping in sync for compatibility with older views.
       if (teamNum && teams.length >= teamNum) {
         const targetTeam = teams[teamNum - 1];
         if (targetTeam) {
@@ -673,7 +669,12 @@ export default function SportwartView() {
     groupedPlayers[i] = [];
   }
 
-  profiles.forEach((p) => {
+  const roundProfiles = profiles.map((p) => {
+    const assignment = rosterAssignments.find((a) => a.player_id === p.id && a.round === displayRound);
+    return assignment ? { ...p, ...assignment } : { ...p, team_number: null, position_number: null };
+  });
+
+  roundProfiles.forEach((p) => {
     if (p.team_number && p.team_number >= 1 && p.team_number <= registeredTeamsCount) {
       groupedPlayers[p.team_number].push(p);
     } else {
@@ -909,6 +910,11 @@ export default function SportwartView() {
             </div>
           </form>
         )}
+
+        <div className="flex gap-2">
+          <button type="button" onClick={() => setDisplayRound('vr')} className={`px-3 py-2 rounded-xl text-xs font-bold ${displayRound === 'vr' ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-600'}`}>Vorrunde</button>
+          <button type="button" onClick={() => setDisplayRound('rr')} className={`px-3 py-2 rounded-xl text-xs font-bold ${displayRound === 'rr' ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-600'}`}>R?ckrunde</button>
+        </div>
 
         {/* Aufstellungs-Ansicht */}
         <div className="space-y-6">
