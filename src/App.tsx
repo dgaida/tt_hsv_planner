@@ -22,6 +22,7 @@ export default function App() {
   // Tab-state
   // 'team-{teamId}' or 'gesamt' or 'absences' or 'absences-calendar' or 'sportwart' or 'admin'
   const [activeTab, setActiveTab] = useState<string>('');
+  const [selectedRounds, setSelectedRounds] = useState<Record<string, 'first' | 'second'>>({});
   const [loading, setLoading] = useState(true);
 
   // Load user profile and active teams
@@ -313,6 +314,8 @@ export default function App() {
             {/* Team Matches Feed */}
             <TeamTabView
               teamId={activeTab.replace('team-', '')}
+              selectedRound={selectedRounds[activeTab.replace('team-', '')] || 'first'}
+              onRoundChange={(round) => setSelectedRounds((prev) => ({ ...prev, [activeTab.replace('team-', '')]: round }))}
               userId={session.user.id}
               userRole={profile?.role}
               isClubAdmin={isClubAdmin}
@@ -322,6 +325,7 @@ export default function App() {
             {/* Matrix View */}
             <TeamMatrixView
               teamId={activeTab.replace('team-', '')}
+              selectedRound={selectedRounds[activeTab.replace('team-', '')] || 'first'}
               isManagerOrAdmin={isManagerOrAdmin}
             />
           </div>

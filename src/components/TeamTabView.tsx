@@ -7,13 +7,15 @@ import { formatShortDayDate, getOpponentName } from '../lib/whatsappUtils';
 
 interface TeamTabViewProps {
   teamId: string;
+  selectedRound?: 'first' | 'second';
+  onRoundChange?: (round: 'first' | 'second') => void;
   userId: string;
   userRole: string;
   isClubAdmin: boolean;
   previousLoginAt?: string | null;
 }
 
-export default function TeamTabView({ teamId, userId, userRole, isClubAdmin, previousLoginAt }: TeamTabViewProps) {
+export default function TeamTabView({ teamId, selectedRound = 'first', onRoundChange = () => {}, userId, userRole, isClubAdmin, previousLoginAt }: TeamTabViewProps) {
   const [matches, setMatches] = useState<any[]>([]);
   const [cancelledMatches, setCancelledMatches] = useState<any[]>([]);
   const [availabilities, setAvailabilities] = useState<Record<string, any>>({});
@@ -33,6 +35,14 @@ export default function TeamTabView({ teamId, userId, userRole, isClubAdmin, pre
   const [lastSyncInfo, setLastSyncInfo] = useState<{ dateStr: string; type: 'automatisch' | 'manuell'; status: 'success' | 'warning' } | null>(null);
 
   const isElevatedRole = userRole === 'team_manager' || userRole === 'sportwart' || userRole === 'club_admin' || isClubAdmin;
+  const getRoundMatches = (source: any[]) => {
+    const hasMatchdays = source.some((match) => match.matchday != null);
+    return hasMatchdays
+      ? source.filter((match) => selectedRound === 'first' ? match.matchday <= 9 : match.matchday > 9)
+      : source.slice(selectedRound === 'first' ? 0 : 9, selectedRound === 'first' ? 9 : undefined);
+  };
+  const roundMatches = getRoundMatches(matches);
+  const roundCancelledMatches = getRoundMatches(cancelledMatches);
 
   const handleRefresh = async () => {
     // If the user has an elevated role (team_manager, sportwart, club_admin),
@@ -329,7 +339,7 @@ export default function TeamTabView({ teamId, userId, userRole, isClubAdmin, pre
     }
     // Initial load only queries local DB to be fast
     loadData();
-  }, [teamId, userId]);
+  }, [teamId, userId, selectedRound]);
 
   const handleVote = async (matchId: string, matchVersion: number, responseType: 'yes' | 'no' | 'maybe') => {
     const existing = availabilities[matchId];
@@ -544,9 +554,20 @@ export default function TeamTabView({ teamId, userId, userRole, isClubAdmin, pre
           <h2 className="text-xl font-bold text-gray-800 flex items-center gap-2">
             🏓 {teamName || 'Mannschaft'}
           </h2>
-          <p className="text-sm text-gray-500">
-            {matches.length} anstehende Spiele im Kalender
-          </p>
+          <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500">
+            <span>{roundMatches.length} Spiele in der {selectedRound === 'first' ? 'Hinrunde' : 'Rückrunde'}</span>
+            <fieldset className="flex items-center gap-2" aria-label="Runde auswählen">
+              <legend className="sr-only">Runde auswählen</legend>
+              <label className="inline-flex items-center gap-1 cursor-pointer">
+                <input type="radio" name={`round-${teamId}`} value="first" checked={selectedRound === 'first'} onChange={() => onRoundChange('first')} />
+                Hinrunde
+              </label>
+              <label className="inline-flex items-center gap-1 cursor-pointer">
+                <input type="radio" name={`round-${teamId}`} value="second" checked={selectedRound === 'second'} onChange={() => onRoundChange('second')} />
+                Rückrunde
+              </label>
+            </fieldset>
+          </div>
           {syncFeedback && (
             <p className="text-xs text-teal-700 bg-teal-50 px-3 py-1.5 rounded-lg border border-teal-150 inline-block animate-fade-in mt-1">
               {syncFeedback}
@@ -627,17 +648,17 @@ export default function TeamTabView({ teamId, userId, userRole, isClubAdmin, pre
         </div>
       )}
 
-      {cancelledMatches.length > 0 && (
+      {roundCancelledMatches.length > 0 && (
         <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-xs sm:text-sm text-rose-900 space-y-2">
           <div className="flex items-center gap-2 font-bold text-rose-800">
             <AlertTriangle className="h-5 w-5 text-rose-600 shrink-0" />
-            <span>🚫 Abgesagte / Inaktive Spiele ({cancelledMatches.length})</span>
+            <span>🚫 Abgesagte / Inaktive Spiele ({roundCancelledMatches.length})</span>
           </div>
           <p className="text-rose-700">
             Die folgenden Spiele wurden im Kalender als abgesagt oder inaktiv markiert:
           </p>
           <div className="space-y-1.5 pt-1">
-            {cancelledMatches.map((m) => (
+            {roundCancelledMatches.map((m) => (
               <div key={m.id} className="bg-white/80 p-2.5 rounded-xl border border-rose-100 flex flex-col sm:flex-row justify-between sm:items-center gap-1">
                 <span className="font-semibold text-gray-800">
                   {m.summary} ({formatGermanDate(m.dtstart)})
@@ -652,13 +673,13 @@ export default function TeamTabView({ teamId, userId, userRole, isClubAdmin, pre
       )}
 
       <div className="space-y-4">
-        {matches.length === 0 ? (
+        {roundMatches.length === 0 ? (
           <div className="bg-white p-12 text-center rounded-2xl border border-gray-100">
             <span className="text-4xl">📅</span>
             <p className="text-gray-500 mt-2">Keine anstehenden Termine für diese Mannschaft gefunden.</p>
           </div>
         ) : (
-          matches.map((match) => {
+          roundMatches.map((match) => {
             const matchDateObj = new Date(match.dtstart);
             const isPastMatch = Date.now() - matchDateObj.getTime() > 24 * 60 * 60 * 1000;
             const isExpanded = expandedMatches[match.id] ?? !isPastMatch;
