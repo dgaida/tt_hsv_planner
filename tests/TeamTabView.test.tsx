@@ -385,6 +385,21 @@ describe('TeamTabView', () => {
           return Promise.resolve({ data: mockAvs, error: null }).then(onFulfilled);
         });
       }
+      // Like the real table, each assignment has its own id besides player_id.
+      if (table === 'roster_assignments') {
+        queryMock.then = vi.fn().mockImplementation((onFulfilled) => {
+          return Promise.resolve({
+            data: mockProfiles.map((p) => ({
+              id: `assignment-${p.id}`,
+              player_id: p.id,
+              round: 'vr',
+              team_number: p.team_number,
+              position_number: p.position_number,
+            })),
+            error: null,
+          }).then(onFulfilled);
+        });
+      }
 
       return queryMock;
     });
@@ -395,7 +410,7 @@ describe('TeamTabView', () => {
       <TeamTabView
         teamId={mockTeamId}
         userId={mockUserId}
-        userRole="team_manager"
+        userRole="sportwart"
         isClubAdmin={false}
       />
     );
@@ -405,6 +420,10 @@ describe('TeamTabView', () => {
       expect(screen.getByText(/Erwachsene I/)).toBeTruthy();
       const lineupSection = screen.getByText(/👥 Aufstellung/).closest('.w-full');
       expect(lineupSection).toBeTruthy();
+
+      // The responses must still be matched to their players in the dropdowns
+      const selected = Array.from(lineupSection!.querySelectorAll('select')).map((s) => s.value);
+      expect(selected.filter((value) => value === 'yes')).toHaveLength(2);
 
       // Players in Priorities 1, 2, 3, and 4 should be in the top 5 lineup
       expect(lineupSection!.textContent).toContain('Player C'); // Priority 1 (yes)

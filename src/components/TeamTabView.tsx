@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import { syncTeamCalendar } from '../lib/syncEngine';
 import { getShortName } from '../lib/nameUtils';
+import { applyRoundRoster } from '../lib/rosterUtils';
 import { Check, X, HelpCircle, MessageSquare, AlertTriangle, Bell, ChevronDown, ChevronUp } from 'lucide-react';
 import { formatShortDayDate, getOpponentName } from '../lib/whatsappUtils';
 
@@ -486,21 +487,11 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
     const teamIndex = sortedTeams.findIndex((t) => t.id === teamId) + 1; // 1-based index
 
     // Resolve each profile's lineup from the currently selected half-season.
-    const hasRoundAssignments = rosterAssignments.length > 0;
-    const roundProfiles = allProfiles.map((p) => {
-      const assignment = rosterAssignments.find((a) => a.player_id === p.id);
-      // Once round assignments exist, they are authoritative; never fall
-      // back to the legacy position stored on the profile.
-      if (hasRoundAssignments) {
-        return {
-          ...p,
-          team_number: assignment?.team_number ?? null,
-          position_number: assignment?.position_number ?? null,
-          ...(assignment || {}),
-        };
-      }
-      return p;
-    });
+    // Once round assignments exist, they are authoritative; never fall back to
+    // the legacy position stored on the profile.
+    const roundProfiles = rosterAssignments.length > 0
+      ? applyRoundRoster(allProfiles, rosterAssignments)
+      : allProfiles;
 
     // All profiles with sorting helper:
     // Sorted by team_number (nulls last), then position_number (nulls last), then name

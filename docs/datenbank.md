@@ -105,6 +105,10 @@ Koppelt Spieler an Mannschaften. Ein Spieler kann in einer Stamm-Mannschaft eing
 
 *Constraint:* `UNIQUE(team_id, player_id)` verhindert doppelte Eintragszuordnungen derselben Kombination.
 
+#### `roster_guests` (zusätzliche Spieler der Verfügbarkeits-Matrix)
+
+Spieler, die in der Matrix einer Mannschaft für eine Halbserie zusätzlich geführt werden (`team_id`, `player_id`, `round` = `'vr'`/`'rr'`). Ihre offizielle Mannschaft und Listenposition in `roster_assignments` bleibt unverändert. Angelegt durch `supabase/migrations/20270102000000_roster_guests.sql`.
+
 ---
 
 ### 5. `matches` (Spieltermine)
