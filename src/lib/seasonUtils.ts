@@ -13,6 +13,12 @@ export function getDefaultSeasonRound(date = new Date()): SeasonRound {
   return isSecondRound ? 'second' : 'first';
 }
 
+/** Returns the half-season a match belongs to; without a matchday its date decides. */
+export function getMatchRosterRound(match: { matchday?: number | null; dtstart: string }): RosterRound {
+  if (match.matchday != null) return match.matchday > 9 ? 'rr' : 'vr';
+  return getDefaultRosterRound(new Date(match.dtstart));
+}
+
 export function getDefaultRosterRound(date = new Date()): RosterRound {
   return getDefaultSeasonRound(date) === 'second' ? 'rr' : 'vr';
 }

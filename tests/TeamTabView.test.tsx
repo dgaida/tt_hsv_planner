@@ -1111,4 +1111,80 @@ describe('TeamTabView', () => {
     expect(screen.queryByTitle('Nach oben')).toBeNull();
     expect(screen.queryByTitle('Nach unten')).toBeNull();
   });
+
+  describe('with a different team in the second round', () => {
+    const teams = [{ ...mockTeam, active: true }, { id: 'team-2', name: 'Erwachsene II', active: true }];
+    // Registered for team 1 in the first round (legacy profile) and for team 2 in the second
+    const profiles = [
+      { id: mockUserId, name: 'Max Mustermann', team_number: 1, position_number: 1 },
+      { id: 'p-2', name: 'Erika Beispiel', team_number: 1, position_number: 2 },
+    ];
+    const assignments = [
+      { player_id: mockUserId, round: 'vr', team_number: 1, position_number: 1 },
+      { player_id: 'p-2', round: 'vr', team_number: 1, position_number: 2 },
+      { player_id: mockUserId, round: 'rr', team_number: 2, position_number: 1 },
+      { player_id: 'p-2', round: 'rr', team_number: 2, position_number: 2 },
+    ];
+    const match = (id: string, team_id: string, matchday: number) => ({
+      id, team_id, matchday, summary: `${id} vs Gegner`, dtstart: '2099-02-12T18:00:00.000Z',
+      is_home: true, active: true, version: 1,
+    });
+
+    // Minimal in-memory table that applies eq filters; returns the recorded updates
+    const mockTables = (tables: Record<string, any[]>) => {
+      const updates: { table: string; values: any; filters: Record<string, any> }[] = [];
+      vi.mocked(supabase.from).mockImplementation(((table: string) => {
+        const filters: Record<string, any> = {};
+        let values: any = null;
+        const rows = () => (tables[table] || []).filter((row) =>
+          Object.entries(filters).every(([key, value]) => row[key] === value));
+        const query: any = {
+          eq: (key: string, value: any) => { filters[key] = value; return query; },
+          update: (v: any) => { values = v; return query; },
+          single: async () => ({ data: rows()[0] || null, error: null }),
+          maybeSingle: async () => ({ data: rows()[0] || null, error: null }),
+          then: (resolve: any, reject: any) => {
+            if (values) updates.push({ table, values, filters });
+            return Promise.resolve({ data: values ? null : rows(), error: null }).then(resolve, reject);
+          },
+        };
+        for (const method of ['select', 'in', 'order', 'limit', 'gt', 'gte', 'neq']) query[method] = () => query;
+        return query;
+      }) as any);
+      return updates;
+    };
+
+    it.each([
+      ['second', 10, 'av-team-1'],
+      ['first', 1, 'av-team-2'],
+    ] as const)('keeps the registered team when resolving conflicts in the %s round', async (round, matchday, declined) => {
+      const m1 = match('m-1', mockTeamId, matchday);
+      const m2 = match('m-2', 'team-2', matchday);
+      const yes = { player_id: mockUserId, response: 'yes', version_responded: 1, updated_at: '2027-01-01T10:00:00.000Z' };
+      const updates = mockTables({
+        teams, profiles, roster_assignments: assignments, matches: [m1, m2],
+        availabilities: [
+          { ...yes, id: 'av-team-1', match_id: 'm-1', matches: m1 },
+          { ...yes, id: 'av-team-2', match_id: 'm-2', matches: m2 },
+        ],
+      });
+
+      render(<TeamTabView teamId={mockTeamId} selectedRound={round} userId={mockUserId} userRole="player" isClubAdmin={false} />);
+
+      await waitFor(() => expect(updates.length).toBeGreaterThan(0));
+      expect(updates.map((u) => [u.filters.id, u.values.response])).toEqual([[declined, 'no']]);
+    });
+
+    it('lets a team manager edit the players of their second-round team', async () => {
+      mockTables({
+        teams, profiles, roster_assignments: assignments.filter((a) => a.player_id !== mockUserId || a.round === 'rr'),
+        matches: [match('m-2', 'team-2', 10)], availabilities: [],
+      });
+
+      render(<TeamTabView teamId="team-2" selectedRound="second" userId={mockUserId} userRole="team_manager" isClubAdmin={false} />);
+
+      // One dropdown for the manager, one for the other player of team 2
+      await waitFor(() => expect(screen.getAllByRole('combobox')).toHaveLength(2));
+    });
+  });
 });

@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabaseClient';
 import { syncTeamCalendar } from '../lib/syncEngine';
 import { getShortName } from '../lib/nameUtils';
 import { applyRoundRoster } from '../lib/rosterUtils';
+import { getMatchRosterRound } from '../lib/seasonUtils';
 import { Check, X, HelpCircle, MessageSquare, AlertTriangle, Bell, ChevronDown, ChevronUp } from 'lucide-react';
 import { formatShortDayDate, getOpponentName } from '../lib/whatsappUtils';
 
@@ -101,9 +102,18 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
         .order('name');
       const sortedTeams = activeTeamsData || [];
 
-      const homeTeamId = profile.team_number && sortedTeams[profile.team_number - 1]
-        ? sortedTeams[profile.team_number - 1].id
-        : null;
+      // The home team can differ between Hinrunde and Rückrunde;
+      // profiles.team_number is only the fallback without an assignment.
+      const { data: assignmentsData } = await supabase
+        .from('roster_assignments')
+        .select('*')
+        .eq('player_id', playerId);
+      const getHomeTeamId = (match: any) => {
+        const round = getMatchRosterRound(match);
+        const assignment = (assignmentsData || []).find((a: any) => a.round === round);
+        const teamNumber = assignment ? assignment.team_number : profile.team_number;
+        return sortedTeams[teamNumber - 1]?.id ?? null;
+      };
 
       // 3. Fetch all yes availabilities for this player
       const { data: avails, error: availsErr } = await supabase
@@ -155,8 +165,8 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
         // A. If the match team matches their home team ID, that has highest priority
         // B. Tie breaker: the one with the most recent updated_at timestamp
         const sortedGroup = [...group].sort((a, b) => {
-          const aIsHomeTeam = a.matches.team_id === homeTeamId ? 1 : 0;
-          const bIsHomeTeam = b.matches.team_id === homeTeamId ? 1 : 0;
+          const aIsHomeTeam = a.matches.team_id === getHomeTeamId(a.matches) ? 1 : 0;
+          const bIsHomeTeam = b.matches.team_id === getHomeTeamId(b.matches) ? 1 : 0;
 
           if (aIsHomeTeam !== bIsHomeTeam) {
             return bIsHomeTeam - aIsHomeTeam; // 1 (home team) comes first
@@ -481,17 +491,17 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
     }
   };
 
+  // Resolve each profile's lineup from the currently selected half-season.
+  // Once round assignments exist, they are authoritative; never fall back to
+  // the legacy position stored on the profile.
+  const roundProfiles = rosterAssignments.length > 0
+    ? applyRoundRoster(allProfiles, rosterAssignments)
+    : allProfiles;
+
   const getLineupForMatch = (match: any, matchAvails: any[]) => {
     // 1. Establish the current team's team_number from activeTeams sorted by name
     const sortedTeams = [...activeTeams].sort((a, b) => a.name.localeCompare(b.name));
     const teamIndex = sortedTeams.findIndex((t) => t.id === teamId) + 1; // 1-based index
-
-    // Resolve each profile's lineup from the currently selected half-season.
-    // Once round assignments exist, they are authoritative; never fall back to
-    // the legacy position stored on the profile.
-    const roundProfiles = rosterAssignments.length > 0
-      ? applyRoundRoster(allProfiles, rosterAssignments)
-      : allProfiles;
 
     // All profiles with sorting helper:
     // Sorted by team_number (nulls last), then position_number (nulls last), then name
@@ -774,7 +784,7 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
 
             // Check if current user is the team manager of this team
             // Let's find current user's profile
-            const currentUserProfile = allProfiles.find((p) => p.id === userId);
+            const currentUserProfile = roundProfiles.find((p) => p.id === userId);
             const userTeamNumber = currentUserProfile?.team_number;
             const sortedTeams = [...activeTeams].sort((a, b) => a.name.localeCompare(b.name));
             const currentTeamIndex = sortedTeams.findIndex((t) => t.id === teamId) + 1;
