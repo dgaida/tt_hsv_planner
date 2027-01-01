@@ -602,16 +602,35 @@ export default function SportwartView() {
         playerId = isEditing;
       }
 
-      const { error: assignmentErr } = await supabase
+      const assignment = {
+        player_id: playerId,
+        round: displayRound,
+        team_number: teamNum,
+        position_number: posNum,
+        ttr_points: ttr,
+        updated_at: new Date().toISOString(),
+      };
+      let { error: assignmentErr } = await supabase
         .from('roster_assignments')
-        .upsert({
-          player_id: playerId,
-          round: displayRound,
-          team_number: teamNum,
-          position_number: posNum,
-          ttr_points: ttr,
-          updated_at: new Date().toISOString(),
-        }, { onConflict: 'player_id,round' });
+        .upsert(assignment, { onConflict: 'player_id,round' });
+
+      // A password registration may have replaced the profile UUID while this
+      // page was open. Resolve the profile by its unchanged name and retry.
+      if (assignmentErr?.code === '23503' && assignmentErr.message?.includes('roster_assignments_player_id_fkey')) {
+        const { data: matchingProfiles, error: lookupError } = await supabase
+          .from('profiles')
+          .select('id')
+          .ilike('name', formName.trim())
+          .limit(2);
+        if (lookupError) throw lookupError;
+        if (matchingProfiles?.length !== 1) {
+          throw new Error('Das Spielerprofil wurde inzwischen geändert. Bitte lade die Seite neu.');
+        }
+        playerId = matchingProfiles[0].id;
+        assignmentErr = (await supabase
+          .from('roster_assignments')
+          .upsert({ ...assignment, player_id: playerId }, { onConflict: 'player_id,round' })).error;
+      }
       if (assignmentErr) throw assignmentErr;
 
       // Keep the legacy mapping in sync for compatibility with older views.
