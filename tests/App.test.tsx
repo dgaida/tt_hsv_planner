@@ -25,6 +25,7 @@ describe('App Component', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     localStorage.clear();
+    window.history.replaceState({}, '', '/');
 
     const createMockChain = (dataValue: any): any => {
       const chain: any = {
@@ -66,6 +67,31 @@ describe('App Component', () => {
   it('renders PasswordGate if club password is not verified', async () => {
     render(<App />);
     expect(screen.getByText(/Diese Anwendung ist passwortgeschützt/)).toBeTruthy();
+  });
+
+  it('keeps the gate closed if the password in the URL is wrong', async () => {
+    vi.mocked(supabase.rpc).mockResolvedValue({ data: false, error: null } as any);
+    window.history.replaceState({}, '', '/?pw=falsch');
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(supabase.rpc).toHaveBeenCalledWith('verify_club_password', { password: 'falsch' });
+    });
+    expect(screen.getByText(/Diese Anwendung ist passwortgeschützt/)).toBeTruthy();
+    expect(localStorage.getItem('club_password')).toBeNull();
+  });
+
+  it('opens the gate if the password in the URL is correct', async () => {
+    window.history.replaceState({}, '', '/?pw=richtig');
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Anmeldung für Vereinsmitglieder')).toBeTruthy();
+    });
+    expect(supabase.rpc).toHaveBeenCalledWith('verify_club_password', { password: 'richtig' });
+    expect(localStorage.getItem('club_password')).toBe('richtig');
   });
 
   it('forces user role to player if login method is passwordless', async () => {
