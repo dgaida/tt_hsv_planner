@@ -109,15 +109,16 @@ Der Abgleich mit myTischtennis.de ist hochgradig ausfallsicher implementiert:
 
 ## 🏓 4. Aufstellungs- Engine & Ersatzspieler-Logik
 
-Die Aufstellungs-Engine in `TeamTabView.tsx` kombiniert Stamm- und Ersatzspieler zu einem 5er-Kader (4 Stammspieler + 1 Ersatzspieler):
+Die Aufstellungs-Engine in `TeamTabView.tsx` kombiniert Stamm- und Ersatzspieler zu einem Kader aus Mannschaftsstärke (`teams.team_size`, Standard 4) + 1 Ersatzspieler:
 
 1. **Kandidaten-Pool:** Lädt alle Stammspieler der Mannschaft sowie alle externen Spieler des Vereins, die für das Spiel eine Rückmeldung abgegeben haben.  
 2. **RSVP-Priorisierung:** Die Spieler werden nach ihrem Verfügbarkeits-Status gruppiert:  
    $$\text{Status-Priorität:} \quad \text{'yes'} > \text{null/undefined (Keine Antwort)} > \text{'maybe'} > \text{'no'}$$  
 3. **Vereinsrangliste (Tie-Breaker):** Innerhalb derselben Statusgruppe entscheidet die feste Vereinsrangliste:  
    $$\text{Priorität} = \text{team\_number} \uparrow \longrightarrow \text{position\_number} \uparrow \longrightarrow \text{name (alphabetisch)}$$  
-4. **Kader-Zusammenstellung (4 Stamm + 1 Ersatz):**  
-   * Die obersten 4 verfügbaren Spieler bilden die primäre Stammaufstellung.  
+4. **Stammspieler (`fillWithRegulars` in `rosterUtils.ts`):** Fehlen Zusagen bis zur Mannschaftsstärke, besetzen Spieler mit `roster_assignments.is_regular` ohne Antwort die freien Plätze vor allen anderen.  
+5. **Kader-Zusammenstellung (am Beispiel Stärke 4):**  
+   * Die obersten 4 Spieler bilden die primäre Aufstellung.  
    * Der 5. Spieler rückt als **Ersatzspieler** nach und wird optisch hervorgehoben (amberfarbener Hintergrund mit `"Ersatz"`-Badge).  
 
 ---

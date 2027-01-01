@@ -1,17 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabaseClient';
-import { Users, Plus, Check, Trash2, MessageCircle } from 'lucide-react';
+import { Users, Plus, Check, Trash2, MessageCircle, Star } from 'lucide-react';
 import { getShortName } from '../lib/nameUtils';
 import { generateWhatsAppMessage } from '../lib/whatsappUtils';
 import { applyRoundRoster } from '../lib/rosterUtils';
+import RegularPlayerBadge from './RegularPlayerBadge';
 
 interface TeamMatrixViewProps {
   teamId: string;
   selectedRound?: 'first' | 'second';
   isManagerOrAdmin: boolean;
+  /** Called after a change that affects the lineups of this team. */
+  onRosterChange?: () => void;
 }
 
-export default function TeamMatrixView({ teamId, selectedRound = 'first', isManagerOrAdmin }: TeamMatrixViewProps) {
+export default function TeamMatrixView({ teamId, selectedRound = 'first', isManagerOrAdmin, onRosterChange = () => {} }: TeamMatrixViewProps) {
   const [matches, setMatches] = useState<any[]>([]);
   const [teamPlayers, setTeamPlayers] = useState<any[]>([]);
   const [availabilities, setAvailabilities] = useState<any[]>([]);
@@ -167,6 +170,21 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
     }
   };
 
+  const handleToggleRegular = async (assignment: any) => {
+    const isRegular = !assignment.is_regular;
+    try {
+      const { error } = await supabase
+        .from('roster_assignments')
+        .update({ is_regular: isRegular, updated_at: new Date().toISOString() })
+        .eq('id', assignment.id);
+      if (error) throw error;
+      setTeamPlayers((prev) => prev.map((tp) => (tp.id === assignment.id ? { ...tp, is_regular: isRegular } : tp)));
+      onRosterChange();
+    } catch (err: any) {
+      alert('Fehler beim Speichern des Stammspieler-Kennzeichens: ' + err.message);
+    }
+  };
+
   const handleRemovePlayerFromTeam = async (playerId: string) => {
     if (!confirm('Möchtest du diesen Spieler wirklich aus dieser Mannschaft entfernen?')) return;
     try {
@@ -241,6 +259,9 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
             <p className="text-xs text-teal-700">
               Füge registrierte Spieler zu dieser Mannschaft hinzu oder entferne sie. Ein Spieler kann in mehreren Mannschaften gleichzeitig eingetragen sein.
             </p>
+            <p className="text-xs text-teal-700 mt-1">
+              Mit dem Stern kennzeichnest du Stammspieler für die gewählte Halbserie. Fehlen einem Spiel noch Zusagen, füllen Stammspieler ohne Antwort zuerst die freien Plätze der Aufstellung. Zusätzlich hinzugefügte Spieler können nicht gekennzeichnet werden.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -255,13 +276,27 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
                   teamPlayers.map((tp) => (
                     <div key={tp.id} className="flex items-center justify-between p-2.5 bg-gray-50 hover:bg-gray-100 rounded-xl border border-gray-150 text-sm">
                       <span className="font-semibold text-gray-800">{getShortName(tp.profiles?.name || '')}</span>
-                      <button
-                        onClick={() => handleRemovePlayerFromTeam(tp.player_id)}
-                        className="p-1 hover:bg-rose-50 text-rose-600 rounded-lg transition-colors"
-                        title="Spieler entfernen"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
+                      <div className="flex items-center gap-1 shrink-0">
+                        {/* Only official assignments carry a round; guests cannot be regular players */}
+                        {tp.round && !tp.isGuest && (
+                          <button
+                            onClick={() => handleToggleRegular(tp)}
+                            aria-pressed={!!tp.is_regular}
+                            aria-label={`${getShortName(tp.profiles?.name || '')} ist Stammspieler`}
+                            className={`p-1 hover:bg-teal-50 rounded-lg transition-colors ${tp.is_regular ? 'text-teal-600' : 'text-gray-400'}`}
+                            title={tp.is_regular ? 'Stammspieler-Kennzeichen entfernen' : 'Als Stammspieler kennzeichnen'}
+                          >
+                            <Star className={`h-4 w-4 ${tp.is_regular ? 'fill-current' : ''}`} />
+                          </button>
+                        )}
+                        <button
+                          onClick={() => handleRemovePlayerFromTeam(tp.player_id)}
+                          className="p-1 hover:bg-rose-50 text-rose-600 rounded-lg transition-colors"
+                          title="Spieler entfernen"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
                     </div>
                   ))
                 )}
@@ -322,7 +357,10 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
                     return (
                       <tr key={tp.id} className="hover:bg-gray-50">
                         <td className="px-4 py-3 text-sm font-semibold text-gray-800 sticky left-0 bg-white hover:bg-gray-50 z-10 border-r border-gray-150 shadow-[2px_0_5px_rgba(0,0,0,0.02)]">
-                          {getShortName(player.name)}
+                          <span className="inline-flex items-center gap-1">
+                            {getShortName(player.name)}
+                            {tp.is_regular && <RegularPlayerBadge />}
+                          </span>
                         </td>
                         {matches.map((m) => {
                           const av = availabilities.find(

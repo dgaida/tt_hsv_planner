@@ -56,7 +56,7 @@ Für eine detaillierte Übersicht und Anleitung haben wir eine umfassende Dokume
 * **Änderungs-Benachrichtigungen seit dem letzten Login:**  
   * Mannschaftsführer sehen nach der Anmeldung direkt oben über der Spieleliste ihrer Mannschaft alle Zu-, Ab- und Ersatz-Meldungen von Spielern, die seit ihrem letzten Login eingegangen sind.  
 * **Intelligente Aufstellungs- & Ersatzspieler-Logik ("Ja als Ersatz"):**  
-  * **Kader-Struktur:** Ein Spielkader besteht aus 4 Stammspielern und 1 Ersatzspieler (hervorgehoben mit amberfarbenem Badge).  
+  * **Kader-Struktur:** Ein Spielkader besteht aus der einstellbaren Mannschaftsstärke (Standard: 4) und 1 Ersatzspieler (hervorgehoben mit amberfarbenem Badge).  
   * **Priorisierung & Taktische Option "Ja als Ersatz":** Für Mannschaftsführer, Sportwart und Admin steht im Dropdown-Menü die Option **"Ja als Ersatz"** zur Verfügung. Damit lassen sich spielbereite Akteure gezielt auf Ersatz-Positionen (Position 5, 6) verschieben, wenn bereits 4 oder mehr Zusagen vorliegen. Die Rangfolge lautet: `Ja` > `Ja als Ersatz` > `Keine Antwort` > `Vielleicht` > `Nein` (sekundär sortiert nach der Vereinsrangfolge).  
 * **💬 WhatsApp-Textgenerator & Parallelspiel-Erkennung:**  
   * **Team-Matrix Integration:** Mannschaftsführer und Sportwarte können per Klick direkt unter einem Spiel in der Matrix eine vorgefertigte WhatsApp-Nachricht generieren und kopieren.  

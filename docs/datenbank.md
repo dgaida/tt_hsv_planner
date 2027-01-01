@@ -87,6 +87,7 @@ Verwaltet die Mannschaften des Vereins inklusive deren Webcal-Kalender-URLs von 
 | `short_name` | `TEXT` | `NOT NULL` | Kurzbezeichnung für kompakte Darstellungen (z. B. "Erwachsene 1"). |
 | `webcal_url` | `TEXT` | `NOT NULL` | `webcal://`- oder `https://`-Link zum myTischtennis-ICS-Kalender. |
 | `active` | `BOOLEAN` | `NOT NULL DEFAULT true` | Zeigt an, ob die Mannschaft aktiv am Spielbetrieb teilnimmt. |
+| `team_size` | `INTEGER` | `NOT NULL DEFAULT 4`, `CHECK (team_size >= 1)` | Mannschaftsstärke: Anzahl der Spieler pro Spiel. Gilt, bis sie geändert wird. Angelegt durch `20270103000000_regular_players_team_size.sql`. |
 | `created_at` | `TIMESTAMPTZ` | `DEFAULT NOW()` | Erstellungszeitpunkt der Mannschaft. |
 | `updated_at` | `TIMESTAMPTZ` | `DEFAULT NOW()` | Zeitpunkt der letzten Änderung an den Mannschaftsdaten. |
 
@@ -104,6 +105,10 @@ Koppelt Spieler an Mannschaften. Ein Spieler kann in einer Stamm-Mannschaft eing
 | `created_at` | `TIMESTAMPTZ` | `DEFAULT NOW()` | Erstellungszeitpunkt der Zuordnung. |
 
 *Constraint:* `UNIQUE(team_id, player_id)` verhindert doppelte Eintragszuordnungen derselben Kombination.
+
+#### `roster_assignments.is_regular` (Stammspieler-Kennzeichen)
+
+Kennzeichnet gemeldete Spieler je Halbserie als Stammspieler (`BOOLEAN NOT NULL DEFAULT false`). Das Kennzeichen beeinflusst nur die Reihenfolge der Aufstellung, keine Rechte. Beim Kader-Import bleibt es erhalten, solange der Spieler für dieselbe Mannschaft gemeldet ist. Angelegt durch `supabase/migrations/20270103000000_regular_players_team_size.sql`.
 
 #### `roster_guests` (zusätzliche Spieler der Verfügbarkeits-Matrix)
 

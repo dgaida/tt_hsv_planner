@@ -1,3 +1,5 @@
+import { getTeamSize } from './rosterUtils';
+
 export function getFirstName(fullName: string): string {
   if (!fullName) return '';
   const trimmed = fullName.trim();
@@ -226,14 +228,16 @@ export function generateWhatsAppMessage(
     arrivalInfo = ` Bitte seid um ${awayArrivalTime} Uhr an ${location}.`;
   }
 
-  if (yesAvails.length >= 4) {
-    // Option 1: 4 or more yes votes
-    const primaryNames = confirmedFirstNames.slice(0, 4).join(', ');
-    const backupStr = confirmedFirstNames.length > 4 ? ` mit Backup ${confirmedFirstNames[4]}` : '';
+  const teamSize = getTeamSize(allTeams.find((t) => t.id === match.team_id));
+
+  if (yesAvails.length >= teamSize) {
+    // Option 1: enough yes votes for the team size
+    const primaryNames = confirmedFirstNames.slice(0, teamSize).join(', ');
+    const backupStr = confirmedFirstNames.length > teamSize ? ` mit Backup ${confirmedFirstNames[teamSize]}` : '';
     return `🏓 Das ${matchType} gegen ${opponent} am ${dateTimeStr} spielen wir in der Aufstellung ${primaryNames}${backupStr}.${extraConcurrentSentence}${arrivalInfo}`;
   } else {
-    // Option 2: less than 4 yes votes
-    const missingCount = 4 - yesAvails.length;
+    // Option 2: not enough yes votes
+    const missingCount = teamSize - yesAvails.length;
     const missingPhrase = missingCount === 1 ? 'fehlt uns noch 1 Spieler' : `fehlen uns noch ${missingCount} Spieler`;
     const confirmedList = confirmedFirstNames.length > 0 ? confirmedFirstNames.join(', ') : 'keine';
     const deadlineStr = getDeadlineDayDate(match.dtstart);

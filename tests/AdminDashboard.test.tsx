@@ -168,6 +168,7 @@ describe('AdminDashboard', () => {
         name: 'Erwachsene II',
         short_name: 'Erwachsene 2',
         webcal_url: 'webcal://test',
+        team_size: 4,
         active: true,
       });
     });
@@ -261,5 +262,34 @@ describe('AdminDashboard', () => {
     await waitFor(() => {
       expect(insertSyncRunMock).toHaveBeenCalled();
     });
+  });
+
+  it('shows and saves the team size and rejects invalid values', async () => {
+    setupMocks();
+    const updateMock = vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({ error: null }) });
+    const from = vi.mocked(supabase.from).getMockImplementation()!;
+    vi.mocked(supabase.from).mockImplementation(((table: string) => ({ ...from(table as any), update: updateMock })) as any);
+
+    render(<AdminDashboard />);
+    await waitFor(() => expect(screen.getByText(/Mannschaftsstärke: 4/)).toBeTruthy());
+
+    const row = screen.getByText(/Mannschaftsstärke: 4/).parentElement!.parentElement!;
+    const buttons = row.querySelectorAll('button');
+    fireEvent.click(buttons[buttons.length - 1]);
+
+    const input = screen.getByLabelText(/Mannschaftsstärke/);
+    const save = () => {
+      const all = input.closest('div')!.querySelectorAll('button');
+      fireEvent.click(all[all.length - 1]);
+    };
+
+    fireEvent.change(input, { target: { value: '0' } });
+    save();
+    await waitFor(() => expect(window.alert).toHaveBeenCalledWith(expect.stringContaining('ganze Zahl ab 1')));
+    expect(updateMock).not.toHaveBeenCalled();
+
+    fireEvent.change(input, { target: { value: '6' } });
+    save();
+    await waitFor(() => expect(updateMock).toHaveBeenCalledWith(expect.objectContaining({ team_size: 6 })));
   });
 });
