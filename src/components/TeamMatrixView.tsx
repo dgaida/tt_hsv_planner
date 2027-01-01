@@ -54,7 +54,8 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
     setLoading(true);
     try {
       const { data: teamsData } = await supabase.from('teams').select('*').eq('active', true);
-      const activeTeams = teamsData || [];
+      // Roster team numbers are based on the name-sorted team list used by the other views.
+      const activeTeams = [...(teamsData || [])].sort((a, b) => a.name.localeCompare(b.name));
       setAllTeams(activeTeams);
 
       const { data: allMatchesData } = await supabase
