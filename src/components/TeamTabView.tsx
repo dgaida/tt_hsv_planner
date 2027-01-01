@@ -466,7 +466,7 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
     // Resolve each profile's lineup from the currently selected half-season.
     const roundProfiles = allProfiles.map((p) => {
       const assignment = rosterAssignments.find((a) => a.player_id === p.id);
-      return assignment ? { ...p, ...assignment } : { ...p, team_number: null, position_number: null };
+      return assignment ? { ...p, ...assignment } : p;
     });
 
     // All profiles with sorting helper:

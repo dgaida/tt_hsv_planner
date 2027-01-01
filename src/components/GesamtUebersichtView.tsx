@@ -10,6 +10,7 @@ export default function GesamtUebersichtView() {
   const [profiles, setProfiles] = useState<any[]>([]);
   const [conflicts, setConflicts] = useState<any[]>([]);
   const [rosterAssignments, setRosterAssignments] = useState<any[]>([]);
+  const [legacyTeamPlayers, setLegacyTeamPlayers] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   const [expandedMatchId, setExpandedMatchId] = useState<string | null>(null);
@@ -45,6 +46,10 @@ export default function GesamtUebersichtView() {
       setProfiles(profilesData || []);
       const { data: assignmentsData } = await supabase.from('roster_assignments').select('*');
       setRosterAssignments(assignmentsData || []);
+      if (!(assignmentsData || []).length) {
+        const { data: legacyData } = await supabase.from('team_players').select('*, teams(name)');
+        setLegacyTeamPlayers(legacyData || []);
+      }
 
       calculateConflicts(fetchedMatches, avData || [], profilesData || [], activeTeams);
     } catch (err) {
@@ -124,9 +129,17 @@ export default function GesamtUebersichtView() {
   };
 
   const getPlayerTeamsString = (playerId: string) => {
-    const maps = teamPlayers.filter((tp) => tp.player_id === playerId);
-    if (maps.length === 0) return 'Keine Stammzugehörigkeit';
-    return maps.map((m) => m.teams?.name).join(', ');
+    const assignments = rosterAssignments.filter((assignment) => assignment.player_id === playerId);
+    if (assignments.length > 0) {
+      return assignments
+        .map((assignment) => teams[assignment.team_number - 1]?.name)
+        .filter(Boolean)
+        .join(', ') || 'Keine Stammzugehörigkeit';
+    }
+    const legacyAssignments = legacyTeamPlayers.filter((assignment) => assignment.player_id === playerId);
+    return legacyAssignments.length > 0
+      ? legacyAssignments.map((assignment) => assignment.teams?.name).join(', ')
+      : 'Keine Stammzugehörigkeit';
   };
 
   if (loading) {
@@ -219,8 +232,7 @@ export default function GesamtUebersichtView() {
               if (assignment?.team_number && teamNum && assignment.team_number === teamNum) {
                 return true;
               }
-
-              return false;
+              return legacyTeamPlayers.some((player) => player.player_id === playerId && player.team_id === match.team_id);
             };
 
             const matchAvs = availabilities.filter((av) => av.match_id === match.id && av.version_responded === match.version);
