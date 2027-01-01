@@ -104,14 +104,8 @@ export default function App() {
     const verified = localStorage.getItem('club_password');
     if (verified) {
       setIsPasswordVerified(true);
-    } else {
-      // Check URL parameters for bypass
-      const params = new URLSearchParams(window.location.search);
-      const pwParam = params.get('pw') || params.get('password');
-      if (pwParam) {
-        setIsPasswordVerified(true);
-      }
     }
+    // A password in the URL (?pw=...) is verified by PasswordGate
   }, []);
 
   useEffect(() => {
