@@ -266,6 +266,7 @@ describe('TeamMatrixView', () => {
   it('allows manager/admin to open manage players view and add/remove players', async () => {
     vi.stubGlobal('confirm', vi.fn().mockReturnValue(true));
     const insertMock = vi.fn().mockResolvedValue({ error: null });
+    const upsertMock = vi.fn().mockResolvedValue({ error: null });
     const deleteMock = vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({ error: null }) });
 
     const allProfilesMock = [
@@ -295,8 +296,21 @@ describe('TeamMatrixView', () => {
           select: vi.fn().mockReturnValue({
             eq: vi.fn().mockResolvedValue({ data: mockTeamPlayers, error: null }),
           }),
-          insert: insertMock,
           delete: deleteMock,
+        };
+      }
+      if (table === 'roster_guests') {
+        return { insert: insertMock };
+      }
+      if (table === 'roster_assignments') {
+        return {
+          select: vi.fn().mockReturnValue({
+            eq: vi.fn().mockResolvedValue({
+              data: [{ id: 'a-1', player_id: 'p-1', round: 'rr', team_number: 1, position_number: 1 }],
+              error: null,
+            }),
+          }),
+          upsert: upsertMock,
         };
       }
       if (table === 'availabilities') {
@@ -318,7 +332,7 @@ describe('TeamMatrixView', () => {
 
     vi.mocked(supabase.from).mockImplementation(fromMock as any);
 
-    render(<TeamMatrixView teamId={mockTeamId} isManagerOrAdmin={true} />);
+    render(<TeamMatrixView teamId={mockTeamId} selectedRound="second" isManagerOrAdmin={true} />);
 
     await waitFor(() => {
       expect(screen.getByText('Spieler verwalten')).toBeTruthy();
@@ -333,10 +347,11 @@ describe('TeamMatrixView', () => {
     fireEvent.click(screen.getByRole('button', { name: /Hinzufügen/ }));
 
     await waitFor(() => {
-      expect(insertMock).toHaveBeenCalledWith({ team_id: mockTeamId, player_id: 'p-2' });
+      expect(insertMock).toHaveBeenCalledWith({ team_id: mockTeamId, player_id: 'p-2', round: 'rr' });
     });
+    expect(upsertMock).not.toHaveBeenCalled();
 
-    const removeBtn = screen.getByTitle('Spieler entfernen');
+    const removeBtn = await screen.findByTitle('Spieler entfernen');
     fireEvent.click(removeBtn);
 
     await waitFor(() => {

@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabaseClient';
 import { Users, Plus, Edit2, Trash2, Check, X, Shield, Calendar, AlertCircle } from 'lucide-react';
 import { isNameMatch } from '../lib/nameUtils';
 import { getDefaultRosterRound } from '../lib/seasonUtils';
+import { applyRoundRoster } from '../lib/rosterUtils';
 
 const generateUUID = () => {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -689,10 +690,7 @@ export default function SportwartView() {
     groupedPlayers[i] = [];
   }
 
-  const roundProfiles = profiles.map((p) => {
-    const assignment = rosterAssignments.find((a) => a.player_id === p.id && a.round === displayRound);
-    return assignment ? { ...p, ...assignment } : { ...p, team_number: null, position_number: null };
-  });
+  const roundProfiles = applyRoundRoster(profiles, rosterAssignments.filter((a) => a.round === displayRound));
 
   roundProfiles.forEach((p) => {
     if (p.team_number && p.team_number >= 1 && p.team_number <= registeredTeamsCount) {

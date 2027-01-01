@@ -3,6 +3,7 @@ import { supabase } from '../lib/supabaseClient';
 import { Users, Plus, Check, Trash2, MessageCircle } from 'lucide-react';
 import { getShortName } from '../lib/nameUtils';
 import { generateWhatsAppMessage } from '../lib/whatsappUtils';
+import { applyRoundRoster } from '../lib/rosterUtils';
 
 interface TeamMatrixViewProps {
   teamId: string;
@@ -17,6 +18,7 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
   const [allProfiles, setAllProfiles] = useState<any[]>([]);
   const [allMatches, setAllMatches] = useState<any[]>([]);
   const [allTeams, setAllTeams] = useState<any[]>([]);
+  const [roundAssignments, setRoundAssignments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [showManagePlayers, setShowManagePlayers] = useState(false);
   const [copiedMatchId, setCopiedMatchId] = useState<string | null>(null);
@@ -26,7 +28,7 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
       const msg = generateWhatsAppMessage(
         match,
         availabilities,
-        allProfiles,
+        roundAssignments.length > 0 ? applyRoundRoster(allProfiles, roundAssignments) : allProfiles,
         teamPlayers,
         allMatches,
         allTeams
@@ -87,9 +89,9 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
         const assignmentsResult = await supabase
           .from('roster_assignments')
           .select('*')
-          .eq('round', selectedRound === 'first' ? 'vr' : 'rr')
-          .eq('team_number', teamIndex);
-        assignmentsData = assignmentsResult.data || [];
+          .eq('round', selectedRound === 'first' ? 'vr' : 'rr');
+        setRoundAssignments(assignmentsResult.data || []);
+        assignmentsData = (assignmentsResult.data || []).filter((a) => a.team_number === teamIndex);
       } catch {
         const { data: legacyPlayers } = await supabase
           .from('team_players')
@@ -97,7 +99,21 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
           .eq('team_id', teamId);
         assignmentsData = legacyPlayers || [];
       }
-      setTeamPlayers((assignmentsData || []).map((assignment) => ({
+      let guests: any[] = [];
+      try {
+        const guestResult = await supabase
+          .from('roster_guests')
+          .select('*')
+          .eq('team_id', teamId)
+          .eq('round', selectedRound === 'first' ? 'vr' : 'rr');
+        guests = (guestResult.data || [])
+          .filter((guest) => !(assignmentsData || []).some((a) => a.player_id === guest.player_id))
+          .map((guest) => ({ ...guest, isGuest: true }));
+      } catch (err) {
+        console.error('Error loading additional matrix players:', err);
+      }
+
+      setTeamPlayers([...(assignmentsData || []), ...guests].map((assignment) => ({
         ...assignment,
         player_id: assignment.player_id,
         profiles: assignment.profiles || (profiles || []).find((profile) => profile.id === assignment.player_id),
@@ -129,22 +145,13 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
 
   const handleAddPlayerToTeam = async (playerId: string) => {
     try {
-      const teamIndex = allTeams.findIndex((team) => team.id === teamId) + 1;
-      const profile = allProfiles.find((item) => item.id === playerId);
-      let error: any = null;
-      try {
-        const result = await supabase.from('roster_assignments').upsert({
-          player_id: playerId,
-          round: selectedRound === 'first' ? 'vr' : 'rr',
-          team_number: teamIndex,
-          position_number: profile?.position_number || null,
-          ttr_points: profile?.ttr_points || 0,
-        }, { onConflict: 'player_id,round' });
-        error = result.error;
-      } catch {
-        const result = await supabase.from('team_players').insert({ team_id: teamId, player_id: playerId });
-        error = result.error;
-      }
+      // Never touches roster_assignments: the player's official team and list
+      // position must stay as reported for this half-season.
+      const { error } = await supabase.from('roster_guests').insert({
+        team_id: teamId,
+        player_id: playerId,
+        round: selectedRound === 'first' ? 'vr' : 'rr',
+      });
 
       if (error) {
         if (error.code === '23505') {
@@ -163,6 +170,17 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
   const handleRemovePlayerFromTeam = async (playerId: string) => {
     if (!confirm('Möchtest du diesen Spieler wirklich aus dieser Mannschaft entfernen?')) return;
     try {
+      if (teamPlayers.some((tp) => tp.player_id === playerId && tp.isGuest)) {
+        const { error } = await supabase
+          .from('roster_guests')
+          .delete()
+          .eq('team_id', teamId)
+          .eq('player_id', playerId)
+          .eq('round', selectedRound === 'first' ? 'vr' : 'rr');
+        if (error) throw error;
+        loadMatrixData();
+        return;
+      }
       try {
         const result = await supabase
           .from('roster_assignments')
