@@ -124,6 +124,49 @@ describe('App Component', () => {
     });
   });
 
+  it.each([
+    ['2026-12-24T12:00:00', 'Erwachsene II'],
+    ['2027-06-01T12:00:00', 'Erwachsene I'],
+  ])('opens the tab of the team the player is registered in on %s', async (date, teamName) => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(date));
+    localStorage.setItem('club_password', 'valid-pw');
+    localStorage.setItem('ttv_selected_player_id', 'p-1');
+    localStorage.setItem('ttv_login_method', 'passwordless');
+
+    const defaultFrom = vi.mocked(supabase.from).getMockImplementation()!;
+    vi.mocked(supabase.from).mockImplementation((table: string) => {
+      if (table === 'teams') {
+        const chain = defaultFrom(table) as any;
+        const data = [...mockTeams, { id: 't-2', name: 'Erwachsene II', active: true }];
+        chain.then = (resolve: any) => Promise.resolve({ data, error: null }).then(resolve);
+        return chain;
+      }
+      if (table === 'roster_assignments') {
+        const chain = defaultFrom(table) as any;
+        let round = '';
+        chain.eq = vi.fn((column: string, value: string) => {
+          if (column === 'round') round = value;
+          return chain;
+        });
+        chain.maybeSingle = () => Promise.resolve({ data: { team_number: round === 'rr' ? 2 : 1 }, error: null });
+        return chain;
+      }
+      return defaultFrom(table);
+    });
+
+    try {
+      render(<App />);
+
+      const tab = await screen.findByRole('button', { name: new RegExp(`${teamName}$`) });
+      await waitFor(() => {
+        expect(tab.className).toContain('bg-teal-600');
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('only shows reset password gate button for club admin', async () => {
     localStorage.setItem('club_password', 'valid-pw');
     localStorage.setItem('ttv_selected_player_id', 'p-1');

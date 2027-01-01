@@ -38,6 +38,7 @@ Als Spieler steht für dich die schnelle Rückmeldung und deine persönliche Pla
 
 #### 2. Spielbereitschaft zurückmelden (RSVP)  
 * Im Reiter **"Mannschaften"** siehst du die anstehenden Spiele deines Teams.  
+* Nach dem Anmelden ist der Tab der Mannschaft geöffnet, in der du in der laufenden Halbserie gemeldet bist (Rückrunde vom 24.12. bis 31.05., Hinrunde vom 01.06. bis 23.12.).  
 * Unter den Spieldetails findest du in der linken Spalte das Abgabeformular mit berührungsfreundlichen Schaltflächen:  
   * **Zusage (Grün):** Du bist spielbereit und stehst zur Verfügung.  
   * **Absage (Rot):** Du kannst an diesem Termin nicht spielen.  
