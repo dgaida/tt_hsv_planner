@@ -11,7 +11,7 @@ import AbsencesView from './components/AbsencesView';
 import AbsencesCalendarView from './components/AbsencesCalendarView';
 import GuideView from './components/GuideView';
 import { Shield, LogOut, User as UserIcon, Calendar, Grid, Award, Eye, ClipboardList, BookOpen } from 'lucide-react';
-import { getDefaultSeasonRound } from './lib/seasonUtils';
+import { getDefaultRosterRound, getDefaultSeasonRound } from './lib/seasonUtils';
 
 export default function App() {
   const [isPasswordVerified, setIsPasswordVerified] = useState(false);
@@ -86,8 +86,17 @@ export default function App() {
 
           // Default to player's primary listed team if possible
           // "der Tab der Mannschaft in der er gelistet ist, soll dann beim Start ausgewählt sein. jeder Spieler soll aber alle tabs sehen können."
-          if (prof.team_number && activeTeams.length >= prof.team_number) {
-            setActiveTab(`team-${activeTeams[prof.team_number - 1].id}`);
+          // profiles.team_number is only the fallback: the team can differ between Hinrunde and Rückrunde
+          const { data: assignment } = await supabase
+            .from('roster_assignments')
+            .select('team_number')
+            .eq('player_id', profileId)
+            .eq('round', getDefaultRosterRound())
+            .maybeSingle();
+          const teamNumber = assignment?.team_number || prof.team_number;
+
+          if (teamNumber && activeTeams.length >= teamNumber) {
+            setActiveTab(`team-${activeTeams[teamNumber - 1].id}`);
           } else if (activeTeams.length > 0) {
             setActiveTab(`team-${activeTeams[0].id}`);
           } else {
