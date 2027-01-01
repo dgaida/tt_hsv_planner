@@ -6,10 +6,11 @@ import { generateWhatsAppMessage } from '../lib/whatsappUtils';
 
 interface TeamMatrixViewProps {
   teamId: string;
+  selectedRound?: 'first' | 'second';
   isManagerOrAdmin: boolean;
 }
 
-export default function TeamMatrixView({ teamId, isManagerOrAdmin }: TeamMatrixViewProps) {
+export default function TeamMatrixView({ teamId, selectedRound = 'first', isManagerOrAdmin }: TeamMatrixViewProps) {
   const [matches, setMatches] = useState<any[]>([]);
   const [teamPlayers, setTeamPlayers] = useState<any[]>([]);
   const [availabilities, setAvailabilities] = useState<any[]>([]);
@@ -64,7 +65,11 @@ export default function TeamMatrixView({ teamId, isManagerOrAdmin }: TeamMatrixV
       const fetchedAllMatches = allMatchesData || [];
       setAllMatches(fetchedAllMatches);
 
-      const fetchedMatches = fetchedAllMatches.filter((m) => m.team_id === teamId);
+      const teamMatches = fetchedAllMatches.filter((m) => m.team_id === teamId);
+      const hasMatchdays = teamMatches.some((match) => match.matchday != null);
+      const fetchedMatches = hasMatchdays
+        ? teamMatches.filter((match) => selectedRound === 'first' ? match.matchday <= 9 : match.matchday > 9)
+        : teamMatches.slice(selectedRound === 'first' ? 0 : 9, selectedRound === 'first' ? 9 : undefined);
       setMatches(fetchedMatches);
 
       const { data: tpData } = await supabase
@@ -96,7 +101,7 @@ export default function TeamMatrixView({ teamId, isManagerOrAdmin }: TeamMatrixV
 
   useEffect(() => {
     loadMatrixData();
-  }, [teamId]);
+  }, [teamId, selectedRound]);
 
   const handleAddPlayerToTeam = async (playerId: string) => {
     try {
