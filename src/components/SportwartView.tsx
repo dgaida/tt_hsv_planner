@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import { Users, Plus, Edit2, Trash2, Check, X, Shield, Calendar, AlertCircle } from 'lucide-react';
 import { isNameMatch } from '../lib/nameUtils';
+import { getDefaultRosterRound } from '../lib/seasonUtils';
 
 const generateUUID = () => {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -221,8 +222,8 @@ export default function SportwartView() {
 
   // Scraper Settings
   const [scrapedSeason, setScrapedSeason] = useState('26--27');
-  const [scrapedRound, setScrapedRound] = useState<'vr' | 'rr'>('vr');
-  const [displayRound, setDisplayRound] = useState<'vr' | 'rr'>('vr');
+  const [scrapedRound, setScrapedRound] = useState<'vr' | 'rr'>(() => getDefaultRosterRound());
+  const [displayRound, setDisplayRound] = useState<'vr' | 'rr'>(() => getDefaultRosterRound());
   const [rosterAssignments, setRosterAssignments] = useState<any[]>([]);
 
   // Manual Paste fallback Settings

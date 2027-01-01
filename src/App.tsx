@@ -11,6 +11,7 @@ import AbsencesView from './components/AbsencesView';
 import AbsencesCalendarView from './components/AbsencesCalendarView';
 import GuideView from './components/GuideView';
 import { Shield, LogOut, User as UserIcon, Calendar, Grid, Award, Eye, ClipboardList, BookOpen } from 'lucide-react';
+import { getDefaultSeasonRound } from './lib/seasonUtils';
 
 export default function App() {
   const [isPasswordVerified, setIsPasswordVerified] = useState(false);
@@ -22,7 +23,9 @@ export default function App() {
   // Tab-state
   // 'team-{teamId}' or 'gesamt' or 'absences' or 'absences-calendar' or 'sportwart' or 'admin'
   const [activeTab, setActiveTab] = useState<string>('');
-  const [selectedRounds, setSelectedRounds] = useState<Record<string, 'first' | 'second'>>({});
+  const [selectedRounds, setSelectedRounds] = useState<Record<string, 'first' | 'second'>>(() => ({
+    _default: getDefaultSeasonRound(),
+  }));
   const [loading, setLoading] = useState(true);
 
   // Load user profile and active teams
@@ -314,7 +317,7 @@ export default function App() {
             {/* Team Matches Feed */}
             <TeamTabView
               teamId={activeTab.replace('team-', '')}
-              selectedRound={selectedRounds[activeTab.replace('team-', '')] || 'first'}
+              selectedRound={selectedRounds[activeTab.replace('team-', '')] || selectedRounds._default || 'first'}
               onRoundChange={(round) => setSelectedRounds((prev) => ({ ...prev, [activeTab.replace('team-', '')]: round }))}
               userId={session.user.id}
               userRole={profile?.role}
@@ -325,7 +328,7 @@ export default function App() {
             {/* Matrix View */}
             <TeamMatrixView
               teamId={activeTab.replace('team-', '')}
-              selectedRound={selectedRounds[activeTab.replace('team-', '')] || 'first'}
+              selectedRound={selectedRounds[activeTab.replace('team-', '')] || selectedRounds._default || 'first'}
               isManagerOrAdmin={isManagerOrAdmin}
             />
           </div>
