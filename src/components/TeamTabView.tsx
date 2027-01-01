@@ -27,6 +27,7 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
   const [comments, setComments] = useState<Record<string, string>>({});
   const [teamName, setTeamName] = useState('');
   const [allProfiles, setAllProfiles] = useState<any[]>([]);
+  const [rosterAssignments, setRosterAssignments] = useState<any[]>([]);
   const [activeTeams, setActiveTeams] = useState<any[]>([]);
   const [syncing, setSyncing] = useState(false);
   const [syncFeedback, setSyncFeedback] = useState<string | null>(null);
@@ -226,6 +227,12 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
         .select('*')
         .order('name');
       setAllProfiles(profilesData || []);
+
+      const { data: assignmentsData } = await supabase
+        .from('roster_assignments')
+        .select('*')
+        .eq('round', selectedRound === 'first' ? 'vr' : 'rr');
+      setRosterAssignments(assignmentsData || []);
 
       if (fetchedMatches.length > 0) {
         const matchIds = fetchedMatches.map((m) => m.id);
@@ -456,6 +463,12 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
     const sortedTeams = [...activeTeams].sort((a, b) => a.name.localeCompare(b.name));
     const teamIndex = sortedTeams.findIndex((t) => t.id === teamId) + 1; // 1-based index
 
+    // Resolve each profile's lineup from the currently selected half-season.
+    const roundProfiles = allProfiles.map((p) => {
+      const assignment = rosterAssignments.find((a) => a.player_id === p.id);
+      return assignment ? { ...p, ...assignment } : p;
+    });
+
     // All profiles with sorting helper:
     // Sorted by team_number (nulls last), then position_number (nulls last), then name
     const getSortValue = (p: any) => {
@@ -464,7 +477,7 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
       return { teamNum, posNum, name: p.name || '' };
     };
 
-    const sortedProfiles = [...allProfiles].sort((a, b) => {
+    const sortedProfiles = [...roundProfiles].sort((a, b) => {
       const sA = getSortValue(a);
       const sB = getSortValue(b);
       if (sA.teamNum !== sB.teamNum) return sA.teamNum - sB.teamNum;

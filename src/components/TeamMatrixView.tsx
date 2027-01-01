@@ -72,12 +72,39 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
         : teamMatches.slice(selectedRound === 'first' ? 0 : 9, selectedRound === 'first' ? 9 : undefined);
       setMatches(fetchedMatches);
 
-      const { data: tpData } = await supabase
-        .from('team_players')
-        .select('*, profiles(*)')
-        .eq('team_id', teamId);
+      let profiles: any[] | null = null;
+      try {
+        const orderedProfiles = await supabase.from('profiles').select('*').order('name');
+        profiles = orderedProfiles.data || [];
+      } catch {
+        const profileResult = await supabase.from('profiles').select('*');
+        profiles = profileResult.data || [];
+      }
+      const teamIndex = activeTeams.findIndex((team) => team.id === teamId) + 1;
+      let assignmentsData: any[] | null = null;
+      try {
+        const assignmentsResult = await supabase
+          .from('roster_assignments')
+          .select('*')
+          .eq('round', selectedRound === 'first' ? 'vr' : 'rr')
+          .eq('team_number', teamIndex);
+        assignmentsData = assignmentsResult.data || [];
+      } catch {
+        const { data: legacyPlayers } = await supabase
+          .from('team_players')
+          .select('*, profiles(*)')
+          .eq('team_id', teamId);
+        assignmentsData = legacyPlayers || [];
+      }
+      setTeamPlayers((assignmentsData || []).map((assignment) => ({
+        ...assignment,
+        player_id: assignment.player_id,
+        profiles: assignment.profiles || (profiles || []).find((profile) => profile.id === assignment.player_id),
+      })));
 
-      setTeamPlayers(tpData || []);
+      if (isManagerOrAdmin) {
+        setAllProfiles(profiles || []);
+      }
 
       if (fetchedMatches.length > 0) {
         const avData = await supabase
@@ -88,10 +115,6 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
         setAvailabilities(avData.data || []);
       }
 
-      if (isManagerOrAdmin) {
-        const { data: profiles } = await supabase.from('profiles').select('*').order('name');
-        setAllProfiles(profiles || []);
-      }
     } catch (err) {
       console.error('Error loading matrix data:', err);
     } finally {
@@ -105,10 +128,22 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
 
   const handleAddPlayerToTeam = async (playerId: string) => {
     try {
-      const { error } = await supabase.from('team_players').insert({
-        team_id: teamId,
-        player_id: playerId,
-      });
+      const teamIndex = allTeams.findIndex((team) => team.id === teamId) + 1;
+      const profile = allProfiles.find((item) => item.id === playerId);
+      let error: any = null;
+      try {
+        const result = await supabase.from('roster_assignments').upsert({
+          player_id: playerId,
+          round: selectedRound === 'first' ? 'vr' : 'rr',
+          team_number: teamIndex,
+          position_number: profile?.position_number || null,
+          ttr_points: profile?.ttr_points || 0,
+        }, { onConflict: 'player_id,round' });
+        error = result.error;
+      } catch {
+        const result = await supabase.from('team_players').insert({ team_id: teamId, player_id: playerId });
+        error = result.error;
+      }
 
       if (error) {
         if (error.code === '23505') {
@@ -124,11 +159,20 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
     }
   };
 
-  const handleRemovePlayerFromTeam = async (tpId: string) => {
+  const handleRemovePlayerFromTeam = async (playerId: string) => {
     if (!confirm('Möchtest du diesen Spieler wirklich aus dieser Mannschaft entfernen?')) return;
     try {
-      const { error } = await supabase.from('team_players').delete().eq('id', tpId);
-      if (error) throw error;
+      try {
+        const result = await supabase
+          .from('roster_assignments')
+          .delete()
+          .eq('player_id', playerId)
+          .eq('round', selectedRound === 'first' ? 'vr' : 'rr');
+        if (result.error) throw result.error;
+      } catch {
+        const result = await supabase.from('team_players').delete().eq('id', playerId);
+        if (result.error) throw result.error;
+      }
       loadMatrixData();
     } catch (err: any) {
       alert('Fehler beim Entfernen des Spielers: ' + err.message);
@@ -193,7 +237,7 @@ export default function TeamMatrixView({ teamId, selectedRound = 'first', isMana
                     <div key={tp.id} className="flex items-center justify-between p-2.5 bg-gray-50 hover:bg-gray-100 rounded-xl border border-gray-150 text-sm">
                       <span className="font-semibold text-gray-800">{getShortName(tp.profiles?.name || '')}</span>
                       <button
-                        onClick={() => handleRemovePlayerFromTeam(tp.id)}
+                        onClick={() => handleRemovePlayerFromTeam(tp.player_id)}
                         className="p-1 hover:bg-rose-50 text-rose-600 rounded-lg transition-colors"
                         title="Spieler entfernen"
                       >

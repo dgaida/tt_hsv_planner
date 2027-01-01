@@ -6,10 +6,11 @@ import { getShortName } from '../lib/nameUtils';
 export default function GesamtUebersichtView() {
   const [matches, setMatches] = useState<any[]>([]);
   const [teams, setTeams] = useState<any[]>([]);
-  const [teamPlayers, setTeamPlayers] = useState<any[]>([]);
   const [availabilities, setAvailabilities] = useState<any[]>([]);
   const [profiles, setProfiles] = useState<any[]>([]);
   const [conflicts, setConflicts] = useState<any[]>([]);
+  const [rosterAssignments, setRosterAssignments] = useState<any[]>([]);
+  const [legacyTeamPlayers, setLegacyTeamPlayers] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   const [expandedMatchId, setExpandedMatchId] = useState<string | null>(null);
@@ -36,11 +37,6 @@ export default function GesamtUebersichtView() {
       const fetchedMatches = matchesData || [];
       setMatches(fetchedMatches);
 
-      const { data: tpData } = await supabase
-        .from('team_players')
-        .select('*, teams(name)');
-      setTeamPlayers(tpData || []);
-
       const { data: avData } = await supabase
         .from('availabilities')
         .select('*, profiles(name)');
@@ -48,6 +44,12 @@ export default function GesamtUebersichtView() {
 
       const { data: profilesData } = await supabase.from('profiles').select('*');
       setProfiles(profilesData || []);
+      const { data: assignmentsData } = await supabase.from('roster_assignments').select('*');
+      setRosterAssignments(assignmentsData || []);
+      if (!(assignmentsData || []).length) {
+        const { data: legacyData } = await supabase.from('team_players').select('*, teams(name)');
+        setLegacyTeamPlayers(legacyData || []);
+      }
 
       calculateConflicts(fetchedMatches, avData || [], profilesData || [], activeTeams);
     } catch (err) {
@@ -127,9 +129,17 @@ export default function GesamtUebersichtView() {
   };
 
   const getPlayerTeamsString = (playerId: string) => {
-    const maps = teamPlayers.filter((tp) => tp.player_id === playerId);
-    if (maps.length === 0) return 'Keine Stammzugehörigkeit';
-    return maps.map((m) => m.teams?.name).join(', ');
+    const assignments = rosterAssignments.filter((assignment) => assignment.player_id === playerId);
+    if (assignments.length > 0) {
+      return assignments
+        .map((assignment) => teams[assignment.team_number - 1]?.name)
+        .filter(Boolean)
+        .join(', ') || 'Keine Stammzugehörigkeit';
+    }
+    const legacyAssignments = legacyTeamPlayers.filter((assignment) => assignment.player_id === playerId);
+    return legacyAssignments.length > 0
+      ? legacyAssignments.map((assignment) => assignment.teams?.name).join(', ')
+      : 'Keine Stammzugehörigkeit';
   };
 
   if (loading) {
@@ -200,30 +210,29 @@ export default function GesamtUebersichtView() {
             const teamIdx = teams.findIndex((t) => t.id === match.team_id);
             const teamNum = teamIdx !== -1 ? teamIdx + 1 : null;
 
-            const assignedPlayerIds = teamPlayers
-              .filter((tp) => tp.team_id === match.team_id)
-              .map((tp) => tp.player_id);
+            const rosterRound = match.matchday != null && match.matchday > 9 ? 'rr' : 'vr';
+            const assignedPlayerIds = rosterAssignments
+              .filter((assignment) => assignment.round === rosterRound && assignment.team_number === teamNum)
+              .map((assignment) => assignment.player_id);
 
             const isPlayerStamm = (playerId: string) => {
               const prof = profiles.find((p) => p.id === playerId);
               if (!prof) return false;
 
-              // 1. If profile is in team_players for this team
               if (assignedPlayerIds.includes(playerId)) {
-                // If they are a club_admin or sportwart but have no team_number assigned,
-                // they are unassigned/Ersatzspieler (e.g. Admin Dummy) and not a Stammspieler.
                 if ((prof.role === 'club_admin' || prof.role === 'sportwart') && !prof.team_number) {
                   return false;
                 }
                 return true;
               }
 
-              // 2. If profile's team_number matches teamNum, they are definitely Stammspieler
-              if (prof.team_number && teamNum && prof.team_number === teamNum) {
+              // 2. Resolve the official assignment for this match's half-season.
+              const rosterRound = match.matchday != null && match.matchday > 9 ? 'rr' : 'vr';
+              const assignment = rosterAssignments.find((a) => a.player_id === playerId && a.round === rosterRound);
+              if (assignment?.team_number && teamNum && assignment.team_number === teamNum) {
                 return true;
               }
-
-              return false;
+              return legacyTeamPlayers.some((player) => player.player_id === playerId && player.team_id === match.team_id);
             };
 
             const matchAvs = availabilities.filter((av) => av.match_id === match.id && av.version_responded === match.version);
