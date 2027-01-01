@@ -486,9 +486,20 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
     const teamIndex = sortedTeams.findIndex((t) => t.id === teamId) + 1; // 1-based index
 
     // Resolve each profile's lineup from the currently selected half-season.
+    const hasRoundAssignments = rosterAssignments.length > 0;
     const roundProfiles = allProfiles.map((p) => {
       const assignment = rosterAssignments.find((a) => a.player_id === p.id);
-      return assignment ? { ...p, ...assignment } : p;
+      // Once round assignments exist, they are authoritative; never fall
+      // back to the legacy position stored on the profile.
+      if (hasRoundAssignments) {
+        return {
+          ...p,
+          team_number: assignment?.team_number ?? null,
+          position_number: assignment?.position_number ?? null,
+          ...(assignment || {}),
+        };
+      }
+      return p;
     });
 
     // All profiles with sorting helper:
