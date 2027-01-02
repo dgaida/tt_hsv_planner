@@ -76,10 +76,11 @@ Die Bereitstellung geschieht bei jedem Push auf den `main`-Branch über `.github
 1. Gehe in deinem GitHub-Repository auf **Settings > Secrets and variables > Actions**.
 2. Erstelle ein Secret namens **`SUPABASE_ACCESS_TOKEN`**. Generiere das Token in deinem Supabase-Konto unter [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens).
 3. Erstelle ein Secret namens **`SUPABASE_PROJECT_ID`**. Das ist die Projekt-Referenz-ID, nicht der Projektname (z. B. `abcde12345`).
-4. Gewähre dem Access Token beim Erstellen mindestens die Berechtigung **`edge_functions_write`**. Diese Berechtigung ist für `supabase functions deploy` erforderlich.
+4. Gewähre dem Access Token beim Erstellen unter **Access Control > Project Permissions** die Berechtigung **Edge Functions: Read and write**. Diese Auswahl erteilt die technische Berechtigung **`edge_functions_write`**, die für `supabase functions deploy` erforderlich ist.
 
    Nicht ausreichend für den Deploy sind ausschließlich:
    * **Edge Function Secrets** bzw. Secret-Lese-/Schreibberechtigungen. Diese steuern nur Umgebungsvariablen, nicht den Upload der Funktion.
+   * **Edge Functions: Read**. Für den Deploy muss ausdrücklich **Read and write** ausgewählt werden.
    * reine Lese- oder Organisationsberechtigungen.
 
    Das Token muss außerdem Zugriff auf das betreffende Supabase-Projekt haben. Bei einem organisationsgebundenen Projekt muss der Token-Benutzer Mitglied der Organisation sein und die erforderliche Projektberechtigung besitzen. Bei der Fehlermeldung `Missing required permission(s): edge_functions_write` muss ein neues Token mit dieser Berechtigung erstellt und als GitHub-Secret **`SUPABASE_ACCESS_TOKEN`** hinterlegt werden.
