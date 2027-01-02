@@ -1,5 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.8';
+import { downloadWebcal } from './webcalDownload.ts';
 
 // CORS Headers
 const corsHeaders = {
@@ -294,12 +295,7 @@ serve(async (req: Request) => {
         }
 
         const httpUrl = team.webcal_url.replace(/^webcal:\/\//i, 'https://');
-        const resp = await fetch(httpUrl);
-        if (!resp.ok) {
-          throw new Error(`Webcal-Download fehlgeschlagen: HTTP ${resp.status}`);
-        }
-
-        const icsText = await resp.text();
+        const icsText = await downloadWebcal(httpUrl);
         const events = parseIcs(icsText);
 
         const { data: existingMatches, error: matchesErr } = await supabase
