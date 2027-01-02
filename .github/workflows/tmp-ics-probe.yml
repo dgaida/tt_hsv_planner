@@ -15,10 +15,10 @@ jobs:
     steps:
       - name: Download calendar from GitHub runner
         run: |
-          status=$(curl -sS -D headers.txt -o body.txt -w "%{http_code}" \
+          status=$(curl -sS -L --max-redirs 5 -D headers.txt -o body.txt -w "%{http_code}" \
             -A "TT-HSV-Planner/1.0 calendar-sync" \
             "https://www.mytischtennis.de/community/exportICSCalendar?teamIds=3142285")
           echo "HTTP $status"
-          grep -iE "^(retry-after|ratelimit|server|content-type|x-|cf-)" headers.txt || true
+          grep -iE "^(HTTP/|location|retry-after|ratelimit|server|content-type)" headers.txt || true
           echo "Events: $(grep -c "BEGIN:VEVENT" body.txt || true)"
           if [ "$status" != "200" ]; then head -c 500 body.txt; fi
