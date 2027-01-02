@@ -315,4 +315,14 @@ describe('whatsappUtils', () => {
     const message = generateWhatsAppMessage(match, matchAvailabilities, allProfiles);
     expect(message).toContain('Bitte seid um 18:00 Uhr an Turnhalle Süd, Schulstraße 12, 51766 Engelskirchen.');
   });
+
+  it('uses the team size of the match team', () => {
+    const match = { id: 'm-1', team_id: 't-1', summary: 'Heiligenhauser SV vs TTG Rivalen', is_home: true, dtstart: '2026-09-20T17:00:00.000Z', version: 1 };
+    const profiles = ['Alice A', 'Bob B', 'Charlie C', 'David D'].map((name, i) => ({ id: `p-${i}`, name, team_number: 1, position_number: i + 1 }));
+    const avails = profiles.map((p) => ({ match_id: 'm-1', player_id: p.id, response: 'yes', version_responded: 1 }));
+
+    const message = (team_size: number) => generateWhatsAppMessage(match, avails, profiles, [], [], [{ id: 't-1', team_size }]);
+    expect(message(6)).toContain('fehlen uns noch 2 Spieler');
+    expect(message(3)).toContain('in der Aufstellung Alice, Bob, Charlie mit Backup David.');
+  });
 });

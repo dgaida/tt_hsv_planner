@@ -1186,5 +1186,46 @@ describe('TeamTabView', () => {
       // One dropdown for the manager, one for the other player of team 2
       await waitFor(() => expect(screen.getAllByRole('combobox')).toHaveLength(2));
     });
+
+    describe('regular players and team size', () => {
+      const players = [1, 2, 3, 4, 5, 6, 7].map((n) => ({ id: `s-${n}`, name: `Spieler${n} X`, role: 'player' }));
+      const roster = (regular: number[]) => players.map((p, i) => ({
+        player_id: p.id, round: 'rr', team_number: 1, position_number: i + 1, is_regular: regular.includes(i + 1),
+      }));
+      const answer = (n: number, response: string) => ({
+        id: `av-${n}`, match_id: 'm-1', player_id: `s-${n}`, response, version_responded: 1,
+      });
+
+      const renderLineup = async (regular: number[], availabilities: any[], team_size?: number) => {
+        mockTables({
+          teams: [{ ...mockTeam, active: true, team_size }], profiles: players,
+          roster_assignments: roster(regular), matches: [match('m-1', mockTeamId, 10)], availabilities,
+        });
+        render(<TeamTabView teamId={mockTeamId} selectedRound="second" userId="s-1" userRole="player" isClubAdmin={false} />);
+        const heading = await screen.findByText(/Aufstellung \(Stamm/);
+        await waitFor(() => expect(screen.getAllByText(/^1\.\d$/).length).toBeGreaterThan(0));
+        const numbers = screen.getAllByText(/^1\.\d$/).map((el) => Number(el.textContent!.slice(2)));
+        return { heading: heading.textContent, numbers };
+      };
+
+      it('fills open places with unanswered regular players first', async () => {
+        const { numbers } = await renderLineup([5, 6, 7], [answer(7, 'maybe'), answer(4, 'yes'), answer(3, 'yes_sub')]);
+        // Confirmed 4 and 3, then the unanswered regular players 5 and 6, then the usual order
+        expect(numbers).toEqual([4, 3, 5, 6, 1]);
+        expect(screen.getAllByRole('img', { name: 'Stammspieler' })).toHaveLength(2);
+      });
+
+      it('ignores the mark once the team is complete', async () => {
+        const { numbers } = await renderLineup([7], [1, 2, 3, 4].map((n) => answer(n, 'yes')));
+        expect(numbers).toEqual([1, 2, 3, 4, 5]);
+      });
+
+      it('builds the lineup and warning from the team size', async () => {
+        const { heading, numbers } = await renderLineup([7], [1, 2, 3, 4].map((n) => answer(n, 'yes')), 5);
+        expect(heading).toContain('Stamm 1-5 / Ersatz');
+        expect(numbers).toEqual([1, 2, 3, 4, 7, 5]);
+        expect(screen.getByTitle('Weniger als 5 Zusagen!')).toBeTruthy();
+      });
+    });
   });
 });

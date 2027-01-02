@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import { syncTeamCalendar } from '../lib/syncEngine';
 import { getShortName } from '../lib/nameUtils';
-import { applyRoundRoster } from '../lib/rosterUtils';
+import { applyRoundRoster, fillWithRegulars, getTeamSize } from '../lib/rosterUtils';
 import { getMatchRosterRound } from '../lib/seasonUtils';
 import { Check, X, HelpCircle, MessageSquare, AlertTriangle, Bell, ChevronDown, ChevronUp } from 'lucide-react';
+import RegularPlayerBadge from './RegularPlayerBadge';
 import { formatShortDayDate, getOpponentName } from '../lib/whatsappUtils';
 
 interface TeamTabViewProps {
@@ -15,9 +16,11 @@ interface TeamTabViewProps {
   userRole: string;
   isClubAdmin: boolean;
   previousLoginAt?: string | null;
+  /** Changes whenever the roster was edited elsewhere, e.g. in the matrix. */
+  rosterVersion?: number;
 }
 
-export default function TeamTabView({ teamId, selectedRound = 'first', onRoundChange = () => {}, userId, userRole, isClubAdmin, previousLoginAt }: TeamTabViewProps) {
+export default function TeamTabView({ teamId, selectedRound = 'first', onRoundChange = () => {}, userId, userRole, isClubAdmin, previousLoginAt, rosterVersion = 0 }: TeamTabViewProps) {
   const [matches, setMatches] = useState<any[]>([]);
   const [cancelledMatches, setCancelledMatches] = useState<any[]>([]);
   const [availabilities, setAvailabilities] = useState<Record<string, any>>({});
@@ -201,6 +204,14 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
     }
   };
 
+  const loadRosterAssignments = async () => {
+    const { data: assignmentsData } = await supabase
+      .from('roster_assignments')
+      .select('*')
+      .eq('round', selectedRound === 'first' ? 'vr' : 'rr');
+    setRosterAssignments(assignmentsData || []);
+  };
+
   const loadData = async () => {
     setLoading(true);
     try {
@@ -239,11 +250,7 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
         .order('name');
       setAllProfiles(profilesData || []);
 
-      const { data: assignmentsData } = await supabase
-        .from('roster_assignments')
-        .select('*')
-        .eq('round', selectedRound === 'first' ? 'vr' : 'rr');
-      setRosterAssignments(assignmentsData || []);
+      await loadRosterAssignments();
 
       if (fetchedMatches.length > 0) {
         const matchIds = fetchedMatches.map((m) => m.id);
@@ -358,6 +365,10 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
     // Initial load only queries local DB to be fast
     loadData();
   }, [teamId, userId, selectedRound]);
+
+  useEffect(() => {
+    if (rosterVersion > 0) loadRosterAssignments();
+  }, [rosterVersion]);
 
   const handleVote = async (matchId: string, matchVersion: number, responseType: 'yes' | 'no' | 'maybe') => {
     const existing = availabilities[matchId];
@@ -498,6 +509,8 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
     ? applyRoundRoster(allProfiles, rosterAssignments)
     : allProfiles;
 
+  const teamSize = getTeamSize(activeTeams.find((t) => t.id === teamId));
+
   const getLineupForMatch = (match: any, matchAvails: any[]) => {
     // 1. Establish the current team's team_number from activeTeams sorted by name
     const sortedTeams = [...activeTeams].sort((a, b) => a.name.localeCompare(b.name));
@@ -568,8 +581,16 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
       return sA.name.localeCompare(sB.name);
     });
 
-    // Limit lineup to the top 5 candidates:
-    const activeLineup = orderedCandidates.slice(0, 5);
+    // While confirmations are missing, regular players without an answer come first.
+    const filledCandidates = fillWithRegulars(
+      orderedCandidates,
+      teamSize,
+      (p) => getRsvppriority(p) <= 2,
+      (p) => p.is_regular && p.team_number === teamIndex && getRsvppriority(p) === 3
+    );
+
+    // The lineup consists of the team plus one substitute:
+    const activeLineup = filledCandidates.slice(0, teamSize + 1);
 
     return { activeLineup, stammspieler };
   };
@@ -880,7 +901,7 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
                           <span className="inline-block px-2.5 py-0.5 bg-gray-100 text-gray-700 text-xs font-bold rounded-full mb-2">
                             Spieltag {match.matchday || '-'}
                           </span>
-                          <h3 className={`text-base sm:text-lg font-bold ${countJa < 4 ? 'text-red-600' : 'text-gray-800'}`}>
+                          <h3 className={`text-base sm:text-lg font-bold ${countJa < teamSize ? 'text-red-600' : 'text-gray-800'}`}>
                             {match.is_home ? '🏠 Heimspiel' : '🚌 Auswärtsspiel'} gegen {opponent}
                           </h3>
                           <p className="text-sm font-semibold text-teal-700 mt-1">
@@ -1017,8 +1038,8 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
                           ❌ {countNein}
                         </span>
                       </div>
-                      {countJa < 4 && (
-                        <span title="Weniger als 4 Zusagen!">
+                      {countJa < teamSize && (
+                        <span title={`Weniger als ${teamSize} Zusagen!`}>
                           <AlertTriangle className="h-5 w-5 text-red-600 animate-pulse" />
                         </span>
                       )}
@@ -1027,7 +1048,7 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
                     {/* Active 4 Lineup players list right under sum/status icons */}
                       <div className="w-full bg-slate-50 rounded-xl p-3 border border-slate-150 space-y-2 text-xs">
                       <div className="flex items-center justify-between border-b border-slate-200 pb-1.5 mb-1.5">
-                        <span className="font-extrabold text-slate-700">👥 Aufstellung (Stamm 1-4 / Ersatz)</span>
+                        <span className="font-extrabold text-slate-700">👥 Aufstellung (Stamm 1-{teamSize} / Ersatz)</span>
                       </div>
                       {activeLineup.length === 0 ? (
                         <p className="text-slate-400 italic">Keine Spieler aufgestellt.</p>
@@ -1055,7 +1076,7 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
                             canEditResponse = true;
                           }
 
-                          const isSubstitute = idx === 4;
+                          const isSubstitute = idx === teamSize;
 
                           return (
                             <div
@@ -1072,6 +1093,7 @@ export default function TeamTabView({ teamId, selectedRound = 'first', onRoundCh
                                 </span>
                                 <span className="font-semibold text-slate-800 truncate flex items-center gap-1" title={getShortName(p.name)}>
                                   <span className="truncate">{getShortName(p.name)}</span>
+                                  {p.is_regular && p.team_number === currentTeamIndex && <RegularPlayerBadge />}
                                   {isSubstitute && (
                                     <span className="text-[9px] font-extrabold text-amber-700 bg-amber-100 border border-amber-200/60 px-1 py-0.5 rounded shrink-0 uppercase tracking-wider">
                                       Ersatz

@@ -3,7 +3,7 @@ import { supabase } from '../lib/supabaseClient';
 import { Users, Plus, Edit2, Trash2, Check, X, Shield, Calendar, AlertCircle } from 'lucide-react';
 import { isNameMatch } from '../lib/nameUtils';
 import { getDefaultRosterRound } from '../lib/seasonUtils';
-import { applyRoundRoster } from '../lib/rosterUtils';
+import { applyRoundRoster, isRegularInTeam } from '../lib/rosterUtils';
 
 const generateUUID = () => {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -298,10 +298,11 @@ export default function SportwartView() {
       }
 
       // 3. Replace only the selected round; the other round remains untouched.
-      const { error: roundDeleteErr } = await supabase
+      const { data: replacedAssignments, error: roundDeleteErr } = await supabase
         .from('roster_assignments')
         .delete()
-        .eq('round', scrapedRound);
+        .eq('round', scrapedRound)
+        .select('*');
       if (roundDeleteErr) throw roundDeleteErr;
 
       // 4. Upsert scraped players and their selected-round assignments
@@ -342,6 +343,7 @@ export default function SportwartView() {
             team_number: sp.teamNumber,
             position_number: sp.positionNumber,
             ttr_points: sp.ttrPoints,
+            ...(isRegularInTeam(replacedAssignments, playerId, sp.teamNumber) ? { is_regular: true } : {}),
             updated_at: new Date().toISOString(),
           }, { onConflict: 'player_id,round' });
         if (assignmentErr) throw assignmentErr;
@@ -408,10 +410,11 @@ export default function SportwartView() {
       }
 
       // 3. Replace only the selected round; the other round remains untouched.
-      const { error: roundDeleteErr } = await supabase
+      const { data: replacedAssignments, error: roundDeleteErr } = await supabase
         .from('roster_assignments')
         .delete()
-        .eq('round', scrapedRound);
+        .eq('round', scrapedRound)
+        .select('*');
       if (roundDeleteErr) throw roundDeleteErr;
 
       // 4. Upsert scraped players
@@ -451,6 +454,7 @@ export default function SportwartView() {
             team_number: sp.teamNumber,
             position_number: sp.positionNumber,
             ttr_points: sp.ttrPoints,
+            ...(isRegularInTeam(replacedAssignments, playerId, sp.teamNumber) ? { is_regular: true } : {}),
             updated_at: new Date().toISOString(),
           }, { onConflict: 'player_id,round' });
         if (assignmentErr) throw assignmentErr;
@@ -603,12 +607,15 @@ export default function SportwartView() {
         playerId = isEditing;
       }
 
+      const previousAssignment = rosterAssignments.find((a) => a.player_id === playerId && a.round === displayRound);
       const assignment = {
         player_id: playerId,
         round: displayRound,
         team_number: teamNum,
         position_number: posNum,
         ttr_points: ttr,
+        // The regular player mark belongs to the team and ends with a change of team.
+        ...(previousAssignment?.is_regular && previousAssignment.team_number !== teamNum ? { is_regular: false } : {}),
         updated_at: new Date().toISOString(),
       };
       let { error: assignmentErr } = await supabase

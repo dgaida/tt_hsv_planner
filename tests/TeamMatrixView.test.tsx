@@ -358,4 +358,37 @@ describe('TeamMatrixView', () => {
       expect(deleteMock).toHaveBeenCalled();
     });
   });
+
+  it('lets managers mark registered players as regular players, but not guests', async () => {
+    const updates: any[] = [];
+    const tables: Record<string, any[]> = {
+      teams: [{ id: mockTeamId, name: 'Erwachsene I', active: true }],
+      matches: mockMatches.map((m) => ({ ...m, matchday: 10 })),
+      profiles: [{ id: 'p-1', name: 'Max Mustermann', role: 'player' }, { id: 'p-2', name: 'Erika Musterfrau', role: 'player' }],
+      roster_assignments: [{ id: 'a-1', player_id: 'p-1', round: 'rr', team_number: 1, position_number: 1, is_regular: false }],
+      roster_guests: [{ id: 'g-1', player_id: 'p-2', team_id: mockTeamId, round: 'rr' }],
+    };
+    vi.mocked(supabase.from).mockImplementation(((table: string) => {
+      const query: any = {
+        update: (values: any) => ({ eq: async (key: string, value: any) => { updates.push({ table, values, key, value }); return { error: null }; } }),
+        then: (resolve: any) => Promise.resolve({ data: tables[table] || [], error: null }).then(resolve),
+      };
+      for (const method of ['select', 'eq', 'in', 'order']) query[method] = () => query;
+      return query;
+    }) as any);
+    const onRosterChange = vi.fn();
+
+    render(<TeamMatrixView teamId={mockTeamId} selectedRound="second" isManagerOrAdmin={true} onRosterChange={onRosterChange} />);
+    fireEvent.click(await screen.findByText('Spieler verwalten'));
+
+    expect(screen.getAllByTitle('Spieler entfernen')).toHaveLength(2);
+    fireEvent.click(screen.getByTitle('Als Stammspieler kennzeichnen')); // only one, for the registered player
+
+    await screen.findByTitle('Stammspieler-Kennzeichen entfernen');
+    expect(updates).toEqual([{ table: 'roster_assignments', values: expect.objectContaining({ is_regular: true }), key: 'id', value: 'a-1' }]);
+    expect(onRosterChange).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByText('Matrix anzeigen'));
+    expect(screen.getAllByRole('img', { name: 'Stammspieler' })).toHaveLength(1);
+  });
 });

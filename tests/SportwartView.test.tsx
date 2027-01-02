@@ -449,4 +449,40 @@ describe('SportwartView', () => {
       expect(deleteMock).toHaveBeenCalled();
     });
   });
+
+  it('keeps the regular player mark on import only for the same team', async () => {
+    const upserts: any[] = [];
+    const names = ['Adrian Rink', 'Markus Anhalt', 'Nora Neu'];
+    const tables: Record<string, any[]> = {
+      profiles: names.map((name, i) => ({ id: `p-${i + 1}`, name, role: 'player', ttr_points: 1500 })),
+      teams: mockTeams,
+      roster_assignments: [
+        { player_id: 'p-1', round: 'rr', team_number: 1, is_regular: true },
+        { player_id: 'p-2', round: 'rr', team_number: 2, is_regular: true },
+        { player_id: 'p-3', round: 'rr', team_number: 1, is_regular: false },
+      ],
+    };
+    vi.mocked(supabase.from).mockImplementation(((table: string) => {
+      const query: any = {
+        single: async () => ({ data: null, error: null }),
+        upsert: async (values: any) => { upserts.push(values); return { error: null }; },
+        then: (resolve: any) => Promise.resolve({ data: tables[table] || [], error: null }).then(resolve),
+      };
+      for (const method of ['select', 'eq', 'order', 'update', 'delete']) query[method] = () => query;
+      return query;
+    }) as any);
+
+    render(<SportwartView />);
+    fireEvent.click(await screen.findByText(/HTML manuell einfügen/));
+    const rows = names.map((name, i) => `<tr><td>1.${i + 1}</td><td>1500</td><td><a href="#">${name}</a></td><td></td><td></td></tr>`);
+    fireEvent.change(screen.getByPlaceholderText('<table ...> ... </table>'), { target: { value: `<table><tbody>${rows.join('')}</tbody></table>` } });
+    fireEvent.click(screen.getByText(/Import starten/));
+
+    await waitFor(() => expect(upserts).toHaveLength(3));
+    expect(upserts.map((u) => [u.player_id, u.team_number, u.is_regular])).toEqual([
+      ['p-1', 1, true],
+      ['p-2', 1, undefined],
+      ['p-3', 1, undefined],
+    ]);
+  });
 });

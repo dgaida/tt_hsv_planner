@@ -26,6 +26,7 @@ export default function App() {
   const [selectedRounds, setSelectedRounds] = useState<Record<string, 'first' | 'second'>>(() => ({
     _default: getDefaultSeasonRound(),
   }));
+  const [rosterVersion, setRosterVersion] = useState(0);
   const [loading, setLoading] = useState(true);
 
   // Load user profile and active teams
@@ -326,6 +327,7 @@ export default function App() {
               userRole={profile?.role}
               isClubAdmin={isClubAdmin}
               previousLoginAt={previousLoginAt}
+              rosterVersion={rosterVersion}
             />
 
             {/* Matrix View */}
@@ -333,6 +335,7 @@ export default function App() {
               teamId={activeTab.replace('team-', '')}
               selectedRound={selectedRounds[activeTab.replace('team-', '')] || selectedRounds._default || 'first'}
               isManagerOrAdmin={isManagerOrAdmin}
+              onRosterChange={() => setRosterVersion((version) => version + 1)}
             />
           </div>
         )}

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabaseClient';
+import { getTeamSize } from '../lib/rosterUtils';
 import { AlertTriangle, Clock, MapPin, User, ChevronRight, Check } from 'lucide-react';
 import { getShortName } from '../lib/nameUtils';
 
@@ -205,6 +206,7 @@ export default function GesamtUebersichtView() {
         ) : (
           matches.map((match) => {
             const team = teams.find((t) => t.id === match.team_id);
+            const teamSize = getTeamSize(team);
             const isExpanded = expandedMatchId === match.id;
 
             const teamIdx = teams.findIndex((t) => t.id === match.team_id);
@@ -262,7 +264,7 @@ export default function GesamtUebersichtView() {
                       </span>
                     </div>
 
-                    <h3 className={`text-base sm:text-lg font-bold ${yesAvs.length < 4 ? 'text-red-600' : 'text-gray-800'}`}>
+                    <h3 className={`text-base sm:text-lg font-bold ${yesAvs.length < teamSize ? 'text-red-600' : 'text-gray-800'}`}>
                       {match.is_home ? '🏠 Heimspiel gegen' : '🚌 Auswärtsspiel gegen'} {opponent}
                     </h3>
 
@@ -281,8 +283,8 @@ export default function GesamtUebersichtView() {
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    {yesAvs.length < 4 && (
-                      <span title="Weniger als 4 Zusagen!">
+                    {yesAvs.length < teamSize && (
+                      <span title={`Weniger als ${teamSize} Zusagen!`}>
                         <AlertTriangle className="h-6 w-6 text-red-600 shrink-0" />
                       </span>
                     )}

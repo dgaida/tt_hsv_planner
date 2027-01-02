@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import { syncTeamCalendar } from '../lib/syncEngine';
 import { getShortName } from '../lib/nameUtils';
+import { DEFAULT_TEAM_SIZE, getTeamSize } from '../lib/rosterUtils';
 import { RefreshCw, Shield, List, AlertCircle, Plus, Edit2, Check, X, ShieldAlert } from 'lucide-react';
 
 export default function AdminDashboard() {
@@ -18,11 +19,13 @@ export default function AdminDashboard() {
   const [editName, setEditName] = useState('');
   const [editShortName, setEditShortName] = useState('');
   const [editWebcal, setEditWebcal] = useState('');
+  const [editTeamSize, setEditTeamSize] = useState(String(DEFAULT_TEAM_SIZE));
 
   const [isAddingTeam, setIsAddingTeam] = useState(false);
   const [newName, setNewName] = useState('');
   const [newShortName, setNewShortName] = useState('');
   const [newWebcal, setNewWebcal] = useState('');
+  const [newTeamSize, setNewTeamSize] = useState(String(DEFAULT_TEAM_SIZE));
 
   const loadData = async () => {
     setLoading(true);
@@ -153,6 +156,14 @@ export default function AdminDashboard() {
     }
   };
 
+  const parseTeamSize = (value: string) => {
+    const size = Number(value);
+    if (!Number.isInteger(size) || size < 1) {
+      throw new Error('Die Mannschaftsstärke muss eine ganze Zahl ab 1 sein.');
+    }
+    return size;
+  };
+
   const handleSaveTeam = async (id: string) => {
     try {
       const { error } = await supabase
@@ -161,6 +172,7 @@ export default function AdminDashboard() {
           name: editName,
           short_name: editShortName,
           webcal_url: editWebcal,
+          team_size: parseTeamSize(editTeamSize),
           updated_at: new Date().toISOString(),
         })
         .eq('id', id);
@@ -180,6 +192,7 @@ export default function AdminDashboard() {
         name: newName,
         short_name: newShortName,
         webcal_url: newWebcal,
+        team_size: parseTeamSize(newTeamSize),
         active: true,
       });
 
@@ -188,6 +201,7 @@ export default function AdminDashboard() {
       setNewName('');
       setNewShortName('');
       setNewWebcal('');
+      setNewTeamSize(String(DEFAULT_TEAM_SIZE));
       loadData();
     } catch (err: any) {
       alert('Fehler beim Hinzufügen der Mannschaft: ' + err.message);
@@ -330,6 +344,18 @@ export default function AdminDashboard() {
                   className="w-full px-3 py-2 border rounded-xl text-sm"
                   required
                 />
+                <label className="flex items-center gap-2 text-xs font-semibold text-gray-600">
+                  Mannschaftsstärke (Spieler pro Spiel)
+                  <input
+                    type="number"
+                    min={1}
+                    step={1}
+                    value={newTeamSize}
+                    onChange={(e) => setNewTeamSize(e.target.value)}
+                    className="w-20 px-3 py-2 border rounded-xl text-sm"
+                    required
+                  />
+                </label>
                 <div className="flex justify-end gap-2 text-xs">
                   <button
                     type="button"
@@ -379,6 +405,17 @@ export default function AdminDashboard() {
                           className="w-full px-3 py-2 border rounded-xl text-xs"
                           placeholder="Webcal URL"
                         />
+                        <label className="flex items-center gap-2 text-xs font-semibold text-gray-600">
+                          Mannschaftsstärke (Spieler pro Spiel)
+                          <input
+                            type="number"
+                            min={1}
+                            step={1}
+                            value={editTeamSize}
+                            onChange={(e) => setEditTeamSize(e.target.value)}
+                            className="w-20 px-3 py-2 border rounded-xl text-sm"
+                          />
+                        </label>
                         <div className="flex justify-end gap-2">
                           <button
                             onClick={() => setEditingTeamId(null)}
@@ -407,6 +444,7 @@ export default function AdminDashboard() {
                           <p className="text-xs text-gray-400 truncate max-w-sm sm:max-w-md md:max-w-lg mt-1" title={team.webcal_url}>
                             🔗 {team.webcal_url}
                           </p>
+                          <p className="text-xs text-gray-400 mt-1">👥 Mannschaftsstärke: {getTeamSize(team)}</p>
                         </div>
 
                         <div className="flex items-center gap-2 self-end sm:self-auto">
@@ -422,6 +460,7 @@ export default function AdminDashboard() {
                               setEditName(team.name);
                               setEditShortName(team.short_name);
                               setEditWebcal(team.webcal_url);
+                              setEditTeamSize(String(getTeamSize(team)));
                             }}
                             className="p-2 border hover:bg-gray-50 text-gray-600 rounded-lg"
                           >

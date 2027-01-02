@@ -229,7 +229,7 @@ export default function GuideView({ role = 'player' }: GuideViewProps) {
                     </p>
                     <ul className="list-disc pl-4 mt-1.5 space-y-1 text-xs text-gray-500">
                       <li>
-                        <strong>Wo:</strong> Navigiere zum Reiter <strong>"Mannschaften"</strong> und wähle deine Mannschaft aus. In der Aufstellungs-Liste ("Aufstellung (Stamm 1-4 / Ersatz)") des jeweiligen Spiels findest du neben den Spielern ein <strong>Dropdown-Auswahlfeld</strong> (z.B. mit "Ja", "Nein", "Vielleicht", "Keine Antwort").
+                        <strong>Wo:</strong> Navigiere zum Reiter <strong>"Mannschaften"</strong> und wähle deine Mannschaft aus. In der Aufstellungs-Liste ("Aufstellung (Stamm / Ersatz)") des jeweiligen Spiels findest du neben den Spielern ein <strong>Dropdown-Auswahlfeld</strong> (z.B. mit "Ja", "Nein", "Vielleicht", "Keine Antwort").
                       </li>
                       <li>
                         <strong>Ersatzspieler hinzufügen:</strong> Wenn ein externer Spieler (Ersatzspieler) aushelfen möchte, muss dieser entweder selbst für das Spiel zugestimmt haben, oder du änderst seinen Status in der Liste auf "Ja". Sobald er eine Zusage hat, wird er automatisch in das Lineup deines Spiels aufgenommen.
@@ -245,7 +245,7 @@ export default function GuideView({ role = 'player' }: GuideViewProps) {
                       ⚙️ 3. Logik der Mannschaftsaufstellung (Lineup-Engine)
                     </h4>
                     <p className="text-xs text-gray-500">
-                      Die Aufstellungsliste pro Spiel (Kader von maximal 5 Spielern) wird vollautomatisch nach einer klaren Logik berechnet und sortiert:
+                      Die Aufstellungsliste pro Spiel (Mannschaftsstärke plus ein Ersatzspieler) wird vollautomatisch nach einer klaren Logik berechnet und sortiert:
                     </p>
                     <div className="space-y-2 mt-2 pl-2 border-l-2 border-teal-500 text-xs text-gray-500">
                       <p>
@@ -255,8 +255,8 @@ export default function GuideView({ role = 'player' }: GuideViewProps) {
                         <strong>B. RSVP-Priorität (4-Stufen-Logik):</strong> Alle Kandidaten werden zuerst nach ihrer Rückmeldung für dieses Spiel gruppiert und priorisiert:
                       </p>
                       <ol className="list-decimal pl-4 space-y-0.5">
-                        <li><strong className="text-emerald-700">Ja (Zusage):</strong> Haben höchste Priorität und rücken auf die ersten 4 Stamm-Plätze.</li>
-                        <li><strong className="text-teal-700">Ja als Ersatz:</strong> 5. Option im Dropdown. Wenn 5 oder mehr Spieler zugesagt haben, kannst du Spieler als "Ja als Ersatz" markieren. Sie landen dann auf Ersatz-Position 5, 6 etc.</li>
+                        <li><strong className="text-emerald-700">Ja (Zusage):</strong> Haben höchste Priorität und rücken auf die ersten Plätze.</li>
+                        <li><strong className="text-teal-700">Ja als Ersatz:</strong> 5. Option im Dropdown. Wenn 5 oder mehr Spieler zugesagt haben, kannst du Spieler als "Ja als Ersatz" markieren. Sie landen dann hinter allen Spielern mit "Ja".</li>
                         <li><strong>Keine Antwort:</strong> Werden als Standby behandelt und folgen danach.</li>
                         <li><strong className="text-amber-700">Vielleicht:</strong> Stehen an vierter Stelle.</li>
                         <li><strong className="text-rose-700">Nein (Absage):</strong> Rutschen ganz ans Ende.</li>
@@ -269,11 +269,14 @@ export default function GuideView({ role = 'player' }: GuideViewProps) {
                         Dadurch rücken bei Ausfällen automatisch die nächstbesten, verfügbaren Spieler des Vereins nach.
                       </p>
                       <p>
-                        <strong>D. Die "Top 5" & der Ersatzspieler-Status:</strong> Das System wählt die besten 5 Spieler aus dieser sortierten Liste aus:
+                        <strong>D. Stammspieler:</strong> Fehlen noch Zusagen, füllen gekennzeichnete Stammspieler (★) ohne Antwort zuerst die freien Plätze. Das ist nur ein Vorschlag und zählt nicht als Zusage. Das Kennzeichen setzt du in der Verfügbarkeits-Matrix unter <strong>"Spieler verwalten"</strong>, getrennt für Hin- und Rückrunde.
+                      </p>
+                      <p>
+                        <strong>E. Mannschaftsstärke & Ersatzspieler-Status:</strong> Wie viele Spieler ein Team pro Spiel braucht, legt der Admin fest (voreingestellt sind 4):
                       </p>
                       <ul className="list-disc pl-4 space-y-0.5">
-                        <li>Die ersten <strong>vier Spieler</strong> (Index 1 bis 4) bilden die Kern-Aufstellung.</li>
-                        <li>Der <strong>fünfte Spieler</strong> (Index 5) wird deutlich sichtbar als <strong>"Ersatz"</strong> markiert (warme gelbe Hintergrundfarbe & Ersatz-Badge).</li>
+                        <li>Die ersten Spieler <strong>bis zur Mannschaftsstärke</strong> bilden die Kern-Aufstellung.</li>
+                        <li>Der <strong>Spieler danach</strong> wird deutlich sichtbar als <strong>"Ersatz"</strong> markiert (warme gelbe Hintergrundfarbe & Ersatz-Badge).</li>
                       </ul>
                     </div>
                   </div>
@@ -294,16 +297,16 @@ export default function GuideView({ role = 'player' }: GuideViewProps) {
                       </p>
                       <ul className="list-disc pl-4 space-y-1 text-[11px]">
                         <li>
-                          <strong>Bei 4 oder mehr Zusagen:</strong> Erzeugt eine finale Aufstellungsnachricht mit den 4 Stammspielern und optionalem 5. Backup-Spieler.
+                          <strong>Bei genug Zusagen für die Mannschaftsstärke:</strong> Erzeugt eine finale Aufstellungsnachricht mit den zugesagten Spielern und optionalem Backup-Spieler.
                         </li>
                         <li>
-                          <strong>Bei weniger als 4 Zusagen:</strong> Erzeugt einen dringenden Aufruf, nennt die Anzahl der fehlenden Spieler, listet bisherige Zusagen namentlich auf und setzt automatisch eine Rückmeldefrist (1 Woche vor dem Spiel).
+                          <strong>Bei zu wenigen Zusagen:</strong> Erzeugt einen dringenden Aufruf, nennt die Anzahl der fehlenden Spieler, listet bisherige Zusagen namentlich auf und setzt automatisch eine Rückmeldefrist (1 Woche vor dem Spiel).
                         </li>
                         <li>
                           <strong>Erkennung zeitgleicher Spiele:</strong> Spielt zeitgleich eine andere Vereinsmannschaft am selben Ort (Heim oder Auswärts), fügt das System automatisch einen freundlichen Zusatzhinweis hinzu (z. B. <em>"Die zweite Mannschaft hat zeitgleich ebenfalls ein Heimspiel..."</em>).
                         </li>
                         <li>
-                          <strong>Ankunftszeit & Spielort:</strong> Bei 4 oder mehr Zusagen wird automatisch die Ankunftszeit bzw. der Treffpunkt ergänzt (bei Heimspielen 1 Stunde vor Spielstart in der Halle; bei Auswärtsspielen 30 Minuten vor Spielstart am jeweiligen Spielort).
+                          <strong>Ankunftszeit & Spielort:</strong> Bei genug Zusagen wird automatisch die Ankunftszeit bzw. der Treffpunkt ergänzt (bei Heimspielen 1 Stunde vor Spielstart in der Halle; bei Auswärtsspielen 30 Minuten vor Spielstart am jeweiligen Spielort).
                         </li>
                       </ul>
                     </div>
@@ -351,7 +354,7 @@ export default function GuideView({ role = 'player' }: GuideViewProps) {
                       🏓 2. Aufstellungs-Kontrolle & Lineups (mannschaftsübergreifend)
                     </h4>
                     <p className="text-xs text-gray-500">
-                      In der Gesamtübersicht und in den Teamansichten siehst du die berechnete Aufstellung (Top 4 Stammspieler + 5. Ersatzspieler basierend auf der 4-Stufen RSVP-Logik und Rangfolge). Als Sportwart hast du das Recht, <strong>die Rückmeldungen (RSVP) von beliebigen Spielern direkt zu bearbeiten</strong>, um Ausfälle mannschaftsübergreifend optimal zu koordinieren. Zudem kannst du in der Team-Matrix per Klick vorgefertigte WhatsApp-Aufstellungsmeldungen oder Spielersuch-Nachrichten inklusive automatischer Parallelspiel-Erkennung kopieren.
+                      In der Gesamtübersicht und in den Teamansichten siehst du die berechnete Aufstellung (Mannschaftsstärke + 1 Ersatzspieler basierend auf der 4-Stufen RSVP-Logik und Rangfolge). Als Sportwart hast du das Recht, <strong>die Rückmeldungen (RSVP) von beliebigen Spielern direkt zu bearbeiten</strong>, um Ausfälle mannschaftsübergreifend optimal zu koordinieren. Zudem kannst du in der Team-Matrix per Klick vorgefertigte WhatsApp-Aufstellungsmeldungen oder Spielersuch-Nachrichten inklusive automatischer Parallelspiel-Erkennung kopieren.
                     </p>
                   </div>
 
@@ -379,7 +382,7 @@ export default function GuideView({ role = 'player' }: GuideViewProps) {
                       🛡️ 1. Mannschafts- & Webcal-Verwaltung
                     </h4>
                     <p className="text-xs text-gray-500">
-                      Im Reiter <strong>"Admin"</strong> kannst du neue Mannschaften erstellen, Webcal-Links von myTischtennis.de hinterlegen oder anpassen sowie Teams aktiv/inaktiv schalten.
+                      Im Reiter <strong>"Admin"</strong> kannst du neue Mannschaften erstellen, Webcal-Links von myTischtennis.de hinterlegen oder anpassen, die Mannschaftsstärke (Spieler pro Spiel) festlegen sowie Teams aktiv/inaktiv schalten.
                     </p>
                   </div>
 
