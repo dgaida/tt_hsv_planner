@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.8';
 import { downloadWebcal, WebcalRateLimitError } from './webcalDownload.ts';
+import { parseUploadedCalendars, requireUploadedCalendar } from './uploadedCalendars.ts';
 
 // CORS Headers
 const corsHeaders = {
@@ -244,6 +245,16 @@ serve(async (req: Request) => {
     });
   }
 
+  let uploadedCalendars: Record<string, unknown> | null;
+  try {
+    uploadedCalendars = parseUploadedCalendars(await req.text());
+  } catch (bodyErr: any) {
+    return new Response(JSON.stringify({ error: 'Ungültiger Request-Body: ' + bodyErr.message }), {
+      status: 400,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+  }
+
   // Record Sync Run Started
   const { data: syncRun, error: runError } = await supabase
     .from('sync_runs')
@@ -290,12 +301,16 @@ serve(async (req: Request) => {
       };
 
       try {
-        if (!team.webcal_url) {
-          throw new Error('Webcal URL fehlt.');
+        let icsText: string;
+        if (uploadedCalendars) {
+          icsText = requireUploadedCalendar(uploadedCalendars, team.id);
+        } else {
+          if (!team.webcal_url) {
+            throw new Error('Webcal URL fehlt.');
+          }
+          const httpUrl = team.webcal_url.replace(/^webcal:\/\//i, 'https://');
+          icsText = await downloadWebcal(httpUrl);
         }
-
-        const httpUrl = team.webcal_url.replace(/^webcal:\/\//i, 'https://');
-        const icsText = await downloadWebcal(httpUrl);
         const events = parseIcs(icsText);
 
         const { data: existingMatches, error: matchesErr } = await supabase

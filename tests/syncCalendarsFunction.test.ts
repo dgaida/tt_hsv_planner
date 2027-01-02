@@ -1,7 +1,30 @@
 import { describe, expect, it, vi } from 'vitest';
 import { downloadWebcal, WebcalRateLimitError } from '../supabase/functions/sync-calendars/webcalDownload';
+import { parseUploadedCalendars, requireUploadedCalendar } from '../supabase/functions/sync-calendars/uploadedCalendars';
 
 const calendar = 'BEGIN:VCALENDAR\r\nEND:VCALENDAR';
+
+describe('sync-calendars uploaded calendars', () => {
+  it('falls back to downloading when no calendars are sent', () => {
+    expect(parseUploadedCalendars('')).toBeNull();
+    expect(parseUploadedCalendars('{}')).toBeNull();
+  });
+
+  it('rejects malformed request bodies', () => {
+    expect(() => parseUploadedCalendars('not json')).toThrow();
+    expect(() => parseUploadedCalendars('{"calendars":[]}')).toThrow();
+  });
+
+  it('accepts only complete calendars for a team', () => {
+    const calendars = parseUploadedCalendars(JSON.stringify({
+      calendars: { complete: calendar, truncated: 'BEGIN:VCALENDAR' },
+    }))!;
+
+    expect(requireUploadedCalendar(calendars, 'complete')).toBe(calendar);
+    expect(() => requireUploadedCalendar(calendars, 'truncated')).toThrow();
+    expect(() => requireUploadedCalendar(calendars, 'missing')).toThrow();
+  });
+});
 
 describe('sync-calendars Webcal download', () => {
   it('fails fast on HTTP 429 using Retry-After', async () => {

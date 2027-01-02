@@ -19,7 +19,8 @@ Für eine detaillierte Übersicht und Anleitung haben wir eine umfassende Dokume
    * Lokale Entwicklung einrichten (`npm run dev`, `npm run test`)  
    * Supabase-Datenbank-Setup (Tabellen, RLS, RPCs, schlüssellose Profile & Idempotenz)  
    * Bereitstellung der Edge Function (`sync-calendars`)  
-   * CI/CD via GitHub Actions (Hosting, Code Quality Checks, Test-Automatisierung, Version-Badges & automatisierter Cronjob-Sync)  
+   * CI/CD via GitHub Actions (Hosting, Code Quality Checks, Test-Automatisierung, Version-Badges)  
+   * [Täglicher Kalender-Sync vom eigenen Rechner](./docs/lokaler-sync.md)  
 2. 🧑‍💻 **[Nutzung & Benutzerhandbuch](./docs/nutzung.md)**  
    * **Spieler:** Persönlicher Abwesenheitskalender, Zu- und Absagen (RSVP), passwortloser Login, Ersatzspieler-Anmeldung  
    * **Mannschaftsführer:** Stammspieler- & Ersatzspieler-Verwaltung, manuelle Aufstellungsanpassung (▲/▼), Team-Matrix & WhatsApp-Nachrichten-Generator  
@@ -46,7 +47,7 @@ Für eine detaillierte Übersicht und Anleitung haben wir eine umfassende Dokume
 ## 🚀 Kern-Features im Überblick
 
 * **Mehrere Mannschaften verwalten:** Mannschaften (z. B. "Erwachsene I", "Erwachsene II") können flexibel über das Admin-Panel oder direkt in der Datenbank angelegt, aktiviert/deaktiviert und mit eigenen Webcal-Kalendern verknüpft werden.  
-* **Automatischer & Manueller Sync:** Kalender synchronisieren sich vollautomatisch einmal täglich via GitHub Actions Cronjob. Mannschaftsführer, Sportwarte und Admins können die Synchronisation direkt im Frontend auslösen (reguläre Spieler aktualisieren nur den lokalen Stand).  
+* **Automatischer & Manueller Sync:** Kalender synchronisieren sich automatisch beim Start des Rechners, auf dem der [lokale Kalender-Sync](./docs/lokaler-sync.md) eingerichtet ist. Mannschaftsführer, Sportwarte und Admins können die Synchronisation direkt im Frontend auslösen (reguläre Spieler aktualisieren nur den lokalen Stand).  
 * **Erkennung von Spielverlegungen (Termin-Versionierung):**  
   * Verschiebt sich ein Spiel auf myTischtennis.de, wird dies über die stabile `UID` des ICS-Events erkannt.  
   * Bereits abgegebene Rückmeldungen werden archiviert und im Frontend als *„erneute Antwort erforderlich“ (⚠️)* markiert.  

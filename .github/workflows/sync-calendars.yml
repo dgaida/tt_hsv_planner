@@ -1,8 +1,7 @@
-name: Daily Webcal Sync
+name: Manual Webcal Sync
 
+# No schedule: myTischtennis.de blocks data-centre IPs. The daily sync runs via scripts/sync_calendars.py.
 on:
-  schedule:
-    - cron: '0 4 * * *' # Every day at 04:00 UTC
   workflow_dispatch:
 
 jobs:
@@ -11,24 +10,8 @@ jobs:
     steps:
       - name: Trigger Supabase Edge Function Sync
         run: |
-          set -o pipefail
-          url="${{ secrets.VITE_SUPABASE_URL }}/functions/v1/sync-calendars"
-          for attempt in 1 2 3; do
-            response=$(curl -sS -w "\n%{http_code}" -X POST "$url" \
-              -H "Content-Type: application/json" \
-              -H "Authorization: Bearer ${{ secrets.VITE_SUPABASE_ANON_KEY }}" \
-              -H "apikey: ${{ secrets.VITE_SUPABASE_ANON_KEY }}" \
-              -H "x-sync-secret: ${{ secrets.VITE_SYNC_SECRET }}")
-            status="${response##*$'\n'}"
-            body="${response%$'\n'*}"
-            echo "Sync response output (attempt $attempt, HTTP $status):"
-            echo "$body"
-
-            if [ "$status" != "429" ] || [ "$attempt" -eq 3 ]; then
-              test "$status" -ge 200 && test "$status" -lt 300
-              exit $?
-            fi
-
-            echo "Rate limited; retrying in 15 minutes."
-            sleep 900
-          done
+          curl -sS --fail-with-body -X POST "${{ secrets.VITE_SUPABASE_URL }}/functions/v1/sync-calendars" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${{ secrets.VITE_SUPABASE_ANON_KEY }}" \
+            -H "apikey: ${{ secrets.VITE_SUPABASE_ANON_KEY }}" \
+            -H "x-sync-secret: ${{ secrets.VITE_SYNC_SECRET }}"
