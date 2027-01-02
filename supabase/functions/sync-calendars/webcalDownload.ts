@@ -5,8 +5,16 @@ export interface WebcalDownloadOptions {
   maxRetryDelayMs?: number;
 }
 
+export class WebcalRateLimitError extends Error {
+  constructor(public readonly retryAfterSeconds: number) {
+    super(`Webcal-Download fehlgeschlagen: HTTP 429; erneuter Versuch in ${retryAfterSeconds} Sekunden`);
+    this.name = 'WebcalRateLimitError';
+  }
+}
+
 const DEFAULT_MAX_ATTEMPTS = 3;
 const DEFAULT_MAX_RETRY_DELAY_MS = 20_000;
+const DEFAULT_RATE_LIMIT_RETRY_SECONDS = 15 * 60;
 
 function retryDelayFromHeaders(response: Response): number | null {
   const retryAfter = response.headers.get('retry-after');
@@ -56,12 +64,19 @@ export async function downloadWebcal(
       }
 
       lastError = `HTTP ${response.status}`;
+      if (response.status === 429) {
+        const serverDelay = retryDelayFromHeaders(response);
+        const retryAfterSeconds = Math.ceil(
+          (serverDelay ?? DEFAULT_RATE_LIMIT_RETRY_SECONDS * 1000) / 1000,
+        );
+        throw new WebcalRateLimitError(retryAfterSeconds);
+      }
       if (!isRetryableStatus(response.status) || attempt === maxAttempts) break;
 
-      const serverDelay = retryDelayFromHeaders(response);
       const exponentialDelay = 2 ** (attempt - 1) * 2_000;
-      await sleepFn(Math.min(serverDelay ?? exponentialDelay, maxRetryDelayMs));
+      await sleepFn(Math.min(exponentialDelay, maxRetryDelayMs));
     } catch (error) {
+      if (error instanceof WebcalRateLimitError) throw error;
       lastError = error instanceof Error ? error.message : String(error);
       if (attempt === maxAttempts) break;
       await sleepFn(Math.min(2 ** (attempt - 1) * 2_000, maxRetryDelayMs));

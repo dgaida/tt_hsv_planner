@@ -1,6 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.8';
-import { downloadWebcal } from './webcalDownload.ts';
+import { downloadWebcal, WebcalRateLimitError } from './webcalDownload.ts';
 
 // CORS Headers
 const corsHeaders = {
@@ -568,6 +568,9 @@ serve(async (req: Request) => {
         teamDetail.status = 'failed';
         teamDetail.error = teamErr.message || 'Unbekannter Fehler';
         finalStatus = 'warning';
+        if (teamErr instanceof WebcalRateLimitError) {
+          (teamDetail as any).retryAfterSeconds = teamErr.retryAfterSeconds;
+        }
       }
 
       syncDetails.push(teamDetail);
@@ -584,13 +587,23 @@ serve(async (req: Request) => {
       })
       .eq('id', syncRun.id);
 
+    const rateLimitDetail = syncDetails.find(detail => detail.retryAfterSeconds);
+    const responseStatus = rateLimitDetail ? 429 : 200;
+    const responseHeaders: Record<string, string> = {
+      ...corsHeaders,
+      'Content-Type': 'application/json',
+    };
+    if (rateLimitDetail) {
+      responseHeaders['Retry-After'] = String(rateLimitDetail.retryAfterSeconds);
+    }
+
     return new Response(JSON.stringify({
       status: finalStatus,
       message: summaryText,
       details: syncDetails,
     }), {
-      status: 200,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: responseStatus,
+      headers: responseHeaders,
     });
 
   } catch (globalErr: any) {
