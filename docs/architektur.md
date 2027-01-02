@@ -92,6 +92,7 @@ Der Abgleich mit myTischtennis.de ist hochgradig ausfallsicher implementiert:
 ### Server-Sync (Edge Function `sync-calendars`)  
 * Deno-Laufzeitumgebung unter `supabase/functions/sync-calendars/index.ts`.  
 * Umgeht Browser-CORS-Blockaden und lädt die `.ics`-Dateien direkt über HTTPS.  
+* Nimmt alternativ fertige Kalenderinhalte als `{"calendars": {"<team_id>": "<ics>"}}` entgegen. Diesen Weg nutzt [`scripts/sync_calendars.py`](lokaler-sync.md), weil myTischtennis.de Rechenzentrums-IPs abweist.  
 * Verwendet die Header `Authorization: Bearer <ANON_KEY>`, `apikey: <ANON_KEY>` und `x-sync-secret: <SYNC_SECRET>`, um kong-seitige Gateways sicher zu passieren.  
 
 ### Clientseitiger Fallback (`src/lib/syncEngine.ts`)  

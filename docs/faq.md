@@ -26,7 +26,7 @@ Um deine erweiterten administrativen Rechte zu nutzen, musst du dich zwingend ü
 ### Q6: Warum schlägt der manuelle „Aktualisieren“-Button manchmal fehl (HTTP 429)?
 **Antwort:** Beim manuellen Klick auf **🔄 Aktualisieren** im Browser wird der Kalender über öffentliche CORS-Proxies abgerufen. Wenn viele Nutzer dieselben Proxies verwenden oder myTischtennis.de Anfragen drosselt, antwortet der Server mit **HTTP 429 (Too Many Requests)**.
 
-Ein manueller Klick ist normalerweise **nicht notwendig**. Die Anwendung führt **jeden Tag automatisch im Hintergrund** eine vollständige Server-Synchronisation (`sync-calendars`) aus. Auch deren Server-IP kann vorübergehend gedrosselt werden. Bei HTTP 429 beendet die Serverfunktion den Lauf sofort mit der gemeldeten Wartezeit; GitHub Actions startet bis zu zwei weitere Versuche mit 15 Minuten Abstand. HTTP 408 und 5xx werden innerhalb des Laufs kurz wiederholt.
+Ein manueller Klick ist normalerweise **nicht notwendig**, wenn der [lokale Kalender-Sync](lokaler-sync.md) eingerichtet ist. Ein rein serverseitiger Abruf funktioniert nicht zuverlässig, weil myTischtennis.de Anfragen aus Rechenzentren mit HTTP 429 abweist.
 
 ---
 

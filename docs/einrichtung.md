@@ -121,6 +121,6 @@ Das Repository verfügt über automatisierte GitHub Workflows in `.github/workfl
 1. **`deploy.yml`:** Baut und deployt das Frontend auf GitHub Pages bei Pushes auf den `main`-Branch.  
 2. **`run-tests.yml`:** Führt den Vitest-Testsuite (`npm test`) bei Pushes und Pull Requests auf `main` oder `master` aus.  
 3. **`code-quality.yml`:** Prüft die TypeScript-Kompilierung (`npx tsc --noEmit`) und führt Unit-Tests aus.  
-4. **`sync-calendars.yml`:** Täglicher Cronjob (04:00 UTC), der die Supabase Edge Function `sync-calendars` aufruft. Er sendet die Header `Authorization: Bearer <VITE_SUPABASE_ANON_KEY>`, `apikey: <VITE_SUPABASE_ANON_KEY>` und `x-sync-secret: <VITE_SYNC_SECRET>`, um Kong/Supabase API-Gateway-Sicherheitsprüfungen zu bestehen.  
+4. **`sync-calendars.yml`:** Manuell startbarer Aufruf der Supabase Edge Function `sync-calendars`. Die tägliche Synchronisation läuft über den [lokalen Kalender-Sync](lokaler-sync.md). Der Workflow sendet die Header `Authorization: Bearer <VITE_SUPABASE_ANON_KEY>`, `apikey: <VITE_SUPABASE_ANON_KEY>` und `x-sync-secret: <VITE_SYNC_SECRET>`, um Kong/Supabase API-Gateway-Sicherheitsprüfungen zu bestehen.  
 5. **`auto-version-badges.yml`:** Erstellt automatisch Versions-Tags und Badges bei Commits auf `main`/`master`.  
 6. **`deploy-edge-functions.yml`:** Veröffentlicht Supabase Edge Functions automatisch.  
