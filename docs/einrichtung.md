@@ -73,25 +73,25 @@ Du kannst die Funktion auf zwei Wegen bereitstellen:
 ### Weg A: Automatisch über GitHub Actions (Empfohlen 🚀)
 Die Bereitstellung geschieht bei jedem Push auf den `main`-Branch über `.github/workflows/deploy-edge-functions.yml`. Der Workflow kann zusätzlich unter **Actions > Deploy Edge Functions > Run workflow** manuell gestartet werden.
 
-1. Gehe in deinem GitHub-Repository auf **Settings > Secrets and variables > Actions**.
-2. Erstelle ein Secret namens **`SUPABASE_ACCESS_TOKEN`**. Generiere das Token in deinem Supabase-Konto unter [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens).
-3. Erstelle ein Secret namens **`SUPABASE_PROJECT_ID`**. Das ist die Projekt-Referenz-ID, nicht der Projektname (z. B. `abcde12345`).
-4. Gewähre dem Access Token beim Erstellen unter **Access Control > Project Permissions** die Berechtigung **Edge Functions: Read and write**. Diese Auswahl erteilt die technische Berechtigung **`edge_functions_write`**, die für `supabase functions deploy` erforderlich ist.
+1. Gehe in deinem GitHub-Repository auf **Settings > Secrets and variables > Actions**.  
+2. Erstelle ein Secret namens **`SUPABASE_ACCESS_TOKEN`**. Generiere das Token in deinem Supabase-Konto unter [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens).  
+3. Erstelle ein Secret namens **`SUPABASE_PROJECT_ID`**. Das ist die Projekt-Referenz-ID, nicht der Projektname (z. B. `abcde12345`).  
+4. Gewähre dem Access Token beim Erstellen unter **Access Control > Project Permissions** die Berechtigung **Edge Functions: Read and write**. Diese Auswahl erteilt die technische Berechtigung **`edge_functions_write`**, die für `supabase functions deploy` erforderlich ist.  
 
-   Nicht ausreichend für den Deploy sind ausschließlich:
-   * **Edge Function Secrets** bzw. Secret-Lese-/Schreibberechtigungen. Diese steuern nur Umgebungsvariablen, nicht den Upload der Funktion.
-   * **Edge Functions: Read**. Für den Deploy muss ausdrücklich **Read and write** ausgewählt werden.
-   * reine Lese- oder Organisationsberechtigungen.
+   Nicht ausreichend für den Deploy sind ausschließlich:  
+   * **Edge Function Secrets** bzw. Secret-Lese-/Schreibberechtigungen. Diese steuern nur Umgebungsvariablen, nicht den Upload der Funktion.  
+   * **Edge Functions: Read**. Für den Deploy muss ausdrücklich **Read and write** ausgewählt werden.  
+   * reine Lese- oder Organisationsberechtigungen.  
 
-   Das Token muss außerdem Zugriff auf das betreffende Supabase-Projekt haben. Bei einem organisationsgebundenen Projekt muss der Token-Benutzer Mitglied der Organisation sein und die erforderliche Projektberechtigung besitzen. Bei der Fehlermeldung `Missing required permission(s): edge_functions_write` muss ein neues Token mit dieser Berechtigung erstellt und als GitHub-Secret **`SUPABASE_ACCESS_TOKEN`** hinterlegt werden.
-5. Hinterlege die Umgebungsvariablen für die Edge Function im Supabase-Dashboard unter **Settings > Edge Functions > Secrets**:
-   * `SUPABASE_URL` = `https://DEINE_PROJEKT_REFERENZ_ID.supabase.co`
-   * `SUPABASE_SERVICE_ROLE_KEY` = (dein geheimer `service_role`-Schlüssel)
-   * `SYNC_SECRET` = (dein langes Synchronisations-Passwort)
+   Das Token muss außerdem Zugriff auf das betreffende Supabase-Projekt haben. Bei einem organisationsgebundenen Projekt muss der Token-Benutzer Mitglied der Organisation sein und die erforderliche Projektberechtigung besitzen. Bei der Fehlermeldung `Missing required permission(s): edge_functions_write` muss ein neues Token mit dieser Berechtigung erstellt und als GitHub-Secret **`SUPABASE_ACCESS_TOKEN`** hinterlegt werden.  
+5. Hinterlege die Umgebungsvariablen für die Edge Function im Supabase-Dashboard unter **Settings > Edge Functions > Secrets**:  
+   * `SUPABASE_URL` = `https://DEINE_PROJEKT_REFERENZ_ID.supabase.co`  
+   * `SUPABASE_SERVICE_ROLE_KEY` = (dein geheimer `service_role`-Schlüssel)  
+   * `SYNC_SECRET` = (dein langes Synchronisations-Passwort)  
 
    Diese Edge-Function-Secrets sind **separat** von `edge_functions_write`: Sie werden zur Laufzeit benötigt, sind aber nicht die Berechtigung zum Deployment.
 
-6. Nach dem Ändern von `SUPABASE_ACCESS_TOKEN` den Workflow unter **Actions > Deploy Edge Functions > Run workflow** erneut starten. Die Warnung `link ignores --password` ist unkritisch; der Deploy schlägt bei fehlender `edge_functions_write`-Berechtigung jedoch ab.
+6. Nach dem Ändern von `SUPABASE_ACCESS_TOKEN` den Workflow unter **Actions > Deploy Edge Functions > Run workflow** erneut starten. Die Warnung `link ignores --password` ist unkritisch; der Deploy schlägt bei fehlender `edge_functions_write`-Berechtigung jedoch ab.  
 ### Weg B: Manuell über die Supabase CLI  
 ```bash
 supabase login
