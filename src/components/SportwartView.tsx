@@ -931,7 +931,7 @@ export default function SportwartView() {
 
         <div className="flex gap-2">
           <button type="button" onClick={() => setDisplayRound('vr')} className={`px-3 py-2 rounded-xl text-xs font-bold ${displayRound === 'vr' ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-600'}`}>Vorrunde</button>
-          <button type="button" onClick={() => setDisplayRound('rr')} className={`px-3 py-2 rounded-xl text-xs font-bold ${displayRound === 'rr' ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-600'}`}>R?ckrunde</button>
+          <button type="button" onClick={() => setDisplayRound('rr')} className={`px-3 py-2 rounded-xl text-xs font-bold ${displayRound === 'rr' ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-600'}`}>Rückrunde</button>
         </div>
 
         {/* Aufstellungs-Ansicht */}
